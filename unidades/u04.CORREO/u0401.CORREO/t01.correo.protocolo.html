@@ -1944,8 +1944,8 @@ SG9sYQ==
 --limite123--
 </code></pre><p>En el ejemplo, <code>SG9sYQ==</code> representa el texto Hola. El parámetro <code>boundary</code> identifica los separadores entre partes y el último separador termina con dos guiones adicionales.</p>
 <h3 id="proceso-completo-de-envío-y-recepción-de-un-mensaje">PROCESO COMPLETO DE ENVÍO Y RECEPCIÓN DE UN MENSAJE </h3>
-<p><img src="./assets/C01-4.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
 <p>Para comprender el recorrido se utiliza el escenario de Ana y Pablo. Se supone que ambas organizaciones disponen de los servicios correspondientes y que sus políticas permiten el intercambio de mensajes.</p>
+<p><img src="./assets/C01-4.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
 <h4 id="envío-y-localización-del-destino">ENVÍO Y LOCALIZACIÓN DEL DESTINO </h4>
 <ol>
 <li>Ana redacta el mensaje en su MUA e indica la dirección pablo@centro.example.</li>
@@ -2592,7 +2592,7 @@ S: 250 AUTH PLAIN LOGIN
 <h4 id="políticas-de-cifrado">POLÍTICAS DE CIFRADO </h4>
 <p>En submission debe exigirse un canal protegido y una validación apropiada de la identidad del servidor. Entre MTA es frecuente el TLS oportunista: sin políticas adicionales, el cifrado puede no estar disponible o no autenticar robustamente al destino. MTA-STS y DANE permiten aplicar políticas más estrictas en determinados escenarios; se estudiarán en el capítulo de autenticación de dominios. La protección de un salto no demuestra que los demás saltos estén protegidos.</p>
 <h3 id="colas-de-mensajes-y-reintentos-de-entrega">COLAS DE MENSAJES Y REINTENTOS DE ENTREGA </h3>
-<p><img src="./assets/C02-1.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<p><img src="./assets/C02-3.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
 <p>Un MTA conserva los mensajes pendientes junto con información del sobre, destinatarios pendientes, número de intentos y diagnóstico del último fallo. El mensaje puede pasar por varias colas durante su recorrido. Si recibe una respuesta temporal o no consigue conectar, programa un nuevo intento sin mantener indefinidamente abierta la conexión original.</p>
 <table>
 <thead>
@@ -3555,6 +3555,7 @@ S: A008 OK LOGOUT completed
 <li>RFC 2177: IMAP4 IDLE command.</li>
 <li>RFC 8314: Cleartext Considered Obsolete: Use of TLS for Email Submission and Access.</li>
 </ul>
+<p>El capítulo desarrolla principalmente el CE1 (protocolos de envío y recogida), y proporciona la base conceptual para CE3 (acceso de usuarios), CE5 (seguridad), CE6 (acceso remoto a buzones) y CE7 (utilización de clientes). La implantación efectiva y la comprobación experimental se abordarán en los documentos específicos.</p>
 <h2 id="el-servicio-dns-y-el-correo-electrónico">EL SERVICIO DNS Y EL CORREO ELECTRÓNICO </h2>
 <h3 id="relación-entre-el-servicio-dns-y-el-correo-electrónico">RELACIÓN ENTRE EL SERVICIO DNS Y EL CORREO ELECTRÓNICO </h3>
 <p>El DNS (Domain Name System) es un sistema distribuido y jerárquico que permite consultar información asociada a nombres de dominio. En el correo electrónico desempeña una función fundamental: localizar los servidores encargados de aceptar mensajes para un dominio y proporcionar información que ayuda a verificar la identidad y la legitimidad de los sistemas emisores.</p>
@@ -3898,7 +3899,7 @@ Consulta TXT: correo2026._domainkey.empresa.example.
 </tr>
 </tbody>
 </table>
-<p>El funcionamiento detallado, los resultados de validación y los problemas asociados al reenvío se desarrollarán posteriormente.</p>
+<p>El funcionamiento detallado, los resultados de validación y los problemas asociados al reenvío se desarrollarán en el capítulo 8.</p>
 <p><img src="./assets/C04-5.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
 <h3 id="configuración-dns-en-entornos-locales-y-públicos">CONFIGURACIÓN DNS EN ENTORNOS LOCALES Y PÚBLICOS </h3>
 <h4 id="entorno-local-de-laboratorio">ENTORNO LOCAL DE LABORATORIO </h4>
@@ -4685,6 +4686,7 @@ nslookup -type=TXT _dmarc.empresa.example
 <li>RFC 9051: Internet Message Access Protocol (IMAP) – Version 4rev2.</li>
 <li>RFC 1939: Post Office Protocol – Version 3.</li>
 </ul>
+<p>Los detalles de instalación, ficheros de configuración y comandos de administración de aplicaciones concretas se reservan para los documentos de implementación. Este capítulo proporciona la base conceptual para los criterios CE2, CE3, CE5 y CE6, con especial atención a los requisitos y decisiones de configuración. La adquisición de las destrezas prácticas requiere la implantación y verificación posterior del servicio.</p>
 <h2 id="gestión-de-usuarios-buzones-y-alias">GESTIÓN DE USUARIOS, BUZONES Y ALIAS </h2>
 <h3 id="introducción-a-la-gestión-de-cuentas-de-correo-electrónico">INTRODUCCIÓN A LA GESTIÓN DE CUENTAS DE CORREO ELECTRÓNICO </h3>
 <p>La gestión de cuentas permite determinar quién puede utilizar el servicio de correo, qué direcciones puede recibir y utilizar como remitente, dónde se almacenan los mensajes y qué recursos se asignan a cada persona. Es una función administrativa que relaciona el servicio SMTP, el agente de entrega (MDA), el almacenamiento y los servicios de acceso POP3 e IMAP.</p>
@@ -5438,6 +5440,7 @@ S: 221 Bye
 <li>RFC 4314: IMAP4 Access Control List (ACL) Extension.</li>
 <li>RFC 9208: IMAP QUOTA Extension.</li>
 </ul>
+<p>Este capítulo desarrolla la base conceptual de los criterios CE3 y CE4 (cuentas y alias) y prepara los criterios CE5, CE6 y CE7. La creación efectiva de cuentas, la configuración de los servicios y la verificación real se abordarán en los documentos de implementación correspondientes.</p>
 <h2 id="seguridad-y-prevención-del-uso-indebido-del-servicio-de-correo">SEGURIDAD Y PREVENCIÓN DEL USO INDEBIDO DEL SERVICIO DE CORREO </h2>
 <h3 id="introducción-a-la-seguridad-del-correo-electrónico">INTRODUCCIÓN A LA SEGURIDAD DEL CORREO ELECTRÓNICO </h3>
 <p>El servicio de correo electrónico intercambia información entre organizaciones que no necesariamente mantienen una relación de confianza. Un servidor debe aceptar comunicaciones legítimas procedentes de otros dominios y, al mismo tiempo, impedir que terceros utilicen sus recursos para distribuir mensajes fraudulentos, saturar el sistema o acceder a buzones ajenos.</p>
