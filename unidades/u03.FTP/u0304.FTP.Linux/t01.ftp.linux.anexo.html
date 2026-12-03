@@ -1,0 +1,1448 @@
+<!DOCTYPE html><html><head>
+      <title>SER</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      @import url(https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css);
+code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/catamaran/v28/o-0bIpQoyXQa2RxT7-5B6Ryxs2E_6n1iPHjd5a7dvg.ttf) format('truetype');
+}
+.markdown-preview.markdown-preview {
+  font-family: Verdana, Arial, "Times New Roman", sans-serif;
+  font-size: 14px;
+}
+.markdown-preview.markdown-preview .box_bg_lightgray {
+  background-color: #f5f5f5;
+  border: 2px solid #969696;
+  padding: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .box_bg_lightgreen {
+  background-color: #f5faf5;
+  border: 2px solid #969b96;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .contenedor {
+  display: flex;
+  justify-content: center;
+  margin: 30px auto 30px auto;
+}
+.markdown-preview.markdown-preview .fondo {
+  background: url(https://ser.smr2.iesdoctorbalmis.info/assets/fondo.png);
+  background-size: cover;
+  width: 75%;
+  height: 160px;
+  border-radius: 10px;
+  position: relative;
+}
+.markdown-preview.markdown-preview .cita {
+  font-family: Arial;
+  font-style: italic;
+  font-weight: 600;
+  text-align: justify;
+  line-height: 1.5rem;
+  opacity: 0.6;
+  color: white;
+  padding: 5rem;
+  position: relative;
+  top: 50%;
+  left: 50%;
+  font-size: 1.3rem;
+  transform: translate(-50%, -50%);
+}
+.markdown-preview.markdown-preview .abre_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-left: 30px;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, -15%);
+}
+.markdown-preview.markdown-preview .cierra_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-right: 30px;
+  right: 0%;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, 55%);
+}
+.markdown-preview.markdown-preview .autor {
+  font-family: Arial;
+  color: white;
+  margin: 0px;
+  padding-left: 30px;
+  position: absolute;
+  top: 83%;
+  font-size: 1rem;
+}
+.markdown-preview.markdown-preview .flotante {
+  display: flex;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: center;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview .flotante_izq {
+  margin-right: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: auto;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: auto;
+  }
+}
+.markdown-preview.markdown-preview .galeria_imagenes {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview table {
+  table-layout: auto !important;
+  width: fit-content !important;
+  max-width: none !important;
+  border-collapse: collapse !important;
+  text-indent: 0cm !important;
+  text-align: left !important;
+}
+.markdown-preview.markdown-preview .style-normal {
+  text-indent: 0.5cm;
+  text-align: justify;
+}
+.markdown-preview.markdown-preview .style-example {
+  text-indent: 0cm;
+  text-align: justify;
+  font-size: small;
+}
+.markdown-preview.markdown-preview .style-note {
+  text-align: justify;
+  font-size: x-small;
+}
+.markdown-preview.markdown-preview .style-title {
+  text-indent: 0cm;
+  text-align: center;
+}
+.markdown-preview.markdown-preview .style-list {
+  text-indent: 0cm;
+  text-align: justify;
+}
+.markdown-preview.markdown-preview .style-table-content table {
+  background-color: #f0f9ff !important;
+  border-style: none !important;
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+.markdown-preview.markdown-preview .style-table-content th,
+.markdown-preview.markdown-preview .style-table-content td {
+  border-style: none !important;
+  vertical-align: top !important;
+}
+.markdown-preview.markdown-preview .style-table-content th:first-child,
+.markdown-preview.markdown-preview .style-table-content td:first-child {
+  width: 200px !important;
+}
+.markdown-preview.markdown-preview .md-toc {
+  background-color: rgba(173, 216, 230, 0.4) !important;
+}
+.markdown-preview.markdown-preview pre,
+.markdown-preview.markdown-preview code {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+  white-space: pre-wrap;
+}
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<div class="style-title">
+<p><img src="../../../assets/img-BalmisHeader.png" alt="BALMIS"></p>
+<h1 id="pam">PAM </h1>
+</div>
+<p>📙<a href="./t01.ftp.linux.anexo.pdf">Descargar PDF</a></p>
+<div class="md-toc">
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="0">
+  <a href="#pam" class="md-toc-link">PAM</a>
+</summary>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#infraestructura-de-autenticación-pam-en-linux" class="md-toc-link">INFRAESTRUCTURA DE AUTENTICACIÓN PAM EN LINUX</a>
+</summary>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#introducción-a-pam" class="md-toc-link">INTRODUCCIÓN A PAM</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#concepto-de-pluggable-authentication-modules" class="md-toc-link">CONCEPTO DE PLUGGABLE AUTHENTICATION MODULES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#necesidad-de-una-infraestructura-de-autenticación-modular" class="md-toc-link">NECESIDAD DE UNA INFRAESTRUCTURA DE AUTENTICACIÓN MODULAR</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#arquitectura-de-linux-pam" class="md-toc-link">ARQUITECTURA DE LINUX-PAM</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#aplicaciones-y-servicios-compatibles-con-pam" class="md-toc-link">APLICACIONES Y SERVICIOS COMPATIBLES CON PAM</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#separación-entre-aplicación-y-mecanismo-de-autenticación" class="md-toc-link">SEPARACIÓN ENTRE APLICACIÓN Y MECANISMO DE AUTENTICACIÓN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#diferencias-y-relación-entre-pam-y-nss" class="md-toc-link">DIFERENCIAS Y RELACIÓN ENTRE PAM Y NSS</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#arquitectura-y-funcionamiento" class="md-toc-link">ARQUITECTURA Y FUNCIONAMIENTO</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#bibliotecas-y-módulos-pam" class="md-toc-link">BIBLIOTECAS Y MÓDULOS PAM</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#aplicaciones-consumidoras-de-pam" class="md-toc-link">APLICACIONES CONSUMIDORAS DE PAM</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#identificación-del-servicio-pam" class="md-toc-link">IDENTIFICACIÓN DEL SERVICIO PAM</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#gestión-de-la-autenticación-auth" class="md-toc-link">GESTIÓN DE LA AUTENTICACIÓN (AUTH)</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#gestión-de-cuentas-account" class="md-toc-link">GESTIÓN DE CUENTAS (ACCOUNT)</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#gestión-de-contraseñas-password" class="md-toc-link">GESTIÓN DE CONTRASEÑAS (PASSWORD)</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#gestión-de-sesiones-session" class="md-toc-link">GESTIÓN DE SESIONES (SESSION)</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#ciclo-de-vida-de-una-sesión-pam" class="md-toc-link">CICLO DE VIDA DE UNA SESIÓN PAM</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#archivos-de-configuración" class="md-toc-link">ARCHIVOS DE CONFIGURACIÓN</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#archivo-etcpamconf" class="md-toc-link">ARCHIVO /ETC/PAM.CONF</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#directorio-etcpamd" class="md-toc-link">DIRECTORIO /ETC/PAM.D</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#directorio-etcsecurity" class="md-toc-link">DIRECTORIO /ETC/SECURITY</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#ubicación-de-los-módulos-pam" class="md-toc-link">UBICACIÓN DE LOS MÓDULOS PAM</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#archivos-comunes-de-debian" class="md-toc-link">ARCHIVOS COMUNES DE DEBIAN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#configuraciones-compartidas-y-específicas" class="md-toc-link">CONFIGURACIONES COMPARTIDAS Y ESPECÍFICAS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#herramienta-pam-auth-update-en-debian" class="md-toc-link">HERRAMIENTA PAM-AUTH-UPDATE EN DEBIAN</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#sintaxis-y-evaluación-de-las-reglas-pam" class="md-toc-link">SINTAXIS Y EVALUACIÓN DE LAS REGLAS PAM</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#estructura-de-una-regla" class="md-toc-link">ESTRUCTURA DE UNA REGLA</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#tipo-de-gestión" class="md-toc-link">TIPO DE GESTIÓN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#campo-de-control" class="md-toc-link">CAMPO DE CONTROL</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-y-argumentos" class="md-toc-link">MÓDULO Y ARGUMENTOS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#control-required" class="md-toc-link">CONTROL REQUIRED</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#control-requisite" class="md-toc-link">CONTROL REQUISITE</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#control-sufficient" class="md-toc-link">CONTROL SUFFICIENT</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#control-optional" class="md-toc-link">CONTROL OPTIONAL</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#controles-include-y-substack" class="md-toc-link">CONTROLES INCLUDE Y SUBSTACK</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#sintaxis-extendida-de-los-controles" class="md-toc-link">SINTAXIS EXTENDIDA DE LOS CONTROLES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#códigos-de-retorno-de-los-módulos" class="md-toc-link">CÓDIGOS DE RETORNO DE LOS MÓDULOS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#saltos-y-evaluación-condicional" class="md-toc-link">SALTOS Y EVALUACIÓN CONDICIONAL</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#orden-de-ejecución-de-las-reglas" class="md-toc-link">ORDEN DE EJECUCIÓN DE LAS REGLAS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#ejemplos-de-evaluación-de-pilas-pam" class="md-toc-link">EJEMPLOS DE EVALUACIÓN DE PILAS PAM</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#errores-habituales-de-diseño" class="md-toc-link">ERRORES HABITUALES DE DISEÑO</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#módulos-de-autenticación" class="md-toc-link">MÓDULOS DE AUTENTICACIÓN</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_unix" class="md-toc-link">MÓDULO PAM_UNIX</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_userdb" class="md-toc-link">MÓDULO PAM_USERDB</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_ldap" class="md-toc-link">MÓDULO PAM_LDAP</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_sss" class="md-toc-link">MÓDULO PAM_SSS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_google_authenticator" class="md-toc-link">MÓDULO PAM_GOOGLE_AUTHENTICATOR</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#combinación-de-mecanismos-de-autenticación" class="md-toc-link">COMBINACIÓN DE MECANISMOS DE AUTENTICACIÓN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#introducción-a-la-autenticación-multifactor" class="md-toc-link">INTRODUCCIÓN A LA AUTENTICACIÓN MULTIFACTOR</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#módulos-de-autorización-y-control-de-acceso" class="md-toc-link">MÓDULOS DE AUTORIZACIÓN Y CONTROL DE ACCESO</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_listfile" class="md-toc-link">MÓDULO PAM_LISTFILE</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_shells" class="md-toc-link">MÓDULO PAM_SHELLS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_access" class="md-toc-link">MÓDULO PAM_ACCESS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_time" class="md-toc-link">MÓDULO PAM_TIME</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_succeed_if" class="md-toc-link">MÓDULO PAM_SUCCEED_IF</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_nologin" class="md-toc-link">MÓDULO PAM_NOLOGIN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_localuser" class="md-toc-link">MÓDULO PAM_LOCALUSER</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_faillock" class="md-toc-link">MÓDULO PAM_FAILLOCK</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#combinación-de-restricciones-de-acceso" class="md-toc-link">COMBINACIÓN DE RESTRICCIONES DE ACCESO</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#módulos-de-gestión-de-sesiones-y-recursos" class="md-toc-link">MÓDULOS DE GESTIÓN DE SESIONES Y RECURSOS</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_mount" class="md-toc-link">MÓDULO PAM_MOUNT</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_exec" class="md-toc-link">MÓDULO PAM_EXEC</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_limits" class="md-toc-link">MÓDULO PAM_LIMITS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_mkhomedir" class="md-toc-link">MÓDULO PAM_MKHOMEDIR</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_umask" class="md-toc-link">MÓDULO PAM_UMASK</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_env" class="md-toc-link">MÓDULO PAM_ENV</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_namespace" class="md-toc-link">MÓDULO PAM_NAMESPACE</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#gestión-de-sesiones-simultáneas" class="md-toc-link">GESTIÓN DE SESIONES SIMULTÁNEAS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#preparación-y-limpieza-del-entorno-de-trabajo" class="md-toc-link">PREPARACIÓN Y LIMPIEZA DEL ENTORNO DE TRABAJO</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#módulos-auxiliares" class="md-toc-link">MÓDULOS AUXILIARES</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_permit" class="md-toc-link">MÓDULO PAM_PERMIT</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_deny" class="md-toc-link">MÓDULO PAM_DENY</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_warn" class="md-toc-link">MÓDULO PAM_WARN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_debug" class="md-toc-link">MÓDULO PAM_DEBUG</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_echo" class="md-toc-link">MÓDULO PAM_ECHO</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#módulos-de-gestión-de-contraseñas" class="md-toc-link">MÓDULOS DE GESTIÓN DE CONTRASEÑAS</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#gestión-de-contraseñas-mediante-pam_unix" class="md-toc-link">GESTIÓN DE CONTRASEÑAS MEDIANTE PAM_UNIX</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_pwquality" class="md-toc-link">MÓDULO PAM_PWQUALITY</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#módulo-pam_pwhistory" class="md-toc-link">MÓDULO PAM_PWHISTORY</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#políticas-de-calidad-de-contraseñas" class="md-toc-link">POLÍTICAS DE CALIDAD DE CONTRASEÑAS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#historial-y-reutilización-de-contraseñas" class="md-toc-link">HISTORIAL Y REUTILIZACIÓN DE CONTRASEÑAS</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#integración-de-pam-con-diferentes-servicios" class="md-toc-link">INTEGRACIÓN DE PAM CON DIFERENTES SERVICIOS</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#integración-con-vsftpd" class="md-toc-link">INTEGRACIÓN CON VSFTPD</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#integración-con-openssh" class="md-toc-link">INTEGRACIÓN CON OPENSSH</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#integración-con-login" class="md-toc-link">INTEGRACIÓN CON LOGIN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#integración-con-su" class="md-toc-link">INTEGRACIÓN CON SU</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#integración-con-sudo" class="md-toc-link">INTEGRACIÓN CON SUDO</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#integración-con-dovecot" class="md-toc-link">INTEGRACIÓN CON DOVECOT</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#diferencias-en-el-uso-de-pam-según-la-aplicación" class="md-toc-link">DIFERENCIAS EN EL USO DE PAM SEGÚN LA APLICACIÓN</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#comprobación-y-diagnóstico" class="md-toc-link">COMPROBACIÓN Y DIAGNÓSTICO</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#instalación-y-utilización-de-pamtester" class="md-toc-link">INSTALACIÓN Y UTILIZACIÓN DE PAMTESTER</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#comprobación-de-la-autenticación" class="md-toc-link">COMPROBACIÓN DE LA AUTENTICACIÓN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#comprobación-de-las-restricciones-de-acceso" class="md-toc-link">COMPROBACIÓN DE LAS RESTRICCIONES DE ACCESO</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#comprobación-de-la-apertura-y-cierre-de-sesiones" class="md-toc-link">COMPROBACIÓN DE LA APERTURA Y CIERRE DE SESIONES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#consulta-de-registros-mediante-journalctl" class="md-toc-link">CONSULTA DE REGISTROS MEDIANTE JOURNALCTL</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#diagnóstico-de-errores" class="md-toc-link">DIAGNÓSTICO DE ERRORES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#recuperación-ante-configuraciones-incorrectas" class="md-toc-link">RECUPERACIÓN ANTE CONFIGURACIONES INCORRECTAS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#buenas-prácticas-de-seguridad" class="md-toc-link">BUENAS PRÁCTICAS DE SEGURIDAD</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#referencia-rápida-de-módulos-pam" class="md-toc-link">REFERENCIA RÁPIDA DE MÓDULOS PAM</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#nombre-y-finalidad" class="md-toc-link">NOMBRE Y FINALIDAD</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#paquete-de-debian-y-tipos-de-gestión-admitidos" class="md-toc-link">PAQUETE DE DEBIAN Y TIPOS DE GESTIÓN ADMITIDOS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#argumentos-y-archivos-de-configuración" class="md-toc-link">ARGUMENTOS Y ARCHIVOS DE CONFIGURACIÓN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#aplicaciones-y-servicios-compatibles" class="md-toc-link">APLICACIONES Y SERVICIOS COMPATIBLES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#referencias-a-páginas-del-manual" class="md-toc-link">REFERENCIAS A PÁGINAS DEL MANUAL</a>
+</div>
+</details>
+</details>
+</details>
+</div>
+<div style="page-break-after:always;"></div>
+<h2 id="infraestructura-de-autenticación-pam-en-linux">INFRAESTRUCTURA DE AUTENTICACIÓN PAM EN LINUX </h2>
+<p>Material autónomo de consulta para Servicios en Red. Debian 13 (Trixie). Aplicable a FTP, SSH, correo y otros servicios. Los ejemplos son fragmentos de configuración salvo cuando se identifica expresamente una pila completa de pruebas. Los comandos administrativos se ejecutan como root en el equipo que presta el servicio. No sustituir las pilas de producción por fragmentos de este anexo. Se presupone una cuenta de prueba local <code>alumno</code> y, cuando se indique, un grupo <code>ftpventas</code>.</p>
+<h3 id="introducción-a-pam">INTRODUCCIÓN A PAM </h3>
+<h4 id="concepto-de-pluggable-authentication-modules">CONCEPTO DE PLUGGABLE AUTHENTICATION MODULES </h4>
+<p>Linux-PAM proporciona una interfaz para que una aplicación delegue operaciones relacionadas con la identidad y el acceso. No es un servidor de autenticación independiente ni una base de datos de usuarios. Una aplicación enlazada con libpam invoca funciones de la biblioteca y recibe un resultado.</p>
+<h4 id="necesidad-de-una-infraestructura-de-autenticación-modular">NECESIDAD DE UNA INFRAESTRUCTURA DE AUTENTICACIÓN MODULAR </h4>
+<p>Sin una interfaz común, cada aplicación tendría que implementar sus propios mecanismos de comprobación de contraseñas, restricciones y sesiones. PAM permite cambiar la política de un servicio sin recompilarlo, siempre que la aplicación soporte las operaciones necesarias.</p>
+<h4 id="arquitectura-de-linux-pam">ARQUITECTURA DE LINUX-PAM </h4>
+<p>La aplicación inicia una transacción con un nombre de servicio; la biblioteca localiza la configuración, carga los módulos compartidos y combina sus resultados. La conversación PAM permite solicitar información al usuario a través de la aplicación.</p>
+<h4 id="aplicaciones-y-servicios-compatibles-con-pam">APLICACIONES Y SERVICIOS COMPATIBLES CON PAM </h4>
+<p>OpenSSH, vsftpd, login, su, sudo y Dovecot pueden utilizar PAM. No todos ejecutan las cuatro familias de operaciones. Por ejemplo, un servidor FTP normalmente no permite cambiar una contraseña mediante el protocolo.</p>
+<h4 id="separación-entre-aplicación-y-mecanismo-de-autenticación">SEPARACIÓN ENTRE APLICACIÓN Y MECANISMO DE AUTENTICACIÓN </h4>
+<p>La aplicación controla el protocolo, establece la identidad efectiva y decide cómo reaccionar al resultado de PAM. El módulo comprueba una condición o ejecuta una acción; no concede por sí mismo permisos sobre archivos ni abre un puerto de red.</p>
+<h4 id="diferencias-y-relación-entre-pam-y-nss">DIFERENCIAS Y RELACIÓN ENTRE PAM Y NSS </h4>
+<p>NSS resuelve nombres de usuarios, UID, GID, grupos y otros objetos a través de /etc/nsswitch.conf. PAM verifica credenciales y políticas. getent passwd alumno comprueba la resolución de una identidad, no su contraseña. Un usuario virtual autenticado con pam_userdb puede carecer de identidad POSIX y necesitar un mapeador.</p>
+<p><img src="./assets/C01-1a.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="arquitectura-y-funcionamiento">ARQUITECTURA Y FUNCIONAMIENTO </h3>
+<h4 id="bibliotecas-y-módulos-pam">BIBLIOTECAS Y MÓDULOS PAM </h4>
+<p><a href="http://libpam.so">libpam.so</a> proporciona la interfaz de gestión. Los módulos .so se cargan dinámicamente y exportan las funciones correspondientes a los tipos que soportan.</p>
+<h4 id="aplicaciones-consumidoras-de-pam">APLICACIONES CONSUMIDORAS DE PAM </h4>
+<p>La aplicación aporta datos como PAM_USER, PAM_SERVICE, PAM_RHOST y PAM_TTY. Algunos pueden estar ausentes; las restricciones deben comprobarse con el contexto real.</p>
+<h4 id="identificación-del-servicio-pam">IDENTIFICACIÓN DEL SERVICIO PAM </h4>
+<p>pam_start() selecciona el nombre de servicio; por ejemplo sshd o vsftpd. No equivale necesariamente al nombre del ejecutable. vsftpd permite seleccionar otro nombre con pam_service_name.</p>
+<h4 id="gestión-de-la-autenticación-auth">GESTIÓN DE LA AUTENTICACIÓN (AUTH) </h4>
+<p>pam_authenticate() comprueba credenciales y otros requisitos. pam_setcred() establece o elimina credenciales auxiliares. Una autenticación correcta no implica que la cuenta esté autorizada.</p>
+<h4 id="gestión-de-cuentas-account">GESTIÓN DE CUENTAS (ACCOUNT) </h4>
+<p>pam_acct_mgmt() comprueba vigencia, horarios, origen y otros requisitos. Puede devolver PAM_NEW_AUTHTOK_REQD si se necesita cambiar la contraseña.</p>
+<h4 id="gestión-de-contraseñas-password">GESTIÓN DE CONTRASEÑAS (PASSWORD) </h4>
+<p>pam_chauthtok() coordina la actualización de credenciales. Normalmente existe una fase preliminar y otra de actualización. No se ejecuta en cada inicio de sesión.</p>
+<h4 id="gestión-de-sesiones-session">GESTIÓN DE SESIONES (SESSION) </h4>
+<p>pam_open_session() y pam_close_session() permiten preparar y liberar recursos. No garantizan que la limpieza se ejecute ante un apagado o una terminación abrupta.</p>
+<h4 id="ciclo-de-vida-de-una-sesión-pam">CICLO DE VIDA DE UNA SESIÓN PAM </h4>
+<p>Una secuencia frecuente es iniciar la transacción, autenticar, comprobar cuenta, establecer credenciales, abrir sesión, prestar el servicio, cerrar sesión y finalizar la transacción. La aplicación puede omitir fases según su diseño.</p>
+<p><img src="./assets/C01-2a.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="archivos-de-configuración">ARCHIVOS DE CONFIGURACIÓN </h3>
+<h4 id="archivo-etcpamconf">ARCHIVO /ETC/PAM.CONF </h4>
+<p>Formato histórico: servicio tipo control módulo argumentos. En Debian se utiliza normalmente /etc/pam.d, que tiene precedencia en la selección de la configuración.</p>
+<h4 id="directorio-etcpamd">DIRECTORIO /ETC/PAM.D </h4>
+<p>Cada archivo representa una política de servicio. Dentro de él se omite el campo servicio. El archivo other actúa como política de reserva cuando no existe una específica; conviene conservar su política restrictiva.</p>
+<h4 id="directorio-etcsecurity">DIRECTORIO /ETC/SECURITY </h4>
+<p>Contiene políticas de módulos como access.conf, time.conf, limits.conf, faillock.conf y pwhistory.conf. No todos los módulos usan este directorio.</p>
+<h4 id="ubicación-de-los-módulos-pam">UBICACIÓN DE LOS MÓDULOS PAM </h4>
+<p>En Debian multiarch la ubicación depende de la arquitectura. Localizar los archivos instalados en lugar de fijar una ruta absoluta:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>dpkg -L libpam-modules | grep "/pam_.*\.so$"
+dpkg -L libpam-ldapd | grep pam_ldap.so
+</code></pre><h4 id="archivos-comunes-de-debian">ARCHIVOS COMUNES DE DEBIAN </h4>
+<p>common-auth, common-account, common-password y common-session comparten políticas entre servicios. common-session-noninteractive se usa para determinadas sesiones no interactivas. Revisar el contenido efectivo antes de añadir reglas.</p>
+<h4 id="configuraciones-compartidas-y-específicas">CONFIGURACIONES COMPARTIDAS Y ESPECÍFICAS </h4>
+<p>Una restricción exclusiva de FTP debe residir en la pila de FTP. Añadirla a common-account puede afectar simultáneamente a SSH, sudo y login. Los archivos deben ser propiedad de root y no modificables por usuarios ordinarios.</p>
+<h4 id="herramienta-pam-auth-update-en-debian">HERRAMIENTA PAM-AUTH-UPDATE EN DEBIAN </h4>
+<p>Gestiona perfiles de autenticación de paquetes y genera partes de los archivos comunes. Consultar pam-auth-update(8) y /usr/share/pam-configs. Antes de ejecutar la herramienta, respaldar /etc/pam.d y conservar una sesión administrativa abierta. No usar --force de forma rutinaria.</p>
+<p><img src="./assets/C01-3a.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="sintaxis-y-evaluación-de-las-reglas-pam">SINTAXIS Y EVALUACIÓN DE LAS REGLAS PAM </h3>
+<h4 id="estructura-de-una-regla">ESTRUCTURA DE UNA REGLA </h4>
+<p>En /etc/pam.d/servicio cada línea tiene cuatro campos lógicos:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>tipo control modulo.so argumentos
+</code></pre><h4 id="tipo-de-gestión">TIPO DE GESTIÓN </h4>
+<p>auth, account, password o session. Solo se evalúa la pila de la operación invocada. Una regla account no reemplaza una regla auth.</p>
+<h4 id="campo-de-control">CAMPO DE CONTROL </h4>
+<p>Define cómo afecta el retorno del módulo al resultado acumulado y si continúa la evaluación. Debe diseñarse la pila como conjunto.</p>
+<h4 id="módulo-y-argumentos">MÓDULO Y ARGUMENTOS </h4>
+<p>El nombre puede resolverse en el directorio de módulos. Los argumentos dependen del módulo; un parámetro válido en uno no tiene por qué existir en otro.</p>
+<h4 id="control-required">CONTROL REQUIRED </h4>
+<p>Un fallo se recuerda y se siguen evaluando las reglas; un éxito posterior no borra el fallo obligatorio.</p>
+<h4 id="control-requisite">CONTROL REQUISITE </h4>
+<p>Un fallo termina inmediatamente la evaluación con error. Es útil cuando continuar carece de sentido, aunque puede revelar diferencias de comportamiento.</p>
+<h4 id="control-sufficient">CONTROL SUFFICIENT </h4>
+<p>Un éxito permite finalizar con éxito si no existe un fallo obligatorio previo. Un fallo del módulo no es por sí solo fatal. Puede omitir reglas posteriores, por lo que no debe preceder controles imprescindibles sin analizar el flujo.</p>
+<h4 id="control-optional">CONTROL OPTIONAL </h4>
+<p>El resultado normalmente no determina el resultado final cuando hay otros módulos decisivos. Si es el único módulo de la pila sí puede importar. No utilizarlo para una restricción obligatoria.</p>
+<h4 id="controles-include-y-substack">CONTROLES INCLUDE Y SUBSTACK </h4>
+<p>include incorpora las reglas del tipo indicado de otro archivo. substack delimita el efecto de done y die al bloque interno; un salto desde fuera cuenta la subpila como una unidad. Debian utiliza también @include common-auth.</p>
+<h4 id="sintaxis-extendida-de-los-controles">SINTAXIS EXTENDIDA DE LOS CONTROLES </h4>
+<p>Permite asociar cada código de retorno a una acción. Ejemplo:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth [success=1 default=bad] pam_unix.so
+auth requisite pam_deny.so
+auth required pam_permit.so
+</code></pre><p>En este ejemplo didáctico, éxito de pam_unix salta la denegación; cualquier otro resultado conserva un fallo o llega a pam_deny. No sustituye a common-auth de Debian.</p>
+<h4 id="códigos-de-retorno-de-los-módulos">CÓDIGOS DE RETORNO DE LOS MÓDULOS </h4>
+<p>PAM_SUCCESS, PAM_AUTH_ERR, PAM_USER_UNKNOWN, PAM_IGNORE, PAM_PERM_DENIED y PAM_NEW_AUTHTOK_REQD son ejemplos. El resultado depende de la operación y el módulo.</p>
+<h4 id="saltos-y-evaluación-condicional">SALTOS Y EVALUACIÓN CONDICIONAL </h4>
+<p>Las acciones incluyen ignore, bad, die, ok, done, reset y un entero N que salta N entradas. El efecto exacto de un salto sobre el resultado depende de la operación. Evitar saltos calculados sin verificar todas las ramas.</p>
+<h4 id="orden-de-ejecución-de-las-reglas">ORDEN DE EJECUCIÓN DE LAS REGLAS </h4>
+<p>Los controles obligatorios deben situarse de forma que ningún éxito anticipado los omita. Analizar también el cierre de sesión y los efectos de incluir archivos comunes.</p>
+<h4 id="ejemplos-de-evaluación-de-pilas-pam">EJEMPLOS DE EVALUACIÓN DE PILAS PAM </h4>
+<p>Con dos reglas required, ambas han de satisfacer sus requisitos. Si la primera falla y la segunda tiene éxito, el resultado sigue siendo negativo. Con una regla sufficient exitosa al comienzo, la segunda podría no ejecutarse.</p>
+<h4 id="errores-habituales-de-diseño">ERRORES HABITUALES DE DISEÑO </h4>
+<p>Confundir autenticación con autorización, usar pam_permit como autenticador, omitir un valor default en controles extendidos, editar archivos comunes sin evaluar el impacto y dejar listas de seguridad modificables por usuarios.</p>
+<p><img src="./assets/C01-4a.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Fallo</th>
+<th>Éxito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>required</td>
+<td>Recuerda fallo y continúa</td>
+<td>Continúa</td>
+</tr>
+<tr>
+<td>requisite</td>
+<td>Termina con fallo</td>
+<td>Continúa</td>
+</tr>
+<tr>
+<td>sufficient</td>
+<td>Normalmente continúa</td>
+<td>Puede terminar con éxito</td>
+</tr>
+<tr>
+<td>optional</td>
+<td>Normalmente no decisivo</td>
+<td>Normalmente no decisivo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="módulos-de-autenticación">MÓDULOS DE AUTENTICACIÓN </h3>
+<h4 id="módulo-pam_unix">MÓDULO PAM_UNIX </h4>
+<p><strong>Finalidad:</strong> Comprueba cuentas Unix y gestiona sus credenciales y caducidad</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> try_first_pass, use_first_pass, nullok, yescrypt, use_authtok (según tipo).</p>
+<p><strong>Archivos asociados:</strong> /etc/passwd, /etc/shadow, /etc/login.defs.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth required pam_unix.so
+</code></pre><p><strong>Aplicación:</strong> FTP local, SSH con contraseña, login y sudo.</p>
+<p><strong>Precauciones:</strong> No añadir nullok para permitir contraseñas vacías; las opciones de hash corresponden a password, no a auth.</p>
+<p>Referencia: <code>man 8 pam_unix</code>.</p>
+<h4 id="módulo-pam_userdb">MÓDULO PAM_USERDB </h4>
+<p><strong>Finalidad:</strong> Valida identidades contra una base clave-valor Berkeley DB</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account.</p>
+<p><strong>Argumentos principales:</strong> db=ruta sin .db, crypt=crypt, crypt=none, try_first_pass.</p>
+<p><strong>Archivos asociados:</strong> Base .db protegida por root.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth required pam_userdb.so db=/etc/vsftpd/virtual/credentials crypt=crypt
+account required pam_userdb.so db=/etc/vsftpd/virtual/credentials
+</code></pre><p><strong>Aplicación:</strong> Usuarios virtuales de FTP; véase capítulo 7.</p>
+<p><strong>Precauciones:</strong> No crea UID; evitar texto claro y debug; confirmar formato con db5.3-util y comprobar ambos tipos.</p>
+<p>Referencia: <code>man 8 pam_userdb</code>.</p>
+<h4 id="módulo-pam_ldap">MÓDULO PAM_LDAP </h4>
+<p><strong>Finalidad:</strong> Delega la autenticación y otras consultas de cuenta en nslcd</p>
+<p><strong>Paquete:</strong> <code>libpam-ldapd</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> use_first_pass, try_first_pass, minimum_uid (según versión y operación).</p>
+<p><strong>Archivos asociados:</strong> /etc/nslcd.conf; CA de confianza.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth required pam_ldap.so
+account required pam_ldap.so
+</code></pre><p><strong>Aplicación:</strong> FTP y SSH con identidades LDAP.</p>
+<p><strong>Precauciones:</strong> No confundir con el antiguo libpam-ldap; session puede no realizar trabajo útil; exigir TLS validado y verificar NSS cuando se requiera UID.</p>
+<p>Referencia: <code>man 8 pam_ldap</code>.</p>
+<h4 id="módulo-pam_sss">MÓDULO PAM_SSS </h4>
+<p><strong>Finalidad:</strong> Utiliza SSSD como intermediario de identidad y autenticación</p>
+<p><strong>Paquete:</strong> <code>libpam-sss</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> use_first_pass, forward_pass, domains=, ignore_unknown_user.</p>
+<p><strong>Archivos asociados:</strong> /etc/sssd/sssd.conf.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth required pam_sss.so
+account required pam_sss.so
+</code></pre><p><strong>Aplicación:</strong> SSH y servicios con LDAP, AD o IPA.</p>
+<p><strong>Precauciones:</strong> Requiere SSSD configurado; no habilitar ignorar errores sin una política de respaldo explícita.</p>
+<p>Referencia: <code>man 8 pam_sss</code>.</p>
+<h4 id="módulo-pam_google_authenticator">MÓDULO PAM_GOOGLE_AUTHENTICATOR </h4>
+<p><strong>Finalidad:</strong> Comprueba códigos TOTP o HOTP</p>
+<p><strong>Paquete:</strong> <code>libpam-google-authenticator</code>. <strong>Tipos admitidos:</strong> auth.</p>
+<p><strong>Argumentos principales:</strong> secret=, forward_pass, noskewadj, nullok.</p>
+<p><strong>Archivos asociados:</strong> ~/.google_authenticator.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth required pam_google_authenticator.so
+</code></pre><p><strong>Aplicación:</strong> SSH con keyboard-interactive y segundo factor.</p>
+<p><strong>Precauciones:</strong> El usuario debe registrar el secreto; nullok permite ausencia de secreto; FTP convencional no ofrece una conversación multifactor adecuada.</p>
+<p>Referencia: <code>man 8 pam_google_authenticator</code>.</p>
+<h4 id="combinación-de-mecanismos-de-autenticación">COMBINACIÓN DE MECANISMOS DE AUTENTICACIÓN </h4>
+<p>Para exigir dos mecanismos, ambos deben ser obligatorios y recibir las credenciales necesarias. La alternativa entre dos backends no equivale a doble factor. Revisar las reglas de conversación y la reutilización del token mediante use_first_pass o forward_pass.</p>
+<h4 id="introducción-a-la-autenticación-multifactor">INTRODUCCIÓN A LA AUTENTICACIÓN MULTIFACTOR </h4>
+<p>Una contraseña y un TOTP constituyen factores distintos. En SSH se puede exigir clave pública y autenticación interactiva PAM. Proteger los secretos, códigos de recuperación y sincronización temporal; no copiar secretos en registros.</p>
+<p><img src="./assets/C01-5a.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="módulos-de-autorización-y-control-de-acceso">MÓDULOS DE AUTORIZACIÓN Y CONTROL DE ACCESO </h3>
+<h4 id="módulo-pam_listfile">MÓDULO PAM_LISTFILE </h4>
+<p><strong>Finalidad:</strong> Comprueba un elemento en una lista de texto</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> item=user|rhost|group|shell|tty|ruser, sense=allow|deny, file=, onerr=fail|succeed, apply=.</p>
+<p><strong>Archivos asociados:</strong> Lista de una entrada por línea.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth required pam_listfile.so item=user sense=allow file=/etc/vsftpd/local-users onerr=fail
+</code></pre><p><strong>Aplicación:</strong> FTP, SSH y otras políticas específicas.</p>
+<p><strong>Precauciones:</strong> No interpreta una lista de redes CIDR como un cortafuegos; proteger el archivo y elegir onerr=fail para listas obligatorias.</p>
+<p>Referencia: <code>man 8 pam_listfile</code>.</p>
+<h4 id="módulo-pam_shells">MÓDULO PAM_SHELLS </h4>
+<p><strong>Finalidad:</strong> Exige que la shell de la cuenta figure en /etc/shells</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account.</p>
+<p><strong>Argumentos principales:</strong> Sin argumentos necesarios.</p>
+<p><strong>Archivos asociados:</strong> /etc/shells; datos NSS.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth required pam_shells.so
+</code></pre><p><strong>Aplicación:</strong> FTP con cuentas locales.</p>
+<p><strong>Precauciones:</strong> No autentica contraseñas; nologin puede ser rechazado; no añadirlo globalmente a /etc/shells sin analizar otros servicios.</p>
+<p>Referencia: <code>man 8 pam_shells</code>.</p>
+<h4 id="módulo-pam_access">MÓDULO PAM_ACCESS </h4>
+<p><strong>Finalidad:</strong> Aplica reglas de acceso según usuario, grupo, origen o terminal</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> account.</p>
+<p><strong>Argumentos principales:</strong> accessfile=, nodns, nodefgroup, fieldsep=, listsep=.</p>
+<p><strong>Archivos asociados:</strong> /etc/security/access.conf y access.d.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>account required pam_access.so accessfile=/etc/security/ftp-access.conf
+</code></pre><p><strong>Aplicación:</strong> FTP y SSH.</p>
+<p><strong>Precauciones:</strong> Primera regla coincidente; añadir denegación final si se desea lista cerrada; comprobar PAM_RHOST y netgroups.</p>
+<p>Referencia: <code>man 8 pam_access</code>.</p>
+<p>Ejemplo de <code>/etc/security/ftp-access.conf</code> para cuentas POSIX:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>+ : (ftpventas) : 172.16.2.0/24
+- : ALL : ALL
+</code></pre><h4 id="módulo-pam_time">MÓDULO PAM_TIME </h4>
+<p><strong>Finalidad:</strong> Evalúa días y franjas horarias del acceso</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> account.</p>
+<p><strong>Argumentos principales:</strong> conffile=, debug, noaudit.</p>
+<p><strong>Archivos asociados:</strong> /etc/security/time.conf.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>account required pam_time.so
+</code></pre><p><strong>Aplicación:</strong> FTP y SSH.</p>
+<p><strong>Precauciones:</strong> No desconecta sesiones existentes; usa la hora del proceso servidor y el nombre del servicio PAM, no el del protocolo.</p>
+<p>Referencia: <code>man 8 pam_time</code>.</p>
+<p>Ejemplo de time.conf para el servicio de pruebas pam-aula:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>pam-aula;*;alumno;Wk0800-1800
+</code></pre><p>Wk representa lunes a viernes. Comprobar límites y zona horaria. Para la política de FTP, véase el apartado 10.21. En una pila aislada se puede ejecutar:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>TZ=Europe/Madrid faketime '2026-12-07 10:00:00' \
+    pamtester -I tty=ftp -I rhost=172.16.2.10 \
+    pam-aula alumno acct_mgmt
+</code></pre><p>faketime modifica la percepción de tiempo del proceso mediante LD_PRELOAD, no el reloj global; su efecto no está garantizado en ejecutables privilegiados o estáticos. Ejecutarlo en el cliente no cambia la hora del servidor.</p>
+<p><img src="./assets/C01-6a.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h4 id="módulo-pam_succeed_if">MÓDULO PAM_SUCCEED_IF </h4>
+<p><strong>Finalidad:</strong> Evalúa condiciones sobre atributos de cuenta y contexto</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> quiet, quiet_success, quiet_fail, use_uid; user ingroup, user innetgr, uid &gt;=, rhost.</p>
+<p><strong>Archivos asociados:</strong> NSS y atributos PAM.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>account required pam_succeed_if.so user ingroup ftpventas
+</code></pre><p><strong>Aplicación:</strong> FTP y SSH; perfiles y bifurcaciones.</p>
+<p><strong>Precauciones:</strong> No confundir grupos POSIX con netgroups; use_uid cambia la identidad evaluada; una condición no autentica por sí sola.</p>
+<p>Referencia: <code>man 8 pam_succeed_if</code>.</p>
+<h4 id="módulo-pam_nologin">MÓDULO PAM_NOLOGIN </h4>
+<p><strong>Finalidad:</strong> Restringe accesos ordinarios durante mantenimiento</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account.</p>
+<p><strong>Argumentos principales:</strong> file=, successok.</p>
+<p><strong>Archivos asociados:</strong> /run/nologin o /etc/nologin.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>account required pam_nologin.so
+</code></pre><p><strong>Aplicación:</strong> login y SSH.</p>
+<p><strong>Precauciones:</strong> Root queda exceptuado; no confundir con la shell nologin; no crear el marcador en producción para una prueba.</p>
+<p>Referencia: <code>man 8 pam_nologin</code>.</p>
+<h4 id="módulo-pam_localuser">MÓDULO PAM_LOCALUSER </h4>
+<p><strong>Finalidad:</strong> Comprueba si la identidad figura en el archivo local de cuentas</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> file=.</p>
+<p><strong>Archivos asociados:</strong> /etc/passwd.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>account required pam_localuser.so
+</code></pre><p><strong>Aplicación:</strong> Servicios reservados a cuentas locales.</p>
+<p><strong>Precauciones:</strong> No verifica contraseña ni privilegios; NSS puede conocer identidades remotas que este módulo rechaza.</p>
+<p>Referencia: <code>man 8 pam_localuser</code>.</p>
+<h4 id="módulo-pam_faillock">MÓDULO PAM_FAILLOCK </h4>
+<p><strong>Finalidad:</strong> Mantiene un contador de fallos y bloquea temporalmente cuentas</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account.</p>
+<p><strong>Argumentos principales:</strong> preauth, authfail, authsucc, conf=, deny=, fail_interval=, unlock_time=.</p>
+<p><strong>Archivos asociados:</strong> /etc/security/faillock.conf; /run/faillock.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth required pam_faillock.so preauth
+</code></pre><p><strong>Aplicación:</strong> SSH y login; protección frente a intentos repetidos.</p>
+<p><strong>Precauciones:</strong> La línea mostrada no basta: integrar preauth, authfail y authsucc o account según la pila documentada. Evitar bloquear administradores; limitar ataques de denegación de servicio.</p>
+<p>Referencia: <code>man 8 pam_faillock</code>.</p>
+<p>Consultar y restablecer únicamente la cuenta de prueba autorizada:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>faillock --user alumno
+faillock --user alumno --reset
+</code></pre><p>Ejemplo de política: deny=5, fail_interval=900, unlock_time=600. Se debe validar que los fallos incrementen el contador y que un éxito lo reinicie según el diseño.</p>
+<h4 id="combinación-de-restricciones-de-acceso">COMBINACIÓN DE RESTRICCIONES DE ACCESO </h4>
+<p>Ejemplo de controles acumulativos en la fase account:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>account required pam_access.so accessfile=/etc/security/ftp-access.conf
+account required pam_time.so
+account include common-account
+</code></pre><p>La fase auth debe existir por separado. Una regla sufficient anterior podría omitir los controles; situarlos de forma explícita antes de cualquier éxito anticipado.</p>
+<h3 id="módulos-de-gestión-de-sesiones-y-recursos">MÓDULOS DE GESTIÓN DE SESIONES Y RECURSOS </h3>
+<h4 id="módulo-pam_mount">MÓDULO PAM_MOUNT </h4>
+<p><strong>Finalidad:</strong> Monta recursos al abrir sesión y los libera al cerrar</p>
+<p><strong>Paquete:</strong> <code>libpam-mount</code>. <strong>Tipos admitidos:</strong> auth, session.</p>
+<p><strong>Argumentos principales:</strong> debug; configuración de volúmenes en XML.</p>
+<p><strong>Archivos asociados:</strong> /etc/security/pam_mount.conf.xml.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth optional pam_mount.so
+session optional pam_mount.so
+</code></pre><p><strong>Aplicación:</strong> FTP, SSH y estaciones con recursos compartidos.</p>
+<p><strong>Precauciones:</strong> Integrar la obtención de contraseña antes de que se pierda el token; comprobar si se ejecuta session; evitar configuración de montajes editable por usuarios.</p>
+<p>Referencia: <code>man 8 pam_mount</code>.</p>
+<p>Ejemplo de volumen local para una cuenta POSIX, dentro del XML existente:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>&lt;volume user="alumno" fstype="none" path="/var/ftp/publica"
+        mountpoint="/home/alumno/publica" options="bind" /&gt;
+</code></pre><p>Preparar el destino, comprobar permisos y revisar findmnt. Para solo lectura verificar los flags del montaje real; un bind no cambia los permisos del origen.</p>
+<h4 id="módulo-pam_exec">MÓDULO PAM_EXEC </h4>
+<p><strong>Finalidad:</strong> Ejecuta un programa externo con el contexto PAM</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> type=, quiet, log=, seteuid, expose_authtok.</p>
+<p><strong>Archivos asociados:</strong> Script externo protegido.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>session optional pam_exec.so type=open_session /usr/local/sbin/pam-aula-log
+</code></pre><p><strong>Aplicación:</strong> Automatización de FTP y SSH.</p>
+<p><strong>Precauciones:</strong> Validar entradas PAM_USER y PAM_RHOST; no usar eval ni exponer contraseñas; por defecto se ejecuta con UID real del proceso invocador.</p>
+<p>Referencia: <code>man 8 pam_exec</code>.</p>
+<p>Ejemplo de script <code>/usr/local/sbin/pam-aula-log</code> (root:root, 0755):</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>#!/bin/sh
+/usr/bin/logger -t pam-aula -- "servicio=${PAM_SERVICE} fase=${PAM_TYPE}"
+exit 0
+</code></pre><p>No registrar tokens ni volcar el entorno completo. Si una acción es imprescindible, usar un control obligatorio y comprobar su código de salida.</p>
+<h4 id="módulo-pam_limits">MÓDULO PAM_LIMITS </h4>
+<p><strong>Finalidad:</strong> Establece límites de recursos para la sesión</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> session.</p>
+<p><strong>Argumentos principales:</strong> conf=, debug, set_all.</p>
+<p><strong>Archivos asociados:</strong> /etc/security/limits.conf y limits.d.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>session required pam_limits.so
+</code></pre><p><strong>Aplicación:</strong> SSH, login y procesos que heredan los límites.</p>
+<p><strong>Precauciones:</strong> No sustituye cuotas, cgroups o límites de systemd; comprobar con ulimit en el proceso real.</p>
+<p>Referencia: <code>man 8 pam_limits</code>.</p>
+<p>Ejemplo de limits.conf:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>alumno soft nofile 256
+alumno hard nofile 512
+</code></pre><h4 id="módulo-pam_mkhomedir">MÓDULO PAM_MKHOMEDIR </h4>
+<p><strong>Finalidad:</strong> Crea el directorio personal si no existe</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> session.</p>
+<p><strong>Argumentos principales:</strong> skel=, umask=, silent.</p>
+<p><strong>Archivos asociados:</strong> /etc/skel; home resuelto por NSS.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>session required pam_mkhomedir.so skel=/etc/skel umask=0077
+</code></pre><p><strong>Aplicación:</strong> SSH con identidades centralizadas.</p>
+<p><strong>Precauciones:</strong> No usar sin adaptar en jaulas FTP: un home escribible puede impedir chroot seguro.</p>
+<p>Referencia: <code>man 8 pam_mkhomedir</code>.</p>
+<h4 id="módulo-pam_umask">MÓDULO PAM_UMASK </h4>
+<p><strong>Finalidad:</strong> Establece la máscara de creación del proceso</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> session.</p>
+<p><strong>Argumentos principales:</strong> umask=, usergroups, nousergroups.</p>
+<p><strong>Archivos asociados:</strong> /etc/login.defs; datos de cuenta.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>session optional pam_umask.so umask=0027 nousergroups
+</code></pre><p><strong>Aplicación:</strong> SSH y login.</p>
+<p><strong>Precauciones:</strong> La aplicación puede establecer su propia máscara; vsftpd tiene local_umask y anon_umask.</p>
+<p>Referencia: <code>man 8 pam_umask</code>.</p>
+<h4 id="módulo-pam_env">MÓDULO PAM_ENV </h4>
+<p><strong>Finalidad:</strong> Carga variables del entorno PAM</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, session.</p>
+<p><strong>Argumentos principales:</strong> conffile=, envfile=, readenv=, user_readenv=.</p>
+<p><strong>Archivos asociados:</strong> /etc/security/pam_env.conf, /etc/environment.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>session required pam_env.so user_readenv=0
+</code></pre><p><strong>Aplicación:</strong> SSH y login.</p>
+<p><strong>Precauciones:</strong> No permitir que variables controladas por usuarios alteren procesos privilegiados; user_readenv está desaconsejado; no es un intérprete de shell.</p>
+<p>Referencia: <code>man 8 pam_env</code>.</p>
+<h4 id="módulo-pam_namespace">MÓDULO PAM_NAMESPACE </h4>
+<p><strong>Finalidad:</strong> Configura espacios de nombres de montaje y directorios poliinstanciados</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> session.</p>
+<p><strong>Argumentos principales:</strong> config= (consultar versión), debug, unmnt_remnt.</p>
+<p><strong>Archivos asociados:</strong> /etc/security/namespace.conf y namespace.d.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>session required pam_namespace.so
+</code></pre><p><strong>Aplicación:</strong> Sesiones locales o SSH con /tmp separado.</p>
+<p><strong>Precauciones:</strong> Requiere un diseño específico de namespaces y privilegios; no es equivalente a chroot; probar cierre y montajes concurrentes.</p>
+<p>Referencia: <code>man 8 pam_namespace</code>.</p>
+<h4 id="gestión-de-sesiones-simultáneas">GESTIÓN DE SESIONES SIMULTÁNEAS </h4>
+<p>Un usuario puede tener varias sesiones. Un recurso compartido no debe desmontarse al cerrar la primera. Utilizar el seguimiento de sesiones del módulo o un contador protegido con flock, y prever recuperación ante cierres anómalos.</p>
+<h4 id="preparación-y-limpieza-del-entorno-de-trabajo">PREPARACIÓN Y LIMPIEZA DEL ENTORNO DE TRABAJO </h4>
+<p>Validar directorios y propietarios antes de montar. Crear recursos solo cuando sea necesario, comprobar errores y retirar únicamente recursos propios. Los procesos que comparten UID pueden compartir permisos, aunque sus nombres de autenticación sean distintos.</p>
+<p><img src="./assets/C01-7a.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="módulos-auxiliares">MÓDULOS AUXILIARES </h3>
+<h4 id="módulo-pam_permit">MÓDULO PAM_PERMIT </h4>
+<p><strong>Finalidad:</strong> Devuelve éxito de forma incondicional</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> Sin argumentos relevantes.</p>
+<p><strong>Archivos asociados:</strong> Ninguno.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth required pam_permit.so
+</code></pre><p><strong>Aplicación:</strong> Únicamente como elemento deliberado de una pila correctamente restringida o pruebas aisladas.</p>
+<p><strong>Precauciones:</strong> Nunca usar como único autenticador de un servicio accesible; puede eliminar toda comprobación real.</p>
+<p>Referencia: <code>man 8 pam_permit</code>.</p>
+<h4 id="módulo-pam_deny">MÓDULO PAM_DENY </h4>
+<p><strong>Finalidad:</strong> Devuelve un fallo deliberado</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> Sin argumentos relevantes.</p>
+<p><strong>Archivos asociados:</strong> Ninguno.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth requisite pam_deny.so
+</code></pre><p><strong>Aplicación:</strong> Final restrictivo de una pila.</p>
+<p><strong>Precauciones:</strong> No añadir a una pila sin diseñar las ramas que deben saltarlo.</p>
+<p>Referencia: <code>man 8 pam_deny</code>.</p>
+<h4 id="módulo-pam_warn">MÓDULO PAM_WARN </h4>
+<p><strong>Finalidad:</strong> Registra información de contexto de la operación</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> Sin argumentos relevantes.</p>
+<p><strong>Archivos asociados:</strong> Registro del sistema.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>session optional pam_warn.so
+</code></pre><p><strong>Aplicación:</strong> Diagnóstico de apertura y cierre de sesiones.</p>
+<p><strong>Precauciones:</strong> Devuelve PAM_IGNORE; no autoriza ni autentica; retirar tras el diagnóstico si el ruido es innecesario.</p>
+<p>Referencia: <code>man 8 pam_warn</code>.</p>
+<h4 id="módulo-pam_debug">MÓDULO PAM_DEBUG </h4>
+<p><strong>Finalidad:</strong> Simula retornos configurables para estudiar el flujo de una pila</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> auth=, acct=, cred=, chauthtok=, open_session=, close_session=.</p>
+<p><strong>Archivos asociados:</strong> Ninguno.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth required pam_debug.so auth=auth_err
+</code></pre><p><strong>Aplicación:</strong> Pruebas aisladas del control PAM.</p>
+<p><strong>Precauciones:</strong> No utilizar para autenticar usuarios reales; nunca insertar retornos success artificiales en producción.</p>
+<p>Referencia: <code>man 8 pam_debug</code>.</p>
+<h4 id="módulo-pam_echo">MÓDULO PAM_ECHO </h4>
+<p><strong>Finalidad:</strong> Muestra texto a través de la conversación PAM</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> auth, account, password, session.</p>
+<p><strong>Argumentos principales:</strong> file=.</p>
+<p><strong>Archivos asociados:</strong> Archivo de mensaje.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>session optional pam_echo.so file=/etc/security/aviso-aula.txt
+</code></pre><p><strong>Aplicación:</strong> Login o SSH cuando la aplicación muestra mensajes.</p>
+<p><strong>Precauciones:</strong> El cliente puede no presentar el texto; no usar para imponer una restricción.</p>
+<p>Referencia: <code>man 8 pam_echo</code>.</p>
+<h3 id="módulos-de-gestión-de-contraseñas">MÓDULOS DE GESTIÓN DE CONTRASEÑAS </h3>
+<h4 id="gestión-de-contraseñas-mediante-pam_unix">GESTIÓN DE CONTRASEÑAS MEDIANTE PAM_UNIX </h4>
+<p>El tipo password actualiza la credencial local. Ejemplo de fragmento posterior a un módulo que obtiene y valida el token:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>password required pam_unix.so use_authtok yescrypt
+</code></pre><p>No sustituir common-password sin analizar módulos y controles existentes. La opción use_authtok necesita un token previo.</p>
+<h4 id="módulo-pam_pwquality">MÓDULO PAM_PWQUALITY </h4>
+<p><strong>Finalidad:</strong> Evalúa la calidad de una nueva contraseña</p>
+<p><strong>Paquete:</strong> <code>libpam-pwquality</code>. <strong>Tipos admitidos:</strong> password.</p>
+<p><strong>Argumentos principales:</strong> retry=, minlen=, difok=, enforce_for_root.</p>
+<p><strong>Archivos asociados:</strong> /etc/security/pwquality.conf y pwquality.conf.d.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>password requisite pam_pwquality.so retry=3 minlen=14
+</code></pre><p><strong>Aplicación:</strong> passwd y aplicaciones que solicitan cambio de contraseña.</p>
+<p><strong>Precauciones:</strong> No comprueba calidad en cada login; minlen puede interactuar con créditos de clases de caracteres; evitar reglas que fomenten patrones predecibles.</p>
+<p>Referencia: <code>man 8 pam_pwquality</code>.</p>
+<h4 id="módulo-pam_pwhistory">MÓDULO PAM_PWHISTORY </h4>
+<p><strong>Finalidad:</strong> Impide reutilizar contraseñas recientes</p>
+<p><strong>Paquete:</strong> <code>libpam-modules</code>. <strong>Tipos admitidos:</strong> password.</p>
+<p><strong>Argumentos principales:</strong> remember=, use_authtok, enforce_for_root, conf=.</p>
+<p><strong>Archivos asociados:</strong> /etc/security/pwhistory.conf; /etc/security/opasswd.</p>
+<p><strong>Ejemplo de regla (fragmento):</strong></p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>password required pam_pwhistory.so remember=5 use_authtok
+</code></pre><p><strong>Aplicación:</strong> Cambio de contraseñas locales.</p>
+<p><strong>Precauciones:</strong> No garantiza historial coherente entre múltiples servidores; delegar la política al backend central cuando corresponda.</p>
+<p>Referencia: <code>man 8 pam_pwhistory</code>.</p>
+<h4 id="políticas-de-calidad-de-contraseñas">POLÍTICAS DE CALIDAD DE CONTRASEÑAS </h4>
+<p>Favorecer longitud suficiente, contraseñas únicas y gestores de contraseñas. Los cambios obligatorios periódicos no son por sí mismos una garantía de seguridad. Las políticas deben respetar el mecanismo de identidad real.</p>
+<h4 id="historial-y-reutilización-de-contraseñas">HISTORIAL Y REUTILIZACIÓN DE CONTRASEÑAS </h4>
+<p>Ejemplo conceptual de orden: calidad, historial, escritura de credencial. La configuración completa de Debian debe conservar su lógica de éxito y fallo. Verificar con una cuenta descartable que una contraseña débil o reutilizada sea rechazada.</p>
+<p><img src="./assets/C01-8a.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="integración-de-pam-con-diferentes-servicios">INTEGRACIÓN DE PAM CON DIFERENTES SERVICIOS </h3>
+<h4 id="integración-con-vsftpd">INTEGRACIÓN CON VSFTPD </h4>
+<p>Seleccionar pam_service_name=vsftpd-local y crear /etc/pam.d/vsftpd-local siguiendo el capítulo 6. Para sesiones, session_support=YES. Los usuarios virtuales necesitan un backend y mapeador; el acceso anónimo sigue una lógica distinta. No modificar common-auth para una restricción exclusiva de FTP.</p>
+<h4 id="integración-con-openssh">INTEGRACIÓN CON OPENSSH </h4>
+<p>UsePAM yes permite utilizar PAM; la autenticación de clave pública no requiere verificar una contraseña PAM, pero las fases account y session siguen siendo relevantes. Para una prueba multifactor con clave y TOTP, una instancia aislada puede usar AuthenticationMethods publickey,keyboard-interactive:pam y KbdInteractiveAuthentication yes. La pila auth debe exigir el factor previsto. Comprobar sshd -t, sshd -T, mantener una conexión administrativa y probar otra antes de aplicar cambios. No activar estas opciones sin registrar los secretos y verificar las políticas de recuperación.</p>
+<h4 id="integración-con-login">INTEGRACIÓN CON LOGIN </h4>
+<p>login usa una pila propia para las sesiones de consola. Puede aplicar pam_nologin, pam_limits y pam_env. No realizar experimentos en la consola administrativa única.</p>
+<h4 id="integración-con-su">INTEGRACIÓN CON SU </h4>
+<p>su y su-l pueden utilizar pilas distintas; la política puede depender del usuario invocador y el destino. Un éxito PAM no otorga por sí mismo privilegios fuera de la aplicación.</p>
+<h4 id="integración-con-sudo">INTEGRACIÓN CON SUDO </h4>
+<p>sudo combina su propia política de autorización (sudoers) con PAM. La autenticación no reemplaza las reglas sudoers. Editarlas mediante visudo y conservar una vía administrativa.</p>
+<h4 id="integración-con-dovecot">INTEGRACIÓN CON DOVECOT </h4>
+<p>Dovecot puede usar PAM como passdb para cuentas locales. La userdb determina UID, GID y home por separado. Revisar dovecot -n y la documentación de la versión; la aplicación no necesariamente abre una sesión PAM de sistema por cada acceso IMAP.</p>
+<h4 id="diferencias-en-el-uso-de-pam-según-la-aplicación">DIFERENCIAS EN EL USO DE PAM SEGÚN LA APLICACIÓN </h4>
+<p>No asumir equivalencia de PAM_USER, PAM_RHOST, PAM_TTY, conversación o fases. Una prueba pamtester reproduce solo los atributos suministrados. La prueba integral con el protocolo real sigue siendo necesaria.</p>
+<p><img src="./assets/C01-9a.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="comprobación-y-diagnóstico">COMPROBACIÓN Y DIAGNÓSTICO </h3>
+<h4 id="instalación-y-utilización-de-pamtester">INSTALACIÓN Y UTILIZACIÓN DE PAMTESTER </h4>
+<p>Instalar herramientas en Debian 13:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>apt update
+apt install pamtester faketime
+getent passwd alumno
+id alumno
+</code></pre><p>Crear una pila de prueba <code>/etc/pam.d/pam-aula</code>, propiedad de root, modo 0644. Este ejemplo completo para auth/account/session usa solo cuentas locales y no se vincula a ningún servicio de red:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>auth required pam_unix.so
+account required pam_unix.so
+account required pam_time.so
+session optional pam_warn.so
+session required pam_unix.so
+</code></pre><p>Añadir la regla específica de pam-aula en time.conf descrita en A.6.4; conservar las reglas existentes. Ejecutar como administrador solo con cuentas de prueba.</p>
+<h4 id="comprobación-de-la-autenticación">COMPROBACIÓN DE LA AUTENTICACIÓN </h4>
+<p>Introducir la contraseña interactivamente; no escribirla en la línea de comandos:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>pamtester -v pam-aula alumno authenticate
+</code></pre><p>Probar una credencial correcta, otra incorrecta y un usuario inexistente. No hacer intentos repetidos contra cuentas de producción.</p>
+<h4 id="comprobación-de-las-restricciones-de-acceso">COMPROBACIÓN DE LAS RESTRICCIONES DE ACCESO </h4>
+<p>La operación account puede ejecutarse por separado para aislar una regla:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>TZ=Europe/Madrid faketime '2026-12-07 10:00:00' \
+    pamtester -v -I tty=ftp -I rhost=172.16.2.10 pam-aula alumno acct_mgmt
+TZ=Europe/Madrid faketime '2026-12-07 22:00:00' \
+    pamtester -v -I tty=ftp -I rhost=172.16.2.10 pam-aula alumno acct_mgmt
+</code></pre><p>Esperado: permitido y denegado respectivamente si la cuenta está vigente y la biblioteca intercepta la consulta temporal. Verificar la hora simulada con date.</p>
+<h4 id="comprobación-de-la-apertura-y-cierre-de-sesiones">COMPROBACIÓN DE LA APERTURA Y CIERRE DE SESIONES </h4>
+<p>Utilizar una única invocación para mantener el contexto:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>pamtester -v pam-aula alumno authenticate acct_mgmt open_session close_session
+</code></pre><p>Ejecutar durante horario permitido. Algunos módulos exigen privilegios o una aplicación real; no considerar el éxito de pamtester prueba completa del montaje.</p>
+<h4 id="consulta-de-registros-mediante-journalctl">CONSULTA DE REGISTROS MEDIANTE JOURNALCTL </h4>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>journalctl --since "10 minutes ago" --no-pager
+journalctl -u vsftpd --since today
+journalctl -u ssh --since today
+</code></pre><p>Correlacionar hora, servicio, usuario y fase. Los registros pueden encontrarse también en auth.log si existe un servicio syslog configurado. Evitar divulgar contraseñas y datos de sesión.</p>
+<h4 id="diagnóstico-de-errores">DIAGNÓSTICO DE ERRORES </h4>
+<p>Distinguir ausencia de módulo, fallo de backend, usuario desconocido, contraseña incorrecta, cuenta caducada y política denegada. Usar dpkg -L, getent, id, pamtester y el registro de la aplicación. Verificar permisos de archivos y conectividad LDAP.</p>
+<h4 id="recuperación-ante-configuraciones-incorrectas">RECUPERACIÓN ANTE CONFIGURACIONES INCORRECTAS </h4>
+<p>Antes de cambiar una pila, realizar copia de seguridad con permisos preservados y mantener una consola root abierta. Si falla, restaurar el archivo original desde la consola, validar la configuración de la aplicación y repetir una prueba nueva. No cerrar la sesión de recuperación hasta verificar el acceso.</p>
+<h4 id="buenas-prácticas-de-seguridad">BUENAS PRÁCTICAS DE SEGURIDAD </h4>
+<p>Aplicar mínimo privilegio, proteger archivos de configuración y scripts, separar políticas por servicio, exigir transporte cifrado, evitar pam_permit como autenticador, probar todas las ramas y documentar resultados esperados y observados. Eliminar la pila de pruebas y su regla horaria al terminar.</p>
+<p><img src="./assets/C01-10a.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="referencia-rápida-de-módulos-pam">REFERENCIA RÁPIDA DE MÓDULOS PAM </h3>
+<h4 id="nombre-y-finalidad">NOMBRE Y FINALIDAD </h4>
+<p>La siguiente tabla resume los módulos tratados. A = auth, C = account, P = password, S = session. Los tipos admitidos no implican que todas las operaciones sean útiles en cualquier aplicación.</p>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Tipos</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pam_unix</code></td>
+<td>A, C, P, S</td>
+<td>Comprueba cuentas Unix y gestiona sus credenciales y caducidad</td>
+</tr>
+<tr>
+<td><code>pam_userdb</code></td>
+<td>A, C</td>
+<td>Valida identidades contra una base clave-valor Berkeley DB</td>
+</tr>
+<tr>
+<td><code>pam_ldap</code></td>
+<td>A, C, P, S</td>
+<td>Delega la autenticación y otras consultas de cuenta en nslcd</td>
+</tr>
+<tr>
+<td><code>pam_sss</code></td>
+<td>A, C, P, S</td>
+<td>Utiliza SSSD como intermediario de identidad y autenticación</td>
+</tr>
+<tr>
+<td><code>pam_google_authenticator</code></td>
+<td>A</td>
+<td>Comprueba códigos TOTP o HOTP</td>
+</tr>
+<tr>
+<td><code>pam_listfile</code></td>
+<td>A, C, P, S</td>
+<td>Comprueba un elemento en una lista de texto</td>
+</tr>
+<tr>
+<td><code>pam_shells</code></td>
+<td>A, C</td>
+<td>Exige que la shell de la cuenta figure en /etc/shells</td>
+</tr>
+<tr>
+<td><code>pam_access</code></td>
+<td>C</td>
+<td>Aplica reglas de acceso según usuario, grupo, origen o terminal</td>
+</tr>
+<tr>
+<td><code>pam_time</code></td>
+<td>C</td>
+<td>Evalúa días y franjas horarias del acceso</td>
+</tr>
+<tr>
+<td><code>pam_succeed_if</code></td>
+<td>A, C, P, S</td>
+<td>Evalúa condiciones sobre atributos de cuenta y contexto</td>
+</tr>
+<tr>
+<td><code>pam_nologin</code></td>
+<td>A, C</td>
+<td>Restringe accesos ordinarios durante mantenimiento</td>
+</tr>
+<tr>
+<td><code>pam_localuser</code></td>
+<td>A, C, P, S</td>
+<td>Comprueba si la identidad figura en el archivo local de cuentas</td>
+</tr>
+<tr>
+<td><code>pam_faillock</code></td>
+<td>A, C</td>
+<td>Mantiene un contador de fallos y bloquea temporalmente cuentas</td>
+</tr>
+<tr>
+<td><code>pam_mount</code></td>
+<td>A, S</td>
+<td>Monta recursos al abrir sesión y los libera al cerrar</td>
+</tr>
+<tr>
+<td><code>pam_exec</code></td>
+<td>A, C, P, S</td>
+<td>Ejecuta un programa externo con el contexto PAM</td>
+</tr>
+<tr>
+<td><code>pam_limits</code></td>
+<td>S</td>
+<td>Establece límites de recursos para la sesión</td>
+</tr>
+<tr>
+<td><code>pam_mkhomedir</code></td>
+<td>S</td>
+<td>Crea el directorio personal si no existe</td>
+</tr>
+<tr>
+<td><code>pam_umask</code></td>
+<td>S</td>
+<td>Establece la máscara de creación del proceso</td>
+</tr>
+<tr>
+<td><code>pam_env</code></td>
+<td>A, S</td>
+<td>Carga variables del entorno PAM</td>
+</tr>
+<tr>
+<td><code>pam_namespace</code></td>
+<td>S</td>
+<td>Configura espacios de nombres de montaje y directorios poliinstanciados</td>
+</tr>
+<tr>
+<td><code>pam_permit</code></td>
+<td>A, C, P, S</td>
+<td>Devuelve éxito de forma incondicional</td>
+</tr>
+<tr>
+<td><code>pam_deny</code></td>
+<td>A, C, P, S</td>
+<td>Devuelve un fallo deliberado</td>
+</tr>
+<tr>
+<td><code>pam_warn</code></td>
+<td>A, C, P, S</td>
+<td>Registra información de contexto de la operación</td>
+</tr>
+<tr>
+<td><code>pam_debug</code></td>
+<td>A, C, P, S</td>
+<td>Simula retornos configurables para estudiar el flujo de una pila</td>
+</tr>
+<tr>
+<td><code>pam_echo</code></td>
+<td>A, C, P, S</td>
+<td>Muestra texto a través de la conversación PAM</td>
+</tr>
+<tr>
+<td><code>pam_pwquality</code></td>
+<td>P</td>
+<td>Evalúa la calidad de una nueva contraseña</td>
+</tr>
+<tr>
+<td><code>pam_pwhistory</code></td>
+<td>P</td>
+<td>Impide reutilizar contraseñas recientes</td>
+</tr>
+</tbody>
+</table>
+<h4 id="paquete-de-debian-y-tipos-de-gestión-admitidos">PAQUETE DE DEBIAN Y TIPOS DE GESTIÓN ADMITIDOS </h4>
+<p>Los módulos básicos pertenecen a libpam-modules; los adicionales deben instalarse únicamente cuando se necesiten. Comprobar los paquetes disponibles mediante apt-cache policy y las páginas de manual instaladas. La tabla anterior identifica los tipos y la siguiente los paquetes adicionales.</p>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Paquete</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pam_ldap</code></td>
+<td><code>libpam-ldapd</code></td>
+</tr>
+<tr>
+<td><code>pam_sss</code></td>
+<td><code>libpam-sss</code></td>
+</tr>
+<tr>
+<td><code>pam_google_authenticator</code></td>
+<td><code>libpam-google-authenticator</code></td>
+</tr>
+<tr>
+<td><code>pam_mount</code></td>
+<td><code>libpam-mount</code></td>
+</tr>
+<tr>
+<td><code>pam_pwquality</code></td>
+<td><code>libpam-pwquality</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="argumentos-y-archivos-de-configuración">ARGUMENTOS Y ARCHIVOS DE CONFIGURACIÓN </h4>
+<p>Resumen de consulta. Los parámetros completos y sus interacciones se consultan en la ficha de cada módulo y en su manual.</p>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Argumentos destacados</th>
+<th>Archivos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pam_unix</code></td>
+<td>try_first_pass, use_first_pass, nullok, yescrypt, use_authtok (según tipo)</td>
+<td>/etc/passwd, /etc/shadow, /etc/login.defs</td>
+</tr>
+<tr>
+<td><code>pam_userdb</code></td>
+<td>db=ruta sin .db, crypt=crypt, crypt=none, try_first_pass</td>
+<td>Base .db protegida por root</td>
+</tr>
+<tr>
+<td><code>pam_ldap</code></td>
+<td>use_first_pass, try_first_pass, minimum_uid (según versión y operación)</td>
+<td>/etc/nslcd.conf; CA de confianza</td>
+</tr>
+<tr>
+<td><code>pam_sss</code></td>
+<td>use_first_pass, forward_pass, domains=, ignore_unknown_user</td>
+<td>/etc/sssd/sssd.conf</td>
+</tr>
+<tr>
+<td><code>pam_google_authenticator</code></td>
+<td>secret=, forward_pass, noskewadj, nullok</td>
+<td>~/.google_authenticator</td>
+</tr>
+<tr>
+<td><code>pam_listfile</code></td>
+<td>item=user/rhost/group/shell/tty/ruser, sense=allow/deny, file=, onerr=fail/succeed, apply=</td>
+<td>Lista de una entrada por línea</td>
+</tr>
+<tr>
+<td><code>pam_shells</code></td>
+<td>Sin argumentos necesarios</td>
+<td>/etc/shells; datos NSS</td>
+</tr>
+<tr>
+<td><code>pam_access</code></td>
+<td>accessfile=, nodns, nodefgroup, fieldsep=, listsep=</td>
+<td>/etc/security/access.conf y access.d</td>
+</tr>
+<tr>
+<td><code>pam_time</code></td>
+<td>conffile=, debug, noaudit</td>
+<td>/etc/security/time.conf</td>
+</tr>
+<tr>
+<td><code>pam_succeed_if</code></td>
+<td>quiet, quiet_success, quiet_fail, use_uid; user ingroup, user innetgr, uid &gt;=, rhost</td>
+<td>NSS y atributos PAM</td>
+</tr>
+<tr>
+<td><code>pam_nologin</code></td>
+<td>file=, successok</td>
+<td>/run/nologin o /etc/nologin</td>
+</tr>
+<tr>
+<td><code>pam_localuser</code></td>
+<td>file=</td>
+<td>/etc/passwd</td>
+</tr>
+<tr>
+<td><code>pam_faillock</code></td>
+<td>preauth, authfail, authsucc, conf=, deny=, fail_interval=, unlock_time=</td>
+<td>/etc/security/faillock.conf; /run/faillock</td>
+</tr>
+<tr>
+<td><code>pam_mount</code></td>
+<td>debug; configuración de volúmenes en XML</td>
+<td>/etc/security/pam_mount.conf.xml</td>
+</tr>
+<tr>
+<td><code>pam_exec</code></td>
+<td>type=, quiet, log=, seteuid, expose_authtok</td>
+<td>Script externo protegido</td>
+</tr>
+<tr>
+<td><code>pam_limits</code></td>
+<td>conf=, debug, set_all</td>
+<td>/etc/security/limits.conf y limits.d</td>
+</tr>
+<tr>
+<td><code>pam_mkhomedir</code></td>
+<td>skel=, umask=, silent</td>
+<td>/etc/skel; home resuelto por NSS</td>
+</tr>
+<tr>
+<td><code>pam_umask</code></td>
+<td>umask=, usergroups, nousergroups</td>
+<td>/etc/login.defs; datos de cuenta</td>
+</tr>
+<tr>
+<td><code>pam_env</code></td>
+<td>conffile=, envfile=, readenv=, user_readenv=</td>
+<td>/etc/security/pam_env.conf, /etc/environment</td>
+</tr>
+<tr>
+<td><code>pam_namespace</code></td>
+<td>config= (consultar versión), debug, unmnt_remnt</td>
+<td>/etc/security/namespace.conf y namespace.d</td>
+</tr>
+<tr>
+<td><code>pam_permit</code></td>
+<td>Sin argumentos relevantes</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td><code>pam_deny</code></td>
+<td>Sin argumentos relevantes</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td><code>pam_warn</code></td>
+<td>Sin argumentos relevantes</td>
+<td>Registro del sistema</td>
+</tr>
+<tr>
+<td><code>pam_debug</code></td>
+<td>auth=, acct=, cred=, chauthtok=, open_session=, close_session=</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td><code>pam_echo</code></td>
+<td>file=</td>
+<td>Archivo de mensaje</td>
+</tr>
+<tr>
+<td><code>pam_pwquality</code></td>
+<td>retry=, minlen=, difok=, enforce_for_root</td>
+<td>/etc/security/pwquality.conf y pwquality.conf.d</td>
+</tr>
+<tr>
+<td><code>pam_pwhistory</code></td>
+<td>remember=, use_authtok, enforce_for_root, conf=</td>
+<td>/etc/security/pwhistory.conf; /etc/security/opasswd</td>
+</tr>
+</tbody>
+</table>
+<h4 id="aplicaciones-y-servicios-compatibles">APLICACIONES Y SERVICIOS COMPATIBLES </h4>
+<p>Las aplicaciones citadas en las fichas son orientativas: verificar que la versión del servicio invoque el tipo PAM correspondiente y suministre los atributos requeridos. En especial, FTP no proporciona automáticamente cambio de contraseña ni conversación multifactor.</p>
+<h4 id="referencias-a-páginas-del-manual">REFERENCIAS A PÁGINAS DEL MANUAL </h4>
+<p>Consultar <code>man 5 pam.conf</code>, <code>man 7 PAM</code>, <code>man 8 pam-auth-update</code>, <code>man 1 pamtester</code> y <code>man 1 faketime</code>. Para cada módulo, utilizar <code>man 8 nombre_del_modulo</code>. Referencias en línea para Debian 13:</p>
+<ul>
+<li><a href="https://manpages.debian.org/trixie/src%3Apam/index.html">Índice de manuales Linux-PAM</a></li>
+<li><a href="https://manpages.debian.org/trixie/libpam-runtime/pam_userdb.8.en.html">pam_userdb</a></li>
+<li><a href="https://manpages.debian.org/trixie/libpam-runtime/pam_listfile.8.en.html">pam_listfile</a></li>
+<li><a href="https://manpages.debian.org/trixie/libpam-runtime/pam_exec.8.en.html">pam_exec</a></li>
+<li><a href="https://manpages.debian.org/trixie/libpam-runtime/time.conf.5.en.html">time.conf</a></li>
+<li><a href="https://manpages.debian.org/trixie/libpam-mount/pam_mount.8.en.html">pam_mount</a></li>
+<li><a href="https://manpages.debian.org/trixie/libpam-mount/pam_mount.conf.5.en.html">pam_mount.conf</a></li>
+<li><a href="https://manpages.debian.org/trixie/libpam-google-authenticator/pam_google_authenticator.8.en.html">pam_google_authenticator</a></li>
+<li><a href="https://manpages.debian.org/trixie/libpam-pwquality/pam_pwquality.8.en.html">pam_pwquality</a></li>
+</ul>
+<p>Los ejemplos no han sido ejecutados en una máquina Debian 13. Verificar los resultados con una cuenta y una pila aisladas antes de trasladarlos a un servicio real.</p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

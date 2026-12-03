@@ -1,0 +1,797 @@
+<!DOCTYPE html><html><head>
+      <title>SER</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      @import url(https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css);
+code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}@font-face{font-family:"Material Icons";font-style:normal;font-weight:400;src:local("Material Icons"),local("MaterialIcons-Regular"),url("data:application/x-font-woff;charset=utf-8;base64,d09GRgABAAAAAAfIAAsAAAAADDAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABHU1VCAAABCAAAADMAAABCsP6z7U9TLzIAAAE8AAAARAAAAFZW7kosY21hcAAAAYAAAADTAAACjtP6ytBnbHlmAAACVAAAAxgAAAQ4zRtvlGhlYWQAAAVsAAAALwAAADYRwZsnaGhlYQAABZwAAAAcAAAAJAeKAzxobXR4AAAFuAAAABIAAAA8OGQAAGxvY2EAAAXMAAAAIAAAACAG5AfwbWF4cAAABewAAAAfAAAAIAEfAERuYW1lAAAGDAAAAVcAAAKFkAhoC3Bvc3QAAAdkAAAAYgAAAK2vz7wkeJxjYGRgYOBikGPQYWB0cfMJYeBgYGGAAJAMY05meiJQDMoDyrGAaQ4gZoOIAgCKIwNPAHicY2BkPsQ4gYGVgYOpk+kMAwNDP4RmfM1gxMjBwMDEwMrMgBUEpLmmMDgwVLy4xKzzX4chhrmK4QpQmBEkBwAZygyweJzFkr0NwjAQhZ+TEP6CRUfHBEwRUWaQTICyQbpMwRCskA5RUIONxG0RnnNpKAIV4qzPku/8c353ACYAYrIjCWCuMAh2ptf0/hiL3p/gyPUWa3osqlt0L1zu9r71z8dGrJRykFoauXQd932Lj5vhG+MjxGeYI8MKETObMpslf5EyP8tg+vHun5r539PvlvXzaVhRFVQDTPEWKVQR90KhnnC5Ek67vUKN4VuFasM/ldARj43CCkCsEjpJSoVVgRyU0GVSK6wUpFFCx8lFgX0BiXpRPQB4nE2TTWjcRhTH3xttpDhxN7uxPlp3u/FK7moRPixafRijNosxSw/LUsIwNcaEHPZggo/FmEKMCKWU4kNOOftQSlhE8alnH0Ix9BqWnHooPRrTQ0+mnu2bXTu2pPdGM9LM/6c3fwECTM4gBBMYQNqxzLrZAjqYSlqu2TAHZQA0/DQJH6FtzqGDnvbt4Ggwvzw/nL8EfH8kW0fsuRqhgWXZnY7M1picaUL7Du5BHeDzMIl83dAt016wH1qmvtSMo5R6YRJHTR//FXsff/nj/tc/5K9P5d+nP22+fFK5u7v3K39SW3y+OtDKO3L85vD09PD9z5X17a2N1g4tqk01RlqX7gyoEmnsWQtVr4rtZMmukEaFBZxzefkCn11cyKMLZgshRwgTYNoLNXCBz2ja7HvZG7hDpPSNfoo5vs0knK/9hb+rNpu+8kHPgk/Ao4kK3tWtTpSEtvkA9c+wE6UaUdwieNkaHg55tBEtRiEPw1s0+FtrtTcc9two2lhMknV7PZF/cs6+uUFTmpTGbEx7sQCPSLOttHS3GRltqp7SNzVSKzl6aWnZT/CX5k6/v9N3Hh8fHBwffJVjhrC6OgH5dkIt/tPsq+d/PD5Qz7G7efzq1THFjdZVPe/N6ulQ3JnDWSE5junsFsVIiFwL/htf1S5gJ3BfOcUxfHKLnzqpFpyfZ9cX+/5WB6a+Y0pHpzkNrYNVDwMsikK+y7WuLCRg/oFHkA8VT3rDg5ZnU6ktzzINymV0m74Xd5pfIGXyFeVEQSShkzqG7TBBa2OxVRKitLXv7h3uuftXnXq7lz2tZ/WnWa9dx9dCjDhHzmuVQATlmljr9dZErUydSo2Hbi/b1vXtrOeGCk2/8s3ZlO8+ueJT8BVlw5pGw2oYccdSiHHqx0RlabHqdNR9jAETl6PreJcPBnnfpTLnOQ8C3OV8AmQGzouV1iZdeb5SSIoVc8W8/kcDtksUH5FrU6/aqBqNWcMEzxG4DAQ14qRQhi9mWU0rzepKezbjfgCwQKxVYq5ajRgpRqy45CqwkJydcEkbTkvRz8P5/2ZpDTN4nGNgZGBgAOKb6v+/xvPbfGXgZmEAgeuB2kkI+v8bFgbmKiCXg4EJJAoAPyAKhQB4nGNgZGBg1vmvwxDDwgACQJKRARXwAwAzZQHQeJxjYQCCFAYGFgbSMQAcWACdAAAAAAAAAAwALgBgAIQAmADSAQgBIgE8AVABoAHeAfwCHHicY2BkYGDgZ7BgYGMAASYg5gJCBob/YD4DAA/hAWQAeJxlkbtuwkAURMc88gApQomUJoq0TdIQzEOpUDokKCNR0BuzBiO/tF6QSJcPyHflE9Klyyekz2CuG8cr7547M3d9JQO4xjccnJ57vid2cMHqxDWc40G4Tv1JuEF+Fm6ijRfhM+oz4Ra6eBVu4wZvvMFpXLIa40PYQQefwjVc4Uu4Tv1HuEH+FW7i1mkKn6Hj3Am3sHC6wm08Ou8tpSZGe1av1PKggjSxPd8zJtSGTuinyVGa6/Uu8kxZludCmzxMEzV0B6U004k25W35fj2yNlCBSWM1paujKFWZSbfat+7G2mzc7weiu34aczzFNYGBhgfLfcV6iQP3ACkSaj349AxXSN9IT0j16JepOb01doiKbNWt1ovippz6sVYYwsXgX2rGVFIkq7Pl2PNrI6qW6eOshj0xaSq9mpNEZIWs8LZUfOouNkVXxp/d5woqebeYIf4D2J1ywQB4nG3LOw6AIBAE0B384B+PAkgEa+QwNnYmHt+EpXSal5lkSBBnoP8oCFSo0aCFRIceA0ZMmLFAYSW88rmvtMUjG3RiQ9HvpfusM6zWNmtc5H/iPewha50tOt5PS/QBx2IeSwAA") format("woff")}.admonition{box-shadow:0 2px 2px 0 rgba(0,0,0,.14),0 1px 5px 0 rgba(0,0,0,.12),0 3px 1px -2px rgba(0,0,0,.2);position:relative;margin:1.5625em 0;padding:0 1.2rem;border-left:.4rem solid rgba(68,138,255,.8);border-radius:.2rem;background-color:rgba(255,255,255,.05);overflow:auto}.admonition>p{margin-top:.8rem}.admonition>.admonition-title{margin:0 -1.2rem;padding:.8rem 1.2rem .8rem 3.6rem;border-bottom:1px solid rgba(68,138,255,.2);background-color:rgba(68,138,255,.1);font-weight:700}.admonition>.admonition-title:before{position:absolute;left:1.2rem;font-size:1.5rem;color:rgba(68,138,255,.8);content:"\E3C9"}.admonition>.admonition-title:before{font-family:Material Icons;font-style:normal;font-variant:normal;font-weight:400;line-height:2rem;text-transform:none;white-space:nowrap;speak:none;word-wrap:normal;direction:ltr}.admonition.abstract,.admonition.summary,.admonition.tldr{border-left-color:rgba(0,176,255,.8)}.admonition.abstract>.admonition-title,.admonition.summary>.admonition-title,.admonition.tldr>.admonition-title{background-color:rgba(0,176,255,.1);border-bottom-color:rgba(0,176,255,.2)}.admonition.abstract>.admonition-title:before,.admonition.summary>.admonition-title:before,.admonition.tldr>.admonition-title:before{color:#00b0ff;content:"\E8D2"}.admonition.hint,.admonition.tip{border-left-color:rgba(0,191,165,.8)}.admonition.hint>.admonition-title,.admonition.tip>.admonition-title{background-color:rgba(0,191,165,.1);border-bottom-color:rgba(0,191,165,.2)}.admonition.hint>.admonition-title:before,.admonition.tip>.admonition-title:before{color:#00bfa5;content:"\E80E"}.admonition.info,.admonition.todo{border-left-color:rgba(0,184,212,.8)}.admonition.info>.admonition-title,.admonition.todo>.admonition-title{background-color:rgba(0,184,212,.1);border-bottom-color:rgba(0,184,212,.2)}.admonition.info>.admonition-title:before,.admonition.todo>.admonition-title:before{color:#00b8d4;content:"\E88E"}.admonition.check,.admonition.done,.admonition.success{border-left-color:rgba(0,200,83,.8)}.admonition.check>.admonition-title,.admonition.done>.admonition-title,.admonition.success>.admonition-title{background-color:rgba(0,200,83,.1);border-bottom-color:rgba(0,200,83,.2)}.admonition.check>.admonition-title:before,.admonition.done>.admonition-title:before,.admonition.success>.admonition-title:before{color:#00c853;content:"\E876"}.admonition.faq,.admonition.help,.admonition.question{border-left-color:rgba(100,221,23,.8)}.admonition.faq>.admonition-title,.admonition.help>.admonition-title,.admonition.question>.admonition-title{background-color:rgba(100,221,23,.1);border-bottom-color:rgba(100,221,23,.2)}.admonition.faq>.admonition-title:before,.admonition.help>.admonition-title:before,.admonition.question>.admonition-title:before{color:#64dd17;content:"\E887"}.admonition.attention,.admonition.caution,.admonition.warning{border-left-color:rgba(255,145,0,.8)}.admonition.attention>.admonition-title,.admonition.caution>.admonition-title,.admonition.warning>.admonition-title{background-color:rgba(255,145,0,.1);border-bottom-color:rgba(255,145,0,.2)}.admonition.attention>.admonition-title:before{color:#ff9100;content:"\E417"}.admonition.caution>.admonition-title:before,.admonition.warning>.admonition-title:before{color:#ff9100;content:"\E002"}.admonition.fail,.admonition.failure,.admonition.missing{border-left-color:rgba(255,82,82,.8)}.admonition.fail>.admonition-title,.admonition.failure>.admonition-title,.admonition.missing>.admonition-title{background-color:rgba(255,82,82,.1);border-bottom-color:rgba(255,82,82,.2)}.admonition.fail>.admonition-title:before,.admonition.failure>.admonition-title:before,.admonition.missing>.admonition-title:before{color:#ff5252;content:"\E14C"}.admonition.bug,.admonition.danger,.admonition.error{border-left-color:rgba(255,23,68,.8)}.admonition.bug>.admonition-title,.admonition.danger>.admonition-title,.admonition.error>.admonition-title{background-color:rgba(255,23,68,.1);border-bottom-color:rgba(255,23,68,.2)}.admonition.danger>.admonition-title:before{color:#ff1744;content:"\E3E7"}.admonition.error>.admonition-title:before{color:#ff1744;content:"\E14C"}.admonition.bug>.admonition-title:before{color:#ff1744;content:"\E868"}.admonition.example,.admonition.snippet{border-left-color:rgba(0,184,212,.8)}.admonition.example>.admonition-title,.admonition.snippet>.admonition-title{background-color:rgba(0,184,212,.1);border-bottom-color:rgba(0,184,212,.2)}.admonition.example>.admonition-title:before,.admonition.snippet>.admonition-title:before{color:#00b8d4;content:"\E242"}.admonition.cite,.admonition.quote{border-left-color:rgba(158,158,158,.8)}.admonition.cite>.admonition-title,.admonition.quote>.admonition-title{background-color:rgba(158,158,158,.1);border-bottom-color:rgba(158,158,158,.2)}.admonition.cite>.admonition-title:before,.admonition.quote>.admonition-title:before{color:#9e9e9e;content:"\E244"}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/catamaran/v28/o-0bIpQoyXQa2RxT7-5B6Ryxs2E_6n1iPHjd5a7dvg.ttf) format('truetype');
+}
+.markdown-preview.markdown-preview {
+  font-family: Verdana, Arial, "Times New Roman", sans-serif;
+  font-size: 14px;
+}
+.markdown-preview.markdown-preview .box_bg_lightgray {
+  background-color: #f5f5f5;
+  border: 2px solid #969696;
+  padding: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .box_bg_lightgreen {
+  background-color: #f5faf5;
+  border: 2px solid #969b96;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .contenedor {
+  display: flex;
+  justify-content: center;
+  margin: 30px auto 30px auto;
+}
+.markdown-preview.markdown-preview .fondo {
+  background: url(https://ser.smr2.iesdoctorbalmis.info/assets/fondo.png);
+  background-size: cover;
+  width: 75%;
+  height: 160px;
+  border-radius: 10px;
+  position: relative;
+}
+.markdown-preview.markdown-preview .cita {
+  font-family: Arial;
+  font-style: italic;
+  font-weight: 600;
+  text-align: justify;
+  line-height: 1.5rem;
+  opacity: 0.6;
+  color: white;
+  padding: 5rem;
+  position: relative;
+  top: 50%;
+  left: 50%;
+  font-size: 1.3rem;
+  transform: translate(-50%, -50%);
+}
+.markdown-preview.markdown-preview .abre_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-left: 30px;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, -15%);
+}
+.markdown-preview.markdown-preview .cierra_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-right: 30px;
+  right: 0%;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, 55%);
+}
+.markdown-preview.markdown-preview .autor {
+  font-family: Arial;
+  color: white;
+  margin: 0px;
+  padding-left: 30px;
+  position: absolute;
+  top: 83%;
+  font-size: 1rem;
+}
+.markdown-preview.markdown-preview .flotante {
+  display: flex;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: center;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview .flotante_izq {
+  margin-right: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: auto;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: auto;
+  }
+}
+.markdown-preview.markdown-preview .galeria_imagenes {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview table {
+  table-layout: auto !important;
+  width: fit-content !important;
+  max-width: none !important;
+  border-collapse: collapse !important;
+  text-indent: 0cm !important;
+  text-align: left !important;
+}
+.markdown-preview.markdown-preview .style-normal {
+  text-indent: 0.5cm;
+  text-align: justify;
+}
+.markdown-preview.markdown-preview .style-example {
+  text-indent: 0cm;
+  text-align: justify;
+  font-size: small;
+}
+.markdown-preview.markdown-preview .style-note {
+  text-align: justify;
+  font-size: x-small;
+}
+.markdown-preview.markdown-preview .style-title {
+  text-indent: 0cm;
+  text-align: center;
+}
+.markdown-preview.markdown-preview .style-list {
+  text-indent: 0cm;
+  text-align: justify;
+}
+.markdown-preview.markdown-preview .style-table-content table {
+  background-color: #f0f9ff !important;
+  border-style: none !important;
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+.markdown-preview.markdown-preview .style-table-content th,
+.markdown-preview.markdown-preview .style-table-content td {
+  border-style: none !important;
+  vertical-align: top !important;
+}
+.markdown-preview.markdown-preview .style-table-content th:first-child,
+.markdown-preview.markdown-preview .style-table-content td:first-child {
+  width: 200px !important;
+}
+.markdown-preview.markdown-preview .md-toc {
+  background-color: rgba(173, 216, 230, 0.4) !important;
+}
+.markdown-preview.markdown-preview pre,
+.markdown-preview.markdown-preview code {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+  white-space: pre-wrap;
+}
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<div class="style-title">
+<p><img src="../../../assets/img-BalmisHeader.png" alt="BALMIS"></p>
+<h1 id="backend-ldap">BACKEND LDAP </h1>
+</div>
+<p>📙<a href="./t02.ftp.linux.anexo.pdf">Descargar PDF</a></p>
+<div class="md-toc">
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="0">
+  <a href="#backend-ldap" class="md-toc-link">BACKEND LDAP</a>
+</summary>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#preparación-de-un-backend-ldap-para-vsftpd" class="md-toc-link">PREPARACIÓN DE UN BACKEND LDAP PARA VSFTPD</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#instalación-de-openldap" class="md-toc-link">INSTALACIÓN DE OPENLDAP</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#configuración-inicial-del-directorio" class="md-toc-link">CONFIGURACIÓN INICIAL DEL DIRECTORIO</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#definición-de-la-base-dn" class="md-toc-link">DEFINICIÓN DE LA BASE DN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#creación-de-unidades-organizativas" class="md-toc-link">CREACIÓN DE UNIDADES ORGANIZATIVAS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#creación-de-usuarios-mediante-archivos-ldif" class="md-toc-link">CREACIÓN DE USUARIOS MEDIANTE ARCHIVOS LDIF</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#generación-de-contraseñas-mediante-slappasswd" class="md-toc-link">GENERACIÓN DE CONTRASEÑAS MEDIANTE SLAPPASSWD</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#creación-de-grupos-posix-y-grupos-de-red" class="md-toc-link">CREACIÓN DE GRUPOS POSIX Y GRUPOS DE RED</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-de-usuarios-y-grupos" class="md-toc-link">ADMINISTRACIÓN DE USUARIOS Y GRUPOS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#configuración-de-permisos-de-acceso-al-directorio" class="md-toc-link">CONFIGURACIÓN DE PERMISOS DE ACCESO AL DIRECTORIO</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#generación-e-instalación-de-certificados" class="md-toc-link">GENERACIÓN E INSTALACIÓN DE CERTIFICADOS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#configuración-de-ldap-sobre-tls" class="md-toc-link">CONFIGURACIÓN DE LDAP SOBRE TLS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#comprobación-mediante-ldapsearch" class="md-toc-link">COMPROBACIÓN MEDIANTE LDAPSEARCH</a>
+</div>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="2">
+  <a href="#configuración-de-referencia-para-su-utilización-desde-vsftpd" class="md-toc-link">CONFIGURACIÓN DE REFERENCIA PARA SU UTILIZACIÓN DESDE VSFTPD</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#plan-de-pruebas" class="md-toc-link">PLAN DE PRUEBAS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="3">
+  <a href="#referencias-técnicas" class="md-toc-link">REFERENCIAS TÉCNICAS</a>
+</div>
+</details>
+</details>
+</details>
+</div>
+<div style="page-break-after:always;"></div>
+<h2 id="preparación-de-un-backend-ldap-para-vsftpd">PREPARACIÓN DE UN BACKEND LDAP PARA VSFTPD </h2>
+<p>Este anexo prepara un directorio OpenLDAP para el escenario del capítulo 13. No pretende ser un manual completo de LDAP. Se parte de Debian 13, con la red y la resolución DNS ya configuradas. Los comandos se ejecutan como root en el servidor LDAP, salvo indicación expresa. No se reutilizan contraseñas de las prácticas antiguas.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servidor LDAP</td>
+<td>172.16.1.8</td>
+</tr>
+<tr>
+<td>Servidor FTP</td>
+<td>172.16.1.4</td>
+</tr>
+<tr>
+<td>Nombre LDAP</td>
+<td>ldap.ser.balmis</td>
+</tr>
+<tr>
+<td>Base DN</td>
+<td>dc=ser,dc=balmis</td>
+</tr>
+<tr>
+<td>Base de búsqueda FTP</td>
+<td>ou=ftp,dc=ser,dc=balmis</td>
+</tr>
+<tr>
+<td>Transporte</td>
+<td>LDAP con StartTLS, 389/TCP</td>
+</tr>
+</tbody>
+</table>
+<p><img src="./assets/C02-1b.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="instalación-de-openldap">INSTALACIÓN DE OPENLDAP </h3>
+<p>OpenLDAP proporciona el demonio <code>slapd</code>, las herramientas de administración local y una base de datos de directorio. En Debian 13 se utiliza la rama 2.6 y habitualmente el backend MDB. A diferencia de una base de credenciales exclusiva de FTP, el directorio permite organizar entradas jerárquicas y consultar atributos desde diferentes servicios. El contenido de los archivos FTP permanece en el servidor FTP.</p>
+<div class="admonition example">
+<p class="admonition-title">Instalación del servidor</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">apt</span> update
+<span class="token function">apt</span> <span class="token function">install</span> slapd ldap-utils openssl ca-certificates
+dpkg-query <span class="token parameter variable">-W</span> slapd ldap-utils
+systemctl is-active slapd
+ss <span class="token parameter variable">-ltnp</span> <span class="token string">'( sport = :389 )'</span>
+</code></pre><p>La instalación solicita una contraseña administrativa. Elegir una contraseña robusta y conservarla de forma segura. No introducirla como argumento de los comandos.</p>
+</div>
+<p>En esta fase mantener el acceso TCP restringido a una red de administración aislada; no efectuar binds con contraseña por TCP hasta habilitar y validar TLS. El socket local <code>ldapi:///</code> permite administrar la configuración utilizando credenciales del sistema operativo.</p>
+<h3 id="configuración-inicial-del-directorio">CONFIGURACIÓN INICIAL DEL DIRECTORIO </h3>
+<p>En una instalación nueva, ejecutar <code>dpkg-reconfigure slapd</code> si la base creada inicialmente no corresponde al dominio deseado. Esta operación puede reemplazar la base existente: no ejecutarla sobre un directorio en producción sin respaldo y planificación.</p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Respuesta de referencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Omitir configuración inicial</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Dominio DNS</td>
+<td>ser.balmis</td>
+</tr>
+<tr>
+<td>Organización</td>
+<td>Balmis</td>
+</tr>
+<tr>
+<td>Contraseña administrativa</td>
+<td>Elegida interactivamente</td>
+</tr>
+<tr>
+<td>Eliminar base al purgar paquete</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Mover base anterior</td>
+<td>Solo si se ha respaldado y se desea sustituirla</td>
+</tr>
+</tbody>
+</table>
+<p>Consultar la configuración activa sin depender de un índice de base de datos fijo:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>ldapsearch <span class="token parameter variable">-Q</span> <span class="token parameter variable">-Y</span> EXTERNAL <span class="token parameter variable">-H</span> ldapi:/// <span class="token punctuation">\</span>
+  <span class="token parameter variable">-b</span> <span class="token assign-left variable">cn</span><span class="token operator">=</span>config <span class="token string">'(olcSuffix=dc=ser,dc=balmis)'</span> <span class="token punctuation">\</span>
+  dn olcSuffix olcRootDN olcAccess
+</code></pre><p>La salida debe identificar el DN de la base MDB y su administrador, normalmente <code>cn=admin,dc=ser,dc=balmis</code>. <code>cn=config</code> es el árbol de configuración, no el árbol de usuarios. No editar directamente los archivos de <code>/etc/ldap/slapd.d</code>.</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">install</span> <span class="token parameter variable">-d</span> <span class="token parameter variable">-m</span> <span class="token number">700</span> /root/ldap-backup
+slapcat <span class="token parameter variable">-n</span> <span class="token number">0</span> <span class="token parameter variable">-l</span> /root/ldap-backup/config.ldif
+slapcat <span class="token parameter variable">-b</span> <span class="token assign-left variable">dc</span><span class="token operator">=</span>ser,dc<span class="token operator">=</span>balmis <span class="token parameter variable">-l</span> /root/ldap-backup/data.ldif
+<span class="token function">chmod</span> <span class="token number">600</span> /root/ldap-backup/*.ldif
+</code></pre><p>Estos respaldos contienen configuración sensible y posiblemente hashes. Para una copia coherente conjunta, realizarla durante una ventana sin cambios. Mantener el respaldo fuera del servidor y comprobar la restauración en una instancia aislada.</p>
+<h3 id="definición-de-la-base-dn">DEFINICIÓN DE LA BASE DN </h3>
+<p>Un DN identifica inequívocamente una entrada; un RDN identifica su componente relativo al padre. El sufijo <code>dc=ser,dc=balmis</code> representa la raíz de nuestra base. <code>ou=ftp</code> es una unidad organizativa dentro de ella. Los atributos <code>uid</code> y <code>cn</code> se emplean para identificar usuarios y grupos.</p>
+<p><img src="./assets/C02-2b.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>ldapsearch <span class="token parameter variable">-Q</span> <span class="token parameter variable">-Y</span> EXTERNAL <span class="token parameter variable">-H</span> ldapi:/// <span class="token punctuation">\</span>
+  <span class="token parameter variable">-b</span> <span class="token assign-left variable">cn</span><span class="token operator">=</span>config <span class="token string">'(objectClass=olcSchemaConfig)'</span> cn
+</code></pre><p>Comprobar que los esquemas <code>core</code>, <code>cosine</code>, <code>nis</code> e <code>inetorgperson</code> están disponibles. Si falta alguno, revisar primero los esquemas ya cargados y sus dependencias; los LDIF distribuidos por Debian suelen encontrarse en <code>/etc/ldap/schema/</code>. No cargar un esquema dos veces. El esquema <code>nis</code> proporciona, entre otras clases, <code>posixAccount</code>, <code>posixGroup</code> y <code>nisNetgroup</code>.</p>
+<h3 id="creación-de-unidades-organizativas">CREACIÓN DE UNIDADES ORGANIZATIVAS </h3>
+<p>Crear un directorio de trabajo protegido:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">install</span> <span class="token parameter variable">-d</span> <span class="token parameter variable">-m</span> <span class="token number">700</span> /root/ldap-ftp
+<span class="token builtin class-name">cd</span> /root/ldap-ftp
+<span class="token builtin class-name">umask</span> 077
+</code></pre><p>Archivo <code>ou-ftp.ldif</code>:</p>
+<pre data-role="codeBlock" data-info="ldif" class="language-ldif ldif"><code>dn: ou=ftp,dc=ser,dc=balmis
+objectClass: top
+objectClass: organizationalUnit
+ou: ftp
+</code></pre><p>Los archivos LDIF representan entradas y cambios LDAP. Una línea vacía separa entradas. Las líneas que empiezan por un espacio continúan la línea anterior. Los nombres de atributos no son rutas del sistema de archivos.</p>
+<p>Para realizar las altas de este apartado y los siguientes, preparar primero TLS según B.10 y B.11. Después utilizar el comando siguiente con el certificado de CA ya confiable:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>ldapadd <span class="token parameter variable">-x</span> <span class="token parameter variable">-ZZ</span> <span class="token parameter variable">-H</span> ldap://ldap.ser.balmis <span class="token punctuation">\</span>
+  <span class="token parameter variable">-D</span> <span class="token assign-left variable">cn</span><span class="token operator">=</span>admin,dc<span class="token operator">=</span>ser,dc<span class="token operator">=</span>balmis <span class="token parameter variable">-W</span> <span class="token parameter variable">-f</span> ou-ftp.ldif
+</code></pre><p>La opción <code>-ZZ</code> exige que StartTLS tenga éxito; <code>-W</code> solicita la contraseña. Si la entrada ya existe, comprobarla antes de intentar modificarla.</p>
+<h3 id="creación-de-usuarios-mediante-archivos-ldif">CREACIÓN DE USUARIOS MEDIANTE ARCHIVOS LDIF </h3>
+<p>Se conserva el escenario del capítulo 13. Los identificadores son una propuesta: comprobar colisiones con <code>getent passwd</code> y <code>getent group</code> en el servidor FTP antes de crear entradas. Los UID del directorio no son los UID de los mapeadores ni los identificadores de proyecto.</p>
+<table>
+<thead>
+<tr>
+<th>Usuario</th>
+<th style="text-align:right">UID LDAP</th>
+<th style="text-align:right">GID LDAP</th>
+<th>Grupo funcional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>smr1</td>
+<td style="text-align:right">3001</td>
+<td style="text-align:right">3000</td>
+<td>smr</td>
+</tr>
+<tr>
+<td>smr2</td>
+<td style="text-align:right">3002</td>
+<td style="text-align:right">3000</td>
+<td>smr</td>
+</tr>
+<tr>
+<td>asir1</td>
+<td style="text-align:right">4001</td>
+<td style="text-align:right">4000</td>
+<td>asir</td>
+</tr>
+<tr>
+<td>asir2</td>
+<td style="text-align:right">4002</td>
+<td style="text-align:right">4000</td>
+<td>asir</td>
+</tr>
+<tr>
+<td>profe1</td>
+<td style="text-align:right">5001</td>
+<td style="text-align:right">5000</td>
+<td>profesores</td>
+</tr>
+</tbody>
+</table>
+<p>Crear los grupos POSIX del apartado B.7 antes de utilizar las identidades desde NSS. Ejemplo de entrada en <code>usuarios-ftp.ldif</code>:</p>
+<pre data-role="codeBlock" data-info="ldif" class="language-ldif ldif"><code>dn: uid=smr1,ou=ftp,dc=ser,dc=balmis
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: SMR Uno
+sn: Uno
+uid: smr1
+uidNumber: 3001
+gidNumber: 3000
+homeDirectory: /home/ftp/smr1
+loginShell: /usr/sbin/nologin
+</code></pre><p><code>inetOrgPerson</code> proporciona los atributos de persona; <code>posixAccount</code> proporciona los identificadores que NSS necesita; <code>shadowAccount</code> permite representar atributos de gestión de cuentas compatibles con el esquema. La contraseña se establece posteriormente. <code>homeDirectory</code> describe la ruta en el servidor consumidor; no crea automáticamente el directorio.</p>
+<div class="admonition example">
+<p class="admonition-title">Generar las cinco entradas</p>
+<p>Guardar este script como <code>generar-usuarios.sh</code> en el directorio protegido. Genera un LDIF sin credenciales.</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token shebang important">#!/bin/bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-eu</span>
+<span class="token keyword keyword-while">while</span> <span class="token builtin class-name">read</span> <span class="token parameter variable">-r</span> u uid gid<span class="token punctuation">;</span> <span class="token keyword keyword-do">do</span>
+  <span class="token function">cat</span> <span class="token operator">&lt;&lt;</span><span class="token string">LDIF
+dn: uid=<span class="token variable">$u</span>,ou=ftp,dc=ser,dc=balmis
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: <span class="token variable">$u</span>
+sn: <span class="token variable">$u</span>
+uid: <span class="token variable">$u</span>
+uidNumber: <span class="token variable">$uid</span>
+gidNumber: <span class="token variable">$gid</span>
+homeDirectory: /home/ftp/<span class="token variable">$u</span>
+loginShell: /usr/sbin/nologin
+
+LDIF</span>
+<span class="token keyword keyword-done">done</span> <span class="token operator">&lt;&lt;</span><span class="token string">'USUARIOS'
+smr1 3001 3000
+smr2 3002 3000
+asir1 4001 4000
+asir2 4002 4000
+profe1 5001 5000
+USUARIOS</span>
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">bash</span> generar-usuarios.sh <span class="token operator">&gt;</span> usuarios-ftp.ldif
+ldapadd <span class="token parameter variable">-x</span> <span class="token parameter variable">-ZZ</span> <span class="token parameter variable">-H</span> ldap://ldap.ser.balmis <span class="token punctuation">\</span>
+  <span class="token parameter variable">-D</span> <span class="token assign-left variable">cn</span><span class="token operator">=</span>admin,dc<span class="token operator">=</span>ser,dc<span class="token operator">=</span>balmis <span class="token parameter variable">-W</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-f</span> usuarios-ftp.ldif
+</code></pre><p>Revisar el LDIF antes de importarlo. Una importación no es necesariamente atómica: si falla, comprobar qué entradas se han creado.</p>
+</div>
+<p><img src="./assets/C02-3b.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="generación-de-contraseñas-mediante-slappasswd">GENERACIÓN DE CONTRASEÑAS MEDIANTE SLAPPASSWD </h3>
+<p><code>slappasswd</code> permite generar una representación hash de una contraseña. En la práctica original se utilizaba SSHA. Lo conservamos para ilustrar el formato de OpenLDAP, pero SHA-1 con sal no es una función moderna de derivación de contraseñas resistente a ataques offline. En una instalación real debe evaluarse un esquema de hash más robusto soportado por el servidor y su configuración. La protección de los hashes y TLS siguen siendo necesarias.</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>slappasswd <span class="token parameter variable">-h</span> <span class="token string">'{SSHA}'</span>
+</code></pre><p>El programa solicita dos veces la contraseña y muestra una cadena que empieza por <code>{SSHA}</code>. No copiar un hash de ejemplo ni emplear la misma contraseña para todos los usuarios. El hash puede introducirse mediante un LDIF de modificación, protegido con modo 0600:</p>
+<pre data-role="codeBlock" data-info="ldif" class="language-ldif ldif"><code>dn: uid=smr1,ou=ftp,dc=ser,dc=balmis
+changetype: modify
+replace: userPassword
+userPassword: {SSHA}HASH_GENERADO_REAL
+</code></pre><p>Sustituir el valor ilustrativo por la salida real antes de ejecutar <code>ldapmodify</code>. El archivo contiene material sensible y no debe publicarse con los apuntes ni conservarse en repositorios.</p>
+<p>Una alternativa preferible para la administración habitual es la operación de cambio de contraseña, sin generar manualmente el hash:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>ldappasswd <span class="token parameter variable">-x</span> <span class="token parameter variable">-ZZ</span> <span class="token parameter variable">-H</span> ldap://ldap.ser.balmis <span class="token punctuation">\</span>
+  <span class="token parameter variable">-D</span> <span class="token assign-left variable">cn</span><span class="token operator">=</span>admin,dc<span class="token operator">=</span>ser,dc<span class="token operator">=</span>balmis <span class="token parameter variable">-W</span> <span class="token parameter variable">-S</span> <span class="token punctuation">\</span>
+  <span class="token assign-left variable">uid</span><span class="token operator">=</span>smr1,ou<span class="token operator">=</span>ftp,dc<span class="token operator">=</span>ser,dc<span class="token operator">=</span>balmis
+</code></pre><p><code>-S</code> solicita la nueva contraseña y <code>-W</code> la del administrador. Repetir para cada cuenta. El servidor aplica el esquema de almacenamiento configurado. No confundir hash con cifrado reversible.</p>
+<h3 id="creación-de-grupos-posix-y-grupos-de-red">CREACIÓN DE GRUPOS POSIX Y GRUPOS DE RED </h3>
+<p>Los grupos POSIX proporcionan GID y pertenencias que NSS puede resolver. Los netgroups representan triples <code>(host,usuario,dominio)</code> y se utilizan como grupos funcionales para las políticas PAM. No asignan permisos POSIX por sí solos.</p>
+<p>Archivo <code>grupos-posix.ldif</code>:</p>
+<pre data-role="codeBlock" data-info="ldif" class="language-ldif ldif"><code>dn: cn=ftp-smr,ou=ftp,dc=ser,dc=balmis
+objectClass: posixGroup
+cn: ftp-smr
+gidNumber: 3000
+memberUid: smr1
+memberUid: smr2
+
+dn: cn=ftp-asir,ou=ftp,dc=ser,dc=balmis
+objectClass: posixGroup
+cn: ftp-asir
+gidNumber: 4000
+memberUid: asir1
+memberUid: asir2
+
+dn: cn=ftp-profesores,ou=ftp,dc=ser,dc=balmis
+objectClass: posixGroup
+cn: ftp-profesores
+gidNumber: 5000
+memberUid: profe1
+</code></pre><p>Archivo <code>netgroups.ldif</code>:</p>
+<pre data-role="codeBlock" data-info="ldif" class="language-ldif ldif"><code>dn: cn=smr,ou=ftp,dc=ser,dc=balmis
+objectClass: nisNetgroup
+cn: smr
+nisNetgroupTriple: (,smr1,)
+nisNetgroupTriple: (,smr2,)
+
+dn: cn=asir,ou=ftp,dc=ser,dc=balmis
+objectClass: nisNetgroup
+cn: asir
+nisNetgroupTriple: (,asir1,)
+nisNetgroupTriple: (,asir2,)
+
+dn: cn=profesores,ou=ftp,dc=ser,dc=balmis
+objectClass: nisNetgroup
+cn: profesores
+nisNetgroupTriple: (,profe1,)
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token keyword keyword-for">for</span> <span class="token for-or-select variable">f</span> <span class="token keyword keyword-in">in</span> grupos-posix.ldif netgroups.ldif<span class="token punctuation">;</span> <span class="token keyword keyword-do">do</span>
+  ldapadd <span class="token parameter variable">-x</span> <span class="token parameter variable">-ZZ</span> <span class="token parameter variable">-H</span> ldap://ldap.ser.balmis <span class="token punctuation">\</span>
+    <span class="token parameter variable">-D</span> <span class="token assign-left variable">cn</span><span class="token operator">=</span>admin,dc<span class="token operator">=</span>ser,dc<span class="token operator">=</span>balmis <span class="token parameter variable">-W</span> <span class="token parameter variable">-f</span> <span class="token string">"<span class="token variable">$f</span>"</span> <span class="token operator">||</span> <span class="token builtin class-name">break</span>
+<span class="token keyword keyword-done">done</span>
+</code></pre><p>Los campos host y dominio vacíos dejan la pertenencia sin restricciones en esos campos. Las limitaciones por red se aplican mediante PAM en FTP, no mediante estos triples. Cada usuario debe pertenecer a un único netgroup funcional.</p>
+<p><img src="./assets/C02-4b.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="administración-de-usuarios-y-grupos">ADMINISTRACIÓN DE USUARIOS Y GRUPOS </h3>
+<p>Las operaciones LDAP no sustituyen al aprovisionamiento local de perfiles, montajes y cuotas. Para cambiar el perfil de un usuario, coordinar los cambios de grupo, perfil y permisos durante mantenimiento y comprobar la identidad efectiva antes de reabrir el acceso.</p>
+<p>Ejemplo de incorporación de <code>smr3</code> (crear previamente su entrada POSIX, contraseña, perfil local y directorios). Archivo <code>alta-smr3-grupos.ldif</code>:</p>
+<pre data-role="codeBlock" data-info="ldif" class="language-ldif ldif"><code>dn: cn=ftp-smr,ou=ftp,dc=ser,dc=balmis
+changetype: modify
+add: memberUid
+memberUid: smr3
+
+dn: cn=smr,ou=ftp,dc=ser,dc=balmis
+changetype: modify
+add: nisNetgroupTriple
+nisNetgroupTriple: (,smr3,)
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>ldapmodify <span class="token parameter variable">-x</span> <span class="token parameter variable">-ZZ</span> <span class="token parameter variable">-H</span> ldap://ldap.ser.balmis <span class="token punctuation">\</span>
+  <span class="token parameter variable">-D</span> <span class="token assign-left variable">cn</span><span class="token operator">=</span>admin,dc<span class="token operator">=</span>ser,dc<span class="token operator">=</span>balmis <span class="token parameter variable">-W</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-f</span> alta-smr3-grupos.ldif
+</code></pre><p>Para retirar una pertenencia, utilizar <code>delete</code> en vez de <code>add</code> e indicar exactamente el valor. Para eliminar una cuenta, retirar sus pertenencias y autorizaciones locales, respaldar los datos y utilizar <code>ldapdelete</code> con su DN. La eliminación de una entrada no borra los archivos FTP; tampoco finaliza automáticamente una sesión ya abierta.</p>
+<h3 id="configuración-de-permisos-de-acceso-al-directorio">CONFIGURACIÓN DE PERMISOS DE ACCESO AL DIRECTORIO </h3>
+<p>Las ACL LDAP controlan qué entradas y atributos pueden consultarse o modificarse. El modelo del capítulo 13 presupone que nslcd puede consultar anónimamente atributos de identidad y netgroups. No debe poder consultar <code>userPassword</code>. En una instalación real se recomienda una cuenta de búsqueda dedicada y restringida en vez de lectura anónima, si la política de privacidad lo requiere.</p>
+<p>Obtener el DN de la base y las ACL existentes mediante <code>ldapsearch -Y EXTERNAL</code> como en B.2. Guardar una copia de la configuración. Las ACL se evalúan por orden; una regla demasiado general puede ocultar otra más específica.</p>
+<p>Para una <strong>base nueva exclusivamente docente</strong>, ejemplo de política de sustitución completa. Sustituir <code>DN_REAL_BASE_MDB</code> por el DN obtenido de cn=config, por ejemplo <code>olcDatabase={1}mdb,cn=config</code> si coincide realmente:</p>
+<pre data-role="codeBlock" data-info="ldif" class="language-ldif ldif"><code>dn: DN_REAL_BASE_MDB
+changetype: modify
+replace: olcAccess
+olcAccess: {0}to attrs=userPassword
+  by anonymous auth by * none
+olcAccess: {1}to attrs=shadowLastChange,shadowMin,shadowMax,shadowWarning,shadowInactive,shadowExpire,shadowFlag
+  by self read by * none
+olcAccess: {2}to dn.subtree="ou=ftp,dc=ser,dc=balmis"
+  attrs=entry,objectClass,cn,sn,uid,uidNumber,gidNumber,homeDirectory,loginShell,memberUid,nisNetgroupTriple,memberNisNetgroup,gecos,description
+  by * read
+olcAccess: {3}to * by * none
+</code></pre><p>Las líneas de continuación del LDIF se despliegan eliminando el primer espacio; los espacios adicionales separan los términos de la regla. El administrador rootDN de esa base no está sujeto a estas ACL. <code>auth</code> permite verificar una contraseña mediante bind sin permitir leer su hash. La política no habilita cambios de contraseña por los propios usuarios; los administra rootDN. Revisar requisitos adicionales de NSS y PAM antes de ampliar atributos visibles. No reemplazar ACL de una base compartida con este ejemplo.</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>ldapmodify <span class="token parameter variable">-Q</span> <span class="token parameter variable">-Y</span> EXTERNAL <span class="token parameter variable">-H</span> ldapi:/// <span class="token parameter variable">-f</span> acl-ftp.ldif
+</code></pre><p>Verificar después lectura anónima de identidades, ausencia de <code>userPassword</code> y autenticación de los usuarios. En caso de error, recuperar las reglas anteriores mediante un LDIF de modificación preparado a partir del respaldo, desde el socket local.</p>
+<p><img src="./assets/C02-5b.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="generación-e-instalación-de-certificados">GENERACIÓN E INSTALACIÓN DE CERTIFICADOS </h3>
+<p>El certificado debe identificar <code>ldap.ser.balmis</code> mediante SAN y estar firmado por una CA de confianza. A diferencia del certificado de la práctica original, se utilizará el nombre DNS previsto en el capítulo 13 y no se confiará únicamente en el CN. La IP puede incluirse adicionalmente si se necesita validar una conexión por IP.</p>
+<p>En un equipo de administración seguro, crear una CA docente (no reutilizarla fuera del entorno de prácticas):</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token builtin class-name">umask</span> 077
+openssl genpkey <span class="token parameter variable">-algorithm</span> RSA <span class="token punctuation">\</span>
+  <span class="token parameter variable">-pkeyopt</span> rsa_keygen_bits:3072 -aes-256-cbc <span class="token punctuation">\</span>
+  <span class="token parameter variable">-out</span> ca-ldap.key
+openssl req <span class="token parameter variable">-new</span> <span class="token parameter variable">-x509</span> <span class="token parameter variable">-key</span> ca-ldap.key <span class="token parameter variable">-sha256</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-days</span> <span class="token number">1825</span> <span class="token parameter variable">-subj</span> <span class="token string">'/CN=CA LDAP Aula'</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-addext</span> <span class="token string">'basicConstraints=critical,CA:TRUE'</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-addext</span> <span class="token string">'keyUsage=critical,keyCertSign,cRLSign'</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-out</span> ca-ldap.crt
+</code></pre><p>En el servidor LDAP, generar la clave y la solicitud. La clave del servicio no lleva contraseña para permitir el arranque desatendido; protegerla con permisos estrictos.</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">install</span> <span class="token parameter variable">-d</span> <span class="token parameter variable">-o</span> root <span class="token parameter variable">-g</span> openldap <span class="token parameter variable">-m</span> <span class="token number">750</span> /etc/ldap/certs
+<span class="token builtin class-name">umask</span> 077
+openssl genpkey <span class="token parameter variable">-algorithm</span> RSA <span class="token punctuation">\</span>
+  <span class="token parameter variable">-pkeyopt</span> rsa_keygen_bits:2048 <span class="token punctuation">\</span>
+  <span class="token parameter variable">-out</span> /etc/ldap/certs/ldap-server.key
+openssl req <span class="token parameter variable">-new</span> <span class="token parameter variable">-key</span> /etc/ldap/certs/ldap-server.key <span class="token punctuation">\</span>
+  <span class="token parameter variable">-subj</span> <span class="token string">'/CN=ldap.ser.balmis'</span> <span class="token parameter variable">-out</span> /root/ldap-server.csr
+<span class="token function">chown</span> root:openldap /etc/ldap/certs/ldap-server.key
+<span class="token function">chmod</span> <span class="token number">640</span> /etc/ldap/certs/ldap-server.key
+</code></pre><p>Transferir la CSR a la CA por un canal autenticado. En el equipo de la CA, crear <code>ldap.ext</code>:</p>
+<pre data-role="codeBlock" data-info="ini" class="language-ini ini"><code><span class="token key attr-name">basicConstraints</span><span class="token punctuation">=</span><span class="token value attr-value">critical,CA:FALSE</span>
+<span class="token key attr-name">keyUsage</span><span class="token punctuation">=</span><span class="token value attr-value">critical,digitalSignature,keyEncipherment</span>
+<span class="token key attr-name">extendedKeyUsage</span><span class="token punctuation">=</span><span class="token value attr-value">serverAuth</span>
+<span class="token key attr-name">subjectAltName</span><span class="token punctuation">=</span><span class="token value attr-value">DNS:ldap.ser.balmis,IP:172.16.1.8</span>
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>openssl x509 <span class="token parameter variable">-req</span> <span class="token parameter variable">-in</span> ldap-server.csr <span class="token punctuation">\</span>
+  <span class="token parameter variable">-CA</span> ca-ldap.crt <span class="token parameter variable">-CAkey</span> ca-ldap.key <span class="token parameter variable">-CAcreateserial</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-days</span> <span class="token number">365</span> <span class="token parameter variable">-sha256</span> <span class="token parameter variable">-extfile</span> ldap.ext <span class="token punctuation">\</span>
+  <span class="token parameter variable">-out</span> ldap-server.crt
+openssl verify <span class="token parameter variable">-CAfile</span> ca-ldap.crt ldap-server.crt
+</code></pre><p>Transferir únicamente el certificado firmado y el certificado público de CA al servidor LDAP. Instalar ambos con modo 0644 en <code>/etc/ldap/certs/</code>, propiedad root. Mantener la clave de la CA fuera del servidor. Comprobar el nombre, las fechas y la correspondencia de la clave:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>openssl x509 <span class="token parameter variable">-in</span> /etc/ldap/certs/ldap-server.crt <span class="token punctuation">\</span>
+  <span class="token parameter variable">-noout</span> <span class="token parameter variable">-subject</span> <span class="token parameter variable">-issuer</span> <span class="token parameter variable">-dates</span> <span class="token parameter variable">-ext</span> subjectAltName
+openssl x509 <span class="token parameter variable">-in</span> /etc/ldap/certs/ldap-server.crt <span class="token punctuation">\</span>
+  <span class="token parameter variable">-pubkey</span> <span class="token parameter variable">-noout</span> <span class="token operator">|</span> sha256sum
+openssl pkey <span class="token parameter variable">-in</span> /etc/ldap/certs/ldap-server.key <span class="token punctuation">\</span>
+  <span class="token parameter variable">-pubout</span> <span class="token operator">|</span> sha256sum
+</code></pre><p>Los dos últimos hashes deben coincidir. Revisar también los permisos de todos los directorios intermedios y la posible política AppArmor si impide leer los archivos.</p>
+<p><img src="./assets/C02-6b.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="configuración-de-ldap-sobre-tls">CONFIGURACIÓN DE LDAP SOBRE TLS </h3>
+<p>StartTLS negocia TLS sobre la conexión LDAP existente en 389/TCP; LDAPS comienza con TLS directamente, habitualmente en 636/TCP. Utilizaremos StartTLS obligatorio en los clientes. El socket Unix <code>ldapi:///</code> se mantiene para la administración local.</p>
+<p>Archivo <code>enable-tls.ldif</code>:</p>
+<pre data-role="codeBlock" data-info="ldif" class="language-ldif ldif"><code>dn: cn=config
+changetype: modify
+replace: olcTLSCertificateFile
+olcTLSCertificateFile: /etc/ldap/certs/ldap-server.crt
+-
+replace: olcTLSCertificateKeyFile
+olcTLSCertificateKeyFile: /etc/ldap/certs/ldap-server.key
+-
+replace: olcTLSCACertificateFile
+olcTLSCACertificateFile: /etc/ldap/certs/ca-ldap.crt
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>ldapmodify <span class="token parameter variable">-Q</span> <span class="token parameter variable">-Y</span> EXTERNAL <span class="token parameter variable">-H</span> ldapi:/// <span class="token parameter variable">-f</span> enable-tls.ldif
+systemctl restart slapd
+systemctl is-active slapd
+journalctl <span class="token parameter variable">-u</span> slapd <span class="token parameter variable">-n</span> <span class="token number">40</span> --no-pager
+</code></pre><p>En el servidor LDAP y en el servidor FTP, instalar el certificado público de la CA, obtenido por un canal autenticado:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">install</span> <span class="token parameter variable">-m</span> <span class="token number">644</span> ca-ldap.crt <span class="token punctuation">\</span>
+  /usr/local/share/ca-certificates/ftp-ldap-ca.crt
+update-ca-certificates
+</code></pre><p>En <code>/etc/ldap/ldap.conf</code>, conservar las demás opciones y establecer:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>BASE ou=ftp,dc=ser,dc=balmis
+URI ldap://ldap.ser.balmis/
+TLS_CACERT /etc/ssl/certs/ca-certificates.crt
+TLS_REQCERT demand
+</code></pre><p>Verificar el transporte antes de exigir seguridad en el servidor:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>openssl s_client <span class="token parameter variable">-starttls</span> ldap <span class="token punctuation">\</span>
+  <span class="token parameter variable">-connect</span> ldap.ser.balmis:389 <span class="token punctuation">\</span>
+  <span class="token parameter variable">-servername</span> ldap.ser.balmis <span class="token punctuation">\</span>
+  <span class="token parameter variable">-verify_hostname</span> ldap.ser.balmis <span class="token parameter variable">-verify_return_error</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-CAfile</span> /etc/ssl/certs/ca-certificates.crt <span class="token operator">&lt;</span>/dev/null
+</code></pre><p>Para impedir binds simples con contraseña sin protección, consultar primero <code>olcSecurity</code> en cn=config. En una instalación nueva sin política previa, aplicar este ejemplo:</p>
+<pre data-role="codeBlock" data-info="ldif" class="language-ldif ldif"><code>dn: cn=config
+changetype: modify
+replace: olcSecurity
+olcSecurity: simple_bind=128
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>ldapmodify <span class="token parameter variable">-Q</span> <span class="token parameter variable">-Y</span> EXTERNAL <span class="token parameter variable">-H</span> ldapi:/// <span class="token parameter variable">-f</span> security.ldif
+</code></pre><p>Esta política exige un factor de seguridad suficiente para binds simples; no obliga a cifrar todas las consultas anónimas. Si existe una política previa, combinar sus factores sin debilitarlos. Restringir además el puerto 389 a los equipos consumidores y administradores autorizados mediante el cortafuegos existente. Verificar que la administración SASL EXTERNAL local continúa funcionando. No utilizar contraseñas reales para comprobar la denegación de conexiones sin TLS; emplear una credencial ficticia. La exigencia de TLS en cada cliente (<code>-ZZ</code>, <code>ssl start_tls</code>, <code>tls_reqcert demand</code>) sigue siendo imprescindible.</p>
+<p><img src="./assets/C02-7b.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="comprobación-mediante-ldapsearch">COMPROBACIÓN MEDIANTE LDAPSEARCH </h3>
+<p>Desde el servidor FTP, comprobar primero la resolución DNS y el transporte:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>getent ahostsv4 ldap.ser.balmis
+ldapsearch <span class="token parameter variable">-LLL</span> <span class="token parameter variable">-x</span> <span class="token parameter variable">-ZZ</span> <span class="token parameter variable">-H</span> ldap://ldap.ser.balmis <span class="token punctuation">\</span>
+  <span class="token parameter variable">-b</span> <span class="token assign-left variable">ou</span><span class="token operator">=</span>ftp,dc<span class="token operator">=</span>ser,dc<span class="token operator">=</span>balmis <span class="token punctuation">\</span>
+  <span class="token string">'(objectClass=posixAccount)'</span> uid uidNumber gidNumber
+ldapsearch <span class="token parameter variable">-LLL</span> <span class="token parameter variable">-x</span> <span class="token parameter variable">-ZZ</span> <span class="token parameter variable">-H</span> ldap://ldap.ser.balmis <span class="token punctuation">\</span>
+  <span class="token parameter variable">-b</span> <span class="token assign-left variable">ou</span><span class="token operator">=</span>ftp,dc<span class="token operator">=</span>ser,dc<span class="token operator">=</span>balmis <span class="token punctuation">\</span>
+  <span class="token string">'(objectClass=nisNetgroup)'</span> cn nisNetgroupTriple
+</code></pre><p>El resultado esperado contiene cinco cuentas y tres netgroups. Las consultas de grupos POSIX deben resolver los tres GID. Verificar que la ACL no expone hashes:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>ldapsearch <span class="token parameter variable">-LLL</span> <span class="token parameter variable">-x</span> <span class="token parameter variable">-ZZ</span> <span class="token parameter variable">-H</span> ldap://ldap.ser.balmis <span class="token punctuation">\</span>
+  <span class="token parameter variable">-b</span> <span class="token assign-left variable">ou</span><span class="token operator">=</span>ftp,dc<span class="token operator">=</span>ser,dc<span class="token operator">=</span>balmis <span class="token string">'(uid=smr1)'</span> uid userPassword
+</code></pre><p>Debe aparecer la identidad, pero no <code>userPassword</code>. Comprobar la autenticación independientemente de las consultas de identidad:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>ldapwhoami <span class="token parameter variable">-x</span> <span class="token parameter variable">-ZZ</span> <span class="token parameter variable">-H</span> ldap://ldap.ser.balmis <span class="token punctuation">\</span>
+  <span class="token parameter variable">-D</span> <span class="token assign-left variable">uid</span><span class="token operator">=</span>smr1,ou<span class="token operator">=</span>ftp,dc<span class="token operator">=</span>ser,dc<span class="token operator">=</span>balmis <span class="token parameter variable">-W</span>
+</code></pre><p>Con la contraseña correcta se espera el DN autenticado. Repetir con una contraseña incorrecta y un usuario inexistente: ambos deben fallar. Un error 49 suele indicar credenciales no válidas; un error de TLS requiere revisar CA, SAN, fechas y DNS. Un error 32 indica que el objeto buscado no existe. No desactivar la verificación de certificados para solucionar incidencias.</p>
+<h3 id="configuración-de-referencia-para-su-utilización-desde-vsftpd">CONFIGURACIÓN DE REFERENCIA PARA SU UTILIZACIÓN DESDE VSFTPD </h3>
+<p>En el servidor FTP instalar <code>nslcd</code>, <code>libnss-ldapd</code>, <code>libpam-ldapd</code> y <code>ldap-utils</code> conforme al capítulo 13. Revisar el efecto de <code>pam-auth-update</code> para no habilitar LDAP indiscriminadamente en servicios ajenos a FTP.</p>
+<p>Extracto de <code>/etc/nslcd.conf</code>:</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>uid nslcd
+gid nslcd
+uri ldap://ldap.ser.balmis/
+base ou=ftp,dc=ser,dc=balmis
+ssl start_tls
+tls_reqcert demand
+tls_cacertfile /etc/ssl/certs/ca-certificates.crt
+bind_timelimit 5
+timelimit 10
+</code></pre><p>Mantener el resto de parámetros necesarios. El archivo debe tener permisos 0600. En <code>/etc/nsswitch.conf</code>, incorporar <code>ldap</code> a passwd, group y netgroup, conservando las fuentes locales y las demás entradas. No incorporar LDAP a shadow para exponer hashes.</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>systemctl restart nslcd
+getent <span class="token function">passwd</span> smr1
+getent group ftp-smr
+getent netgroup smr
+<span class="token function">id</span> smr1
+<span class="token function">id</span> smr-mapper
+</code></pre><p>La identidad LDAP y la cuenta mapeadora deben tener UID distintos. La pila de diagnóstico <code>/etc/pam.d/vsftpd-ldap-test</code> contiene únicamente <code>auth required pam_ldap.so</code> y <code>account required pam_ldap.so</code>; comprobarla con <code>pamtester</code> y no utilizarla como política definitiva. La pila real <code>vsftpd-restricciones</code> debe conservar los controles del capítulo 13. Los montajes, cuotas, perfiles y restricciones no se crean mediante LDAP.</p>
+<p><img src="./assets/C02-8b.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h4 id="plan-de-pruebas">PLAN DE PRUEBAS </h4>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resolver nombre LDAP</td>
+<td>172.16.1.8</td>
+</tr>
+<tr>
+<td>StartTLS y certificado</td>
+<td>Validación correcta</td>
+</tr>
+<tr>
+<td>CA no confiable</td>
+<td>Conexión rechazada</td>
+</tr>
+<tr>
+<td>Consulta de usuarios</td>
+<td>Cinco identidades</td>
+</tr>
+<tr>
+<td>Consulta de netgroups</td>
+<td>Tres grupos funcionales</td>
+</tr>
+<tr>
+<td>Consulta de userPassword anónima</td>
+<td>Atributo no visible</td>
+</tr>
+<tr>
+<td>Bind correcto</td>
+<td>Identidad autenticada</td>
+</tr>
+<tr>
+<td>Bind incorrecto</td>
+<td>Denegación</td>
+</tr>
+<tr>
+<td>Bind simple no protegido</td>
+<td>Rechazo con política activa</td>
+</tr>
+<tr>
+<td>NSS y mapeador</td>
+<td>Identidades distintas</td>
+</tr>
+<tr>
+<td>LDAP no disponible</td>
+<td>Nuevos accesos FTP denegados</td>
+</tr>
+<tr>
+<td>FTPS desde red y horario permitidos</td>
+<td>Acceso según perfil y cuotas</td>
+</tr>
+</tbody>
+</table>
+<p>Para la última prueba aplicar la configuración de los capítulos 13 y 14. LDAP con TLS protege únicamente la comunicación entre el consumidor LDAP y el directorio; FTPS protege la comunicación entre el cliente FTP y vsftpd. Son dos transportes independientes.</p>
+<h4 id="referencias-técnicas">REFERENCIAS TÉCNICAS </h4>
+<ul>
+<li>Debian 13: <a href="https://packages.debian.org/trixie/slapd">paquete slapd</a>.</li>
+<li><a href="https://manpages.debian.org/trixie/slapd/slapd-config.5.en.html">slapd-config(5)</a>: configuración dinámica y seguridad.</li>
+<li><a href="https://www.openldap.org/doc/admin26/">OpenLDAP Administrator's Guide</a>.</li>
+<li>Manuales locales: <code>ldapadd(1)</code>, <code>ldapmodify(1)</code>, <code>ldapsearch(1)</code>, <code>ldappasswd(1)</code>, <code>slappasswd(8)</code>, <code>nslcd.conf(5)</code>.</li>
+<li>Material de partida: anexo resuelto de la segunda práctica FTP, adaptado a Debian 13 y al capítulo 13 de estos apuntes.</li>
+</ul>
+<p>Los procedimientos constituyen una propuesta de configuración para una instalación nueva. Deben verificarse en el entorno real antes de utilizarlos como configuración operativa.</p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

@@ -1,0 +1,1450 @@
+<!DOCTYPE html><html><head>
+      <title>SER</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      @import url(https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css);
+code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}@font-face{font-family:"Material Icons";font-style:normal;font-weight:400;src:local("Material Icons"),local("MaterialIcons-Regular"),url("data:application/x-font-woff;charset=utf-8;base64,d09GRgABAAAAAAfIAAsAAAAADDAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABHU1VCAAABCAAAADMAAABCsP6z7U9TLzIAAAE8AAAARAAAAFZW7kosY21hcAAAAYAAAADTAAACjtP6ytBnbHlmAAACVAAAAxgAAAQ4zRtvlGhlYWQAAAVsAAAALwAAADYRwZsnaGhlYQAABZwAAAAcAAAAJAeKAzxobXR4AAAFuAAAABIAAAA8OGQAAGxvY2EAAAXMAAAAIAAAACAG5AfwbWF4cAAABewAAAAfAAAAIAEfAERuYW1lAAAGDAAAAVcAAAKFkAhoC3Bvc3QAAAdkAAAAYgAAAK2vz7wkeJxjYGRgYOBikGPQYWB0cfMJYeBgYGGAAJAMY05meiJQDMoDyrGAaQ4gZoOIAgCKIwNPAHicY2BkPsQ4gYGVgYOpk+kMAwNDP4RmfM1gxMjBwMDEwMrMgBUEpLmmMDgwVLy4xKzzX4chhrmK4QpQmBEkBwAZygyweJzFkr0NwjAQhZ+TEP6CRUfHBEwRUWaQTICyQbpMwRCskA5RUIONxG0RnnNpKAIV4qzPku/8c353ACYAYrIjCWCuMAh2ptf0/hiL3p/gyPUWa3osqlt0L1zu9r71z8dGrJRykFoauXQd932Lj5vhG+MjxGeYI8MKETObMpslf5EyP8tg+vHun5r539PvlvXzaVhRFVQDTPEWKVQR90KhnnC5Ek67vUKN4VuFasM/ldARj43CCkCsEjpJSoVVgRyU0GVSK6wUpFFCx8lFgX0BiXpRPQB4nE2TTWjcRhTH3xttpDhxN7uxPlp3u/FK7moRPixafRijNosxSw/LUsIwNcaEHPZggo/FmEKMCKWU4kNOOftQSlhE8alnH0Ix9BqWnHooPRrTQ0+mnu2bXTu2pPdGM9LM/6c3fwECTM4gBBMYQNqxzLrZAjqYSlqu2TAHZQA0/DQJH6FtzqGDnvbt4Ggwvzw/nL8EfH8kW0fsuRqhgWXZnY7M1picaUL7Du5BHeDzMIl83dAt016wH1qmvtSMo5R6YRJHTR//FXsff/nj/tc/5K9P5d+nP22+fFK5u7v3K39SW3y+OtDKO3L85vD09PD9z5X17a2N1g4tqk01RlqX7gyoEmnsWQtVr4rtZMmukEaFBZxzefkCn11cyKMLZgshRwgTYNoLNXCBz2ja7HvZG7hDpPSNfoo5vs0knK/9hb+rNpu+8kHPgk/Ao4kK3tWtTpSEtvkA9c+wE6UaUdwieNkaHg55tBEtRiEPw1s0+FtrtTcc9two2lhMknV7PZF/cs6+uUFTmpTGbEx7sQCPSLOttHS3GRltqp7SNzVSKzl6aWnZT/CX5k6/v9N3Hh8fHBwffJVjhrC6OgH5dkIt/tPsq+d/PD5Qz7G7efzq1THFjdZVPe/N6ulQ3JnDWSE5junsFsVIiFwL/htf1S5gJ3BfOcUxfHKLnzqpFpyfZ9cX+/5WB6a+Y0pHpzkNrYNVDwMsikK+y7WuLCRg/oFHkA8VT3rDg5ZnU6ktzzINymV0m74Xd5pfIGXyFeVEQSShkzqG7TBBa2OxVRKitLXv7h3uuftXnXq7lz2tZ/WnWa9dx9dCjDhHzmuVQATlmljr9dZErUydSo2Hbi/b1vXtrOeGCk2/8s3ZlO8+ueJT8BVlw5pGw2oYccdSiHHqx0RlabHqdNR9jAETl6PreJcPBnnfpTLnOQ8C3OV8AmQGzouV1iZdeb5SSIoVc8W8/kcDtksUH5FrU6/aqBqNWcMEzxG4DAQ14qRQhi9mWU0rzepKezbjfgCwQKxVYq5ajRgpRqy45CqwkJydcEkbTkvRz8P5/2ZpDTN4nGNgZGBgAOKb6v+/xvPbfGXgZmEAgeuB2kkI+v8bFgbmKiCXg4EJJAoAPyAKhQB4nGNgZGBg1vmvwxDDwgACQJKRARXwAwAzZQHQeJxjYQCCFAYGFgbSMQAcWACdAAAAAAAAAAwALgBgAIQAmADSAQgBIgE8AVABoAHeAfwCHHicY2BkYGDgZ7BgYGMAASYg5gJCBob/YD4DAA/hAWQAeJxlkbtuwkAURMc88gApQomUJoq0TdIQzEOpUDokKCNR0BuzBiO/tF6QSJcPyHflE9Klyyekz2CuG8cr7547M3d9JQO4xjccnJ57vid2cMHqxDWc40G4Tv1JuEF+Fm6ijRfhM+oz4Ra6eBVu4wZvvMFpXLIa40PYQQefwjVc4Uu4Tv1HuEH+FW7i1mkKn6Hj3Am3sHC6wm08Ou8tpSZGe1av1PKggjSxPd8zJtSGTuinyVGa6/Uu8kxZludCmzxMEzV0B6U004k25W35fj2yNlCBSWM1paujKFWZSbfat+7G2mzc7weiu34aczzFNYGBhgfLfcV6iQP3ACkSaj349AxXSN9IT0j16JepOb01doiKbNWt1ovippz6sVYYwsXgX2rGVFIkq7Pl2PNrI6qW6eOshj0xaSq9mpNEZIWs8LZUfOouNkVXxp/d5woqebeYIf4D2J1ywQB4nG3LOw6AIBAE0B384B+PAkgEa+QwNnYmHt+EpXSal5lkSBBnoP8oCFSo0aCFRIceA0ZMmLFAYSW88rmvtMUjG3RiQ9HvpfusM6zWNmtc5H/iPewha50tOt5PS/QBx2IeSwAA") format("woff")}.admonition{box-shadow:0 2px 2px 0 rgba(0,0,0,.14),0 1px 5px 0 rgba(0,0,0,.12),0 3px 1px -2px rgba(0,0,0,.2);position:relative;margin:1.5625em 0;padding:0 1.2rem;border-left:.4rem solid rgba(68,138,255,.8);border-radius:.2rem;background-color:rgba(255,255,255,.05);overflow:auto}.admonition>p{margin-top:.8rem}.admonition>.admonition-title{margin:0 -1.2rem;padding:.8rem 1.2rem .8rem 3.6rem;border-bottom:1px solid rgba(68,138,255,.2);background-color:rgba(68,138,255,.1);font-weight:700}.admonition>.admonition-title:before{position:absolute;left:1.2rem;font-size:1.5rem;color:rgba(68,138,255,.8);content:"\E3C9"}.admonition>.admonition-title:before{font-family:Material Icons;font-style:normal;font-variant:normal;font-weight:400;line-height:2rem;text-transform:none;white-space:nowrap;speak:none;word-wrap:normal;direction:ltr}.admonition.abstract,.admonition.summary,.admonition.tldr{border-left-color:rgba(0,176,255,.8)}.admonition.abstract>.admonition-title,.admonition.summary>.admonition-title,.admonition.tldr>.admonition-title{background-color:rgba(0,176,255,.1);border-bottom-color:rgba(0,176,255,.2)}.admonition.abstract>.admonition-title:before,.admonition.summary>.admonition-title:before,.admonition.tldr>.admonition-title:before{color:#00b0ff;content:"\E8D2"}.admonition.hint,.admonition.tip{border-left-color:rgba(0,191,165,.8)}.admonition.hint>.admonition-title,.admonition.tip>.admonition-title{background-color:rgba(0,191,165,.1);border-bottom-color:rgba(0,191,165,.2)}.admonition.hint>.admonition-title:before,.admonition.tip>.admonition-title:before{color:#00bfa5;content:"\E80E"}.admonition.info,.admonition.todo{border-left-color:rgba(0,184,212,.8)}.admonition.info>.admonition-title,.admonition.todo>.admonition-title{background-color:rgba(0,184,212,.1);border-bottom-color:rgba(0,184,212,.2)}.admonition.info>.admonition-title:before,.admonition.todo>.admonition-title:before{color:#00b8d4;content:"\E88E"}.admonition.check,.admonition.done,.admonition.success{border-left-color:rgba(0,200,83,.8)}.admonition.check>.admonition-title,.admonition.done>.admonition-title,.admonition.success>.admonition-title{background-color:rgba(0,200,83,.1);border-bottom-color:rgba(0,200,83,.2)}.admonition.check>.admonition-title:before,.admonition.done>.admonition-title:before,.admonition.success>.admonition-title:before{color:#00c853;content:"\E876"}.admonition.faq,.admonition.help,.admonition.question{border-left-color:rgba(100,221,23,.8)}.admonition.faq>.admonition-title,.admonition.help>.admonition-title,.admonition.question>.admonition-title{background-color:rgba(100,221,23,.1);border-bottom-color:rgba(100,221,23,.2)}.admonition.faq>.admonition-title:before,.admonition.help>.admonition-title:before,.admonition.question>.admonition-title:before{color:#64dd17;content:"\E887"}.admonition.attention,.admonition.caution,.admonition.warning{border-left-color:rgba(255,145,0,.8)}.admonition.attention>.admonition-title,.admonition.caution>.admonition-title,.admonition.warning>.admonition-title{background-color:rgba(255,145,0,.1);border-bottom-color:rgba(255,145,0,.2)}.admonition.attention>.admonition-title:before{color:#ff9100;content:"\E417"}.admonition.caution>.admonition-title:before,.admonition.warning>.admonition-title:before{color:#ff9100;content:"\E002"}.admonition.fail,.admonition.failure,.admonition.missing{border-left-color:rgba(255,82,82,.8)}.admonition.fail>.admonition-title,.admonition.failure>.admonition-title,.admonition.missing>.admonition-title{background-color:rgba(255,82,82,.1);border-bottom-color:rgba(255,82,82,.2)}.admonition.fail>.admonition-title:before,.admonition.failure>.admonition-title:before,.admonition.missing>.admonition-title:before{color:#ff5252;content:"\E14C"}.admonition.bug,.admonition.danger,.admonition.error{border-left-color:rgba(255,23,68,.8)}.admonition.bug>.admonition-title,.admonition.danger>.admonition-title,.admonition.error>.admonition-title{background-color:rgba(255,23,68,.1);border-bottom-color:rgba(255,23,68,.2)}.admonition.danger>.admonition-title:before{color:#ff1744;content:"\E3E7"}.admonition.error>.admonition-title:before{color:#ff1744;content:"\E14C"}.admonition.bug>.admonition-title:before{color:#ff1744;content:"\E868"}.admonition.example,.admonition.snippet{border-left-color:rgba(0,184,212,.8)}.admonition.example>.admonition-title,.admonition.snippet>.admonition-title{background-color:rgba(0,184,212,.1);border-bottom-color:rgba(0,184,212,.2)}.admonition.example>.admonition-title:before,.admonition.snippet>.admonition-title:before{color:#00b8d4;content:"\E242"}.admonition.cite,.admonition.quote{border-left-color:rgba(158,158,158,.8)}.admonition.cite>.admonition-title,.admonition.quote>.admonition-title{background-color:rgba(158,158,158,.1);border-bottom-color:rgba(158,158,158,.2)}.admonition.cite>.admonition-title:before,.admonition.quote>.admonition-title:before{color:#9e9e9e;content:"\E244"}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/catamaran/v28/o-0bIpQoyXQa2RxT7-5B6Ryxs2E_6n1iPHjd5a7dvg.ttf) format('truetype');
+}
+.markdown-preview.markdown-preview {
+  font-family: Verdana, Arial, "Times New Roman", sans-serif;
+  font-size: 14px;
+}
+.markdown-preview.markdown-preview .box_bg_lightgray {
+  background-color: #f5f5f5;
+  border: 2px solid #969696;
+  padding: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .box_bg_lightgreen {
+  background-color: #f5faf5;
+  border: 2px solid #969b96;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .contenedor {
+  display: flex;
+  justify-content: center;
+  margin: 30px auto 30px auto;
+}
+.markdown-preview.markdown-preview .fondo {
+  background: url(https://ser.smr2.iesdoctorbalmis.info/assets/fondo.png);
+  background-size: cover;
+  width: 75%;
+  height: 160px;
+  border-radius: 10px;
+  position: relative;
+}
+.markdown-preview.markdown-preview .cita {
+  font-family: Arial;
+  font-style: italic;
+  font-weight: 600;
+  text-align: justify;
+  line-height: 1.5rem;
+  opacity: 0.6;
+  color: white;
+  padding: 5rem;
+  position: relative;
+  top: 50%;
+  left: 50%;
+  font-size: 1.3rem;
+  transform: translate(-50%, -50%);
+}
+.markdown-preview.markdown-preview .abre_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-left: 30px;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, -15%);
+}
+.markdown-preview.markdown-preview .cierra_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-right: 30px;
+  right: 0%;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, 55%);
+}
+.markdown-preview.markdown-preview .autor {
+  font-family: Arial;
+  color: white;
+  margin: 0px;
+  padding-left: 30px;
+  position: absolute;
+  top: 83%;
+  font-size: 1rem;
+}
+.markdown-preview.markdown-preview .flotante {
+  display: flex;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: center;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview .flotante_izq {
+  margin-right: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: auto;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: auto;
+  }
+}
+.markdown-preview.markdown-preview .galeria_imagenes {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview table {
+  table-layout: auto !important;
+  width: fit-content !important;
+  max-width: none !important;
+  border-collapse: collapse !important;
+  text-indent: 0cm !important;
+  text-align: left !important;
+}
+.markdown-preview.markdown-preview .style-normal {
+  text-indent: 0.5cm;
+  text-align: justify;
+}
+.markdown-preview.markdown-preview .style-example {
+  text-indent: 0cm;
+  text-align: justify;
+  font-size: small;
+}
+.markdown-preview.markdown-preview .style-note {
+  text-align: justify;
+  font-size: x-small;
+}
+.markdown-preview.markdown-preview .style-title {
+  text-indent: 0cm;
+  text-align: center;
+}
+.markdown-preview.markdown-preview .style-list {
+  text-indent: 0cm;
+  text-align: justify;
+}
+.markdown-preview.markdown-preview .style-table-content table {
+  background-color: #f0f9ff !important;
+  border-style: none !important;
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+.markdown-preview.markdown-preview .style-table-content th,
+.markdown-preview.markdown-preview .style-table-content td {
+  border-style: none !important;
+  vertical-align: top !important;
+}
+.markdown-preview.markdown-preview .style-table-content th:first-child,
+.markdown-preview.markdown-preview .style-table-content td:first-child {
+  width: 200px !important;
+}
+.markdown-preview.markdown-preview .md-toc {
+  background-color: rgba(173, 216, 230, 0.4) !important;
+}
+.markdown-preview.markdown-preview pre,
+.markdown-preview.markdown-preview code {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+  white-space: pre-wrap;
+}
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<div class="style-title">
+<p><img src="../../../assets/img-BalmisHeader.png" alt="BALMIS"></p>
+<h1 id="referencia-directivas-vsftpd">REFERENCIA DIRECTIVAS VSFTPD </h1>
+</div>
+<p>📙<a href="./t03.ftp.linux.anexo.pdf">Descargar PDF</a></p>
+<div class="md-toc">
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="0">
+  <a href="#referencia-directivas-vsftpd" class="md-toc-link">REFERENCIA DIRECTIVAS VSFTPD</a>
+</summary>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#referencia-de-directivas-de-vsftpd" class="md-toc-link">REFERENCIA DE DIRECTIVAS DE VSFTPD</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#cómo-utilizar-esta-referencia" class="md-toc-link">CÓMO UTILIZAR ESTA REFERENCIA</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#configuración-general-y-escucha" class="md-toc-link">CONFIGURACIÓN GENERAL Y ESCUCHA</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#autenticación-y-control-de-acceso" class="md-toc-link">AUTENTICACIÓN Y CONTROL DE ACCESO</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#acceso-anónimo" class="md-toc-link">ACCESO ANÓNIMO</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#usuarios-locales-virtuales-y-enjaulado" class="md-toc-link">USUARIOS LOCALES, VIRTUALES Y ENJAULADO</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#operaciones-y-permisos" class="md-toc-link">OPERACIONES Y PERMISOS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#conexiones-de-datos-y-nat" class="md-toc-link">CONEXIONES DE DATOS Y NAT</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#límites-de-recursos-y-tiempos" class="md-toc-link">LÍMITES DE RECURSOS Y TIEMPOS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#tls-y-certificados" class="md-toc-link">TLS Y CERTIFICADOS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#registro-y-diagnóstico" class="md-toc-link">REGISTRO Y DIAGNÓSTICO</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#opciones-internas-y-de-compatibilidad" class="md-toc-link">OPCIONES INTERNAS Y DE COMPATIBILIDAD</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#interacciones-que-conviene-recordar" class="md-toc-link">INTERACCIONES QUE CONVIENE RECORDAR</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#ejemplos-de-referencia" class="md-toc-link">EJEMPLOS DE REFERENCIA</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#referencias" class="md-toc-link">REFERENCIAS</a>
+</div>
+</details>
+</details>
+</div>
+<div style="page-break-after:always;"></div>
+<h2 id="referencia-de-directivas-de-vsftpd">REFERENCIA DE DIRECTIVAS DE VSFTPD </h2>
+<p>Manual de consulta para Debian 13 (vsftpd 3.0.5). Las referencias de capítulo corresponden al manual RA3. Los valores indicados son los predeterminados documentados, no necesariamente los activos en el paquete Debian ni los propuestos en los ejemplos. Se incluyen opciones históricas para facilitar la lectura de configuraciones antiguas, no para recomendar su activación.</p>
+<h3 id="cómo-utilizar-esta-referencia">CÓMO UTILIZAR ESTA REFERENCIA </h3>
+<p>La configuración se lee de <code>/etc/vsftpd.conf</code>, salvo que se indique otro archivo al arrancar. Cada línea utiliza <code>directiva=valor</code>, sin espacios alrededor del signo igual. No añadir comentarios al final de las líneas de directivas.<br>
+B = YES o NO; N = entero no negativo (sujeto a los límites de la opción); s = segundos; B/s = bytes por segundo; Octal = número con cero inicial; Puerto = 1–65535 salvo valores especiales indicados; Lista = comandos separados por comas; Ruta = ruta del sistema de archivos. «Sin fijar» significa ausencia de valor explícito, no una cadena que deba escribirse.</p>
+<div class="admonition example">
+<p class="admonition-title">Consultar la configuración real</p>
+<p>En el servidor, como root:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>dpkg-query <span class="token parameter variable">-W</span> vsftpd
+<span class="token function">man</span> <span class="token number">5</span> vsftpd.conf
+<span class="token function">grep</span> <span class="token parameter variable">-Ev</span> <span class="token string">'^[[:space:]]*(#|$)'</span> /etc/vsftpd.conf
+systemctl <span class="token function">cat</span> vsftpd
+</code></pre><p>El manual describe los valores base; el archivo instalado puede sobreescribirlos. No existe un comando general de validación en seco equivalente a <code>apachectl configtest</code>.</p>
+</div>
+<p><img src="./assets/C03-1c.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<h3 id="configuración-general-y-escucha">CONFIGURACIÓN GENERAL Y ESCUCHA </h3>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Predeterminado</th>
+<th>Valores</th>
+<th>Finalidad y observaciones</th>
+<th>Cap.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>listen</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Escucha autónoma IPv4; incompatible con listen_ipv6.</td>
+<td>1–3</td>
+</tr>
+<tr>
+<td><code>listen_ipv6</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Escucha autónoma IPv6; puede aceptar IPv4 mapeada según el sistema.</td>
+<td>2–3, 10</td>
+</tr>
+<tr>
+<td><code>listen_address</code></td>
+<td>Sin fijar</td>
+<td>IPv4</td>
+<td>Limita la escucha IPv4 a una dirección local.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>listen_address6</code></td>
+<td>Sin fijar</td>
+<td>IPv6</td>
+<td>Limita la escucha IPv6 a una dirección local.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>listen_port</code></td>
+<td>21</td>
+<td>Puerto</td>
+<td>Puerto del canal de control en modo autónomo.</td>
+<td>2–3, 14</td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Desacopla el proceso de escucha; no cambiar sin revisar la unidad systemd.</td>
+<td>1–2</td>
+</tr>
+<tr>
+<td><code>ftpd_banner</code></td>
+<td>Interno</td>
+<td>Texto</td>
+<td>Personaliza el saludo inicial 220.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>banner_file</code></td>
+<td>Sin fijar</td>
+<td>Ruta</td>
+<td>Archivo de saludo; prevalece sobre ftpd_banner.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>dirmessage_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Muestra un mensaje al entrar en un directorio.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>message_file</code></td>
+<td>.message</td>
+<td>Nombre</td>
+<td>Nombre del archivo de mensaje de directorio.</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="autenticación-y-control-de-acceso">AUTENTICACIÓN Y CONTROL DE ACCESO </h3>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Predeterminado</th>
+<th>Valores</th>
+<th>Finalidad y observaciones</th>
+<th>Cap.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anonymous_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Habilita las identidades anónimas ftp y anonymous.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>local_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Habilita el acceso no anónimo, incluidos usuarios virtuales.</td>
+<td>5–8, 13</td>
+</tr>
+<tr>
+<td><code>pam_service_name</code></td>
+<td>vsftpd</td>
+<td>Nombre</td>
+<td>Selecciona la pila PAM del servicio.</td>
+<td>6–7, 10, 13</td>
+</tr>
+<tr>
+<td><code>session_support</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Activa la gestión de sesiones PAM y registros de sesión cuando procede.</td>
+<td>6, 9</td>
+</tr>
+<tr>
+<td><code>userlist_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Activa el filtro propio de nombres de usuario.</td>
+<td>5, 10</td>
+</tr>
+<tr>
+<td><code>userlist_deny</code></td>
+<td>YES</td>
+<td>B</td>
+<td>YES: lista de denegados; NO: lista de permitidos.</td>
+<td>5, 10</td>
+</tr>
+<tr>
+<td><code>userlist_file</code></td>
+<td>/etc/vsftpd.user_list</td>
+<td>Ruta</td>
+<td>Archivo de nombres utilizado por el filtro anterior.</td>
+<td>5, 10</td>
+</tr>
+<tr>
+<td><code>tcp_wrappers</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Consulta libwrap si el binario dispone de soporte.</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>check_shell</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Solo afecta a compilaciones sin PAM; en Debian revisar pam_shells.</td>
+<td>5–6</td>
+</tr>
+<tr>
+<td><code>max_login_fails</code></td>
+<td>3</td>
+<td>N</td>
+<td>Número de fallos de acceso antes de cerrar la sesión.</td>
+<td>6, 10–11</td>
+</tr>
+<tr>
+<td><code>delay_failed_login</code></td>
+<td>1</td>
+<td>s</td>
+<td>Demora antes de comunicar un fallo de autenticación.</td>
+<td>10–11</td>
+</tr>
+<tr>
+<td><code>delay_successful_login</code></td>
+<td>0</td>
+<td>s</td>
+<td>Demora tras un acceso correcto.</td>
+<td>10–11</td>
+</tr>
+</tbody>
+</table>
+<h3 id="acceso-anónimo">ACCESO ANÓNIMO </h3>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Predeterminado</th>
+<th>Valores</th>
+<th>Finalidad y observaciones</th>
+<th>Cap.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ftp_username</code></td>
+<td>ftp</td>
+<td>Usuario</td>
+<td>Cuenta POSIX efectiva del acceso anónimo.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>anon_root</code></td>
+<td>Sin fijar</td>
+<td>Ruta</td>
+<td>Directorio inicial anónimo; comprobar que existe y no es escribible.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>no_anon_password</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Evita pedir contraseña al usuario anónimo.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>anon_upload_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Permite subida anónima si escritura global y permisos lo permiten.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>anon_mkdir_write_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Permite crear directorios con permisos efectivos suficientes.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>anon_other_write_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Permite otras modificaciones anónimas, como borrar o renombrar.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>anon_world_readable_only</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Restringe descargas anónimas a archivos legibles por otros.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>anon_umask</code></td>
+<td>077</td>
+<td>Octal</td>
+<td>Máscara de creación anónima.</td>
+<td>2, 4</td>
+</tr>
+<tr>
+<td><code>chown_uploads</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Cambia el propietario de subidas anónimas.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>chown_username</code></td>
+<td>root</td>
+<td>Usuario</td>
+<td>Propietario de destino cuando chown_uploads está activo.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>chown_upload_mode</code></td>
+<td>0600</td>
+<td>Octal</td>
+<td>Modo impuesto a las subidas cuyo propietario se cambia.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>deny_email_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Activa lista de contraseñas de correo anónimo rechazadas.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>banned_email_file</code></td>
+<td>/etc/vsftpd.banned_emails</td>
+<td>Ruta</td>
+<td>Lista utilizada por deny_email_enable.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>secure_email_list_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Exige que la contraseña anónima figure en una lista; no equivale a autenticación robusta.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>email_password_file</code></td>
+<td>/etc/vsftpd.email_passwords</td>
+<td>Ruta</td>
+<td>Lista de contraseñas anónimas admitidas.</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="usuarios-locales-virtuales-y-enjaulado">USUARIOS LOCALES, VIRTUALES Y ENJAULADO </h3>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Predeterminado</th>
+<th>Valores</th>
+<th>Finalidad y observaciones</th>
+<th>Cap.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>local_root</code></td>
+<td>Sin fijar</td>
+<td>Ruta</td>
+<td>Directorio inicial no anónimo; comprobar su existencia.</td>
+<td>5, 7–9</td>
+</tr>
+<tr>
+<td><code>guest_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Remapea accesos no anónimos a una cuenta efectiva.</td>
+<td>7–8, 13</td>
+</tr>
+<tr>
+<td><code>guest_username</code></td>
+<td>ftp</td>
+<td>Usuario</td>
+<td>Cuenta POSIX de mapeo.</td>
+<td>7–8, 13</td>
+</tr>
+<tr>
+<td><code>virtual_use_local_privs</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Aplica privilegios FTP locales en lugar de anónimos a usuarios virtuales.</td>
+<td>7–8</td>
+</tr>
+<tr>
+<td><code>user_sub_token</code></td>
+<td>Sin fijar</td>
+<td>Texto</td>
+<td>Marcador sustituido por el nombre virtual en rutas.</td>
+<td>7–8</td>
+</tr>
+<tr>
+<td><code>user_config_dir</code></td>
+<td>Sin fijar</td>
+<td>Ruta</td>
+<td>Directorio de archivos individuales nombrados como el usuario autenticado.</td>
+<td>5, 8</td>
+</tr>
+<tr>
+<td><code>chroot_local_user</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Enjaula por defecto a usuarios locales.</td>
+<td>5, 7</td>
+</tr>
+<tr>
+<td><code>chroot_list_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Activa lista de inclusión o excepción según chroot_local_user.</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>chroot_list_file</code></td>
+<td>/etc/vsftpd.chroot_list</td>
+<td>Ruta</td>
+<td>Archivo de la lista de enjaulado.</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>allow_writeable_chroot</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Excepción que permite raíz escribible; preferir raíz protegida. Consultar fuente del paquete.</td>
+<td>5, 7</td>
+</tr>
+<tr>
+<td><code>passwd_chroot_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Permite delimitar la jaula mediante /./ en el home.</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>secure_chroot_dir</code></td>
+<td>/var/run/vsftpd/empty</td>
+<td>Ruta</td>
+<td>Jaula interna vacía y no escribible; distinta del home FTP.</td>
+<td>1, 5</td>
+</tr>
+<tr>
+<td><code>nopriv_user</code></td>
+<td>nobody</td>
+<td>Usuario</td>
+<td>Identidad de procesos sin privilegios; no es el mapeador FTP.</td>
+<td>1, 14</td>
+</tr>
+</tbody>
+</table>
+<h3 id="operaciones-y-permisos">OPERACIONES Y PERMISOS </h3>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Predeterminado</th>
+<th>Valores</th>
+<th>Finalidad y observaciones</th>
+<th>Cap.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>write_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Interruptor global de operaciones modificadoras.</td>
+<td>2, 4–5</td>
+</tr>
+<tr>
+<td><code>local_umask</code></td>
+<td>077</td>
+<td>Octal</td>
+<td>Máscara de creación local.</td>
+<td>2, 5</td>
+</tr>
+<tr>
+<td><code>file_open_mode</code></td>
+<td>0666</td>
+<td>Octal</td>
+<td>Modo inicial de creación de archivos antes de la máscara.</td>
+<td>2, 5</td>
+</tr>
+<tr>
+<td><code>chmod_enable</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Permite SITE CHMOD para usuarios con privilegios locales.</td>
+<td>2, 5</td>
+</tr>
+<tr>
+<td><code>mdtm_write</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Permite modificar fechas con MDTM sujeto a autorización.</td>
+<td>2, 15</td>
+</tr>
+<tr>
+<td><code>dirlist_enable</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Permite solicitar listados.</td>
+<td>2, 15</td>
+</tr>
+<tr>
+<td><code>download_enable</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Permite solicitar descargas.</td>
+<td>2, 15</td>
+</tr>
+<tr>
+<td><code>cmds_allowed</code></td>
+<td>Sin fijar</td>
+<td>Lista</td>
+<td>Lista de comandos permitidos después de autenticar.</td>
+<td>2, 10</td>
+</tr>
+<tr>
+<td><code>cmds_denied</code></td>
+<td>Sin fijar</td>
+<td>Lista</td>
+<td>Lista de comandos denegados; prevalece sobre la anterior.</td>
+<td>2, 10</td>
+</tr>
+<tr>
+<td><code>hide_file</code></td>
+<td>Sin fijar</td>
+<td>Patrón</td>
+<td>Oculta nombres en listados; no impide acceder a ellos.</td>
+<td>2, 9</td>
+</tr>
+<tr>
+<td><code>deny_file</code></td>
+<td>Sin fijar</td>
+<td>Patrón</td>
+<td>Restringe operaciones sobre nombres coincidentes; no sustituye permisos POSIX.</td>
+<td>2, 9</td>
+</tr>
+<tr>
+<td><code>download_file</code></td>
+<td>Sin fijar</td>
+<td>Patrón</td>
+<td>Restringe descargas a nombres coincidentes; deny_file prevalece.</td>
+<td>2, 9</td>
+</tr>
+<tr>
+<td><code>upload_file</code></td>
+<td>Sin fijar</td>
+<td>Patrón</td>
+<td>Restringe subidas a nombres coincidentes; deny_file prevalece.</td>
+<td>2, 9</td>
+</tr>
+<tr>
+<td><code>force_dot_files</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Incluye nombres ocultos en listados.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>ls_recurse_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Permite listados recursivos; puede consumir recursos.</td>
+<td>2, 11</td>
+</tr>
+<tr>
+<td><code>ascii_download_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Habilita conversión ASCII en descargas.</td>
+<td>2, 15</td>
+</tr>
+<tr>
+<td><code>ascii_upload_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Habilita conversión ASCII en subidas.</td>
+<td>2, 15</td>
+</tr>
+<tr>
+<td><code>lock_upload_files</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Usa bloqueos de archivos durante transferencias.</td>
+<td>9, 15</td>
+</tr>
+<tr>
+<td><code>delete_failed_uploads</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Elimina archivos de subidas fallidas; comprobar efectos en reanudaciones.</td>
+<td>12, 15</td>
+</tr>
+<tr>
+<td><code>hide_ids</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Muestra ftp como propietario y grupo en listados.</td>
+<td>5, 15</td>
+</tr>
+<tr>
+<td><code>text_userdb_names</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Muestra nombres de usuarios y grupos en lugar de IDs numéricos.</td>
+<td>5, 13</td>
+</tr>
+<tr>
+<td><code>tilde_user_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Permite resolver ~usuario si la información necesaria es accesible en la jaula.</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>use_localtime</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Muestra horas locales en listados y MDTM en lugar de GMT.</td>
+<td>15–16</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conexiones-de-datos-y-nat">CONEXIONES DE DATOS Y NAT </h3>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Predeterminado</th>
+<th>Valores</th>
+<th>Finalidad y observaciones</th>
+<th>Cap.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>port_enable</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Permite conexiones activas.</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>pasv_enable</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Permite conexiones pasivas.</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>connect_from_port_20</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Usa el puerto de origen configurado en ftp_data_port para modo activo.</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>ftp_data_port</code></td>
+<td>20</td>
+<td>Puerto</td>
+<td>Puerto de origen activo si se activa connect_from_port_20.</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>pasv_min_port</code></td>
+<td>0</td>
+<td>Puerto o 0</td>
+<td>Extremo inferior del rango pasivo; 0 sin límite explícito.</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>pasv_max_port</code></td>
+<td>0</td>
+<td>Puerto o 0</td>
+<td>Extremo superior del rango pasivo; 0 sin límite explícito.</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>pasv_address</code></td>
+<td>Sin fijar</td>
+<td>IP/nombre</td>
+<td>Dirección anunciada en PASV; útil en NAT IPv4.</td>
+<td>3, 14</td>
+</tr>
+<tr>
+<td><code>pasv_addr_resolve</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Permite resolver un nombre DNS para pasv_address al arrancar.</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>pasv_promiscuous</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Desactiva comprobación de origen del canal pasivo; mantener NO.</td>
+<td>3, 14</td>
+</tr>
+<tr>
+<td><code>port_promiscuous</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Desactiva comprobación del destino activo; mantener NO.</td>
+<td>3, 14</td>
+</tr>
+<tr>
+<td><code>async_abor_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Compatibilidad con cancelaciones asíncronas de clientes antiguos.</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<h3 id="límites-de-recursos-y-tiempos">LÍMITES DE RECURSOS Y TIEMPOS </h3>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Predeterminado</th>
+<th>Valores</th>
+<th>Finalidad y observaciones</th>
+<th>Cap.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anon_max_rate</code></td>
+<td>0</td>
+<td>B/s</td>
+<td>Límite de tasa anónima por sesión; 0 sin límite específico.</td>
+<td>4, 11</td>
+</tr>
+<tr>
+<td><code>local_max_rate</code></td>
+<td>0</td>
+<td>B/s</td>
+<td>Límite de tasa local por sesión; 0 sin límite específico.</td>
+<td>8, 11</td>
+</tr>
+<tr>
+<td><code>max_clients</code></td>
+<td>0</td>
+<td>N</td>
+<td>Máximo de clientes en modo autónomo; 0 sin límite específico.</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>max_per_ip</code></td>
+<td>0</td>
+<td>N</td>
+<td>Máximo de clientes por IP en modo autónomo; 0 sin límite específico.</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>idle_session_timeout</code></td>
+<td>300</td>
+<td>s</td>
+<td>Tiempo máximo entre comandos de control.</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>accept_timeout</code></td>
+<td>60</td>
+<td>s</td>
+<td>Espera de establecimiento de conexión pasiva.</td>
+<td>3, 11</td>
+</tr>
+<tr>
+<td><code>connect_timeout</code></td>
+<td>60</td>
+<td>s</td>
+<td>Espera de establecimiento de conexión activa.</td>
+<td>3, 11</td>
+</tr>
+<tr>
+<td><code>data_connection_timeout</code></td>
+<td>300</td>
+<td>s</td>
+<td>Tiempo tolerado sin progreso en una transferencia.</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>trans_chunk_size</code></td>
+<td>0</td>
+<td>N</td>
+<td>Tamaño de fragmento para ajuste fino de transferencia; 0 automático.</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tls-y-certificados">TLS Y CERTIFICADOS </h3>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Predeterminado</th>
+<th>Valores</th>
+<th>Finalidad y observaciones</th>
+<th>Cap.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssl_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Habilita FTPS si existe soporte OpenSSL.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>implicit_ssl</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Inicia TLS antes del saludo FTP; requiere escucha separada para coexistir con explícito.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>allow_anon_ssl</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Admite TLS para acceso anónimo.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>force_anon_logins_ssl</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Exige TLS en autenticación anónima si SSL está activo.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>force_anon_data_ssl</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Exige TLS en datos anónimos si SSL está activo.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>force_local_logins_ssl</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Exige TLS para credenciales no anónimas cuando SSL está activo.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>force_local_data_ssl</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Exige TLS para datos no anónimos cuando SSL está activo.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>rsa_cert_file</code></td>
+<td>/usr/share/ssl/certs/vsftpd.pem</td>
+<td>Ruta</td>
+<td>Certificado RSA del servidor; Debian puede configurar otra ruta.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>rsa_private_key_file</code></td>
+<td>Sin fijar</td>
+<td>Ruta</td>
+<td>Clave privada RSA; si no se fija, se busca en el archivo del certificado.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>dsa_cert_file</code></td>
+<td>Sin fijar</td>
+<td>Ruta</td>
+<td>Certificado DSA alternativo; no recomendado para diseños modernos.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>dsa_private_key_file</code></td>
+<td>Sin fijar</td>
+<td>Ruta</td>
+<td>Clave DSA; si no se fija, se busca junto al certificado.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>ca_certs_file</code></td>
+<td>Sin fijar</td>
+<td>Ruta</td>
+<td>CA utilizadas para validar certificados de clientes, no del servidor ante el cliente.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>ssl_request_cert</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Solicita certificado de cliente sin exigirlo necesariamente.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>require_cert</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Exige que el cliente presente certificado.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>validate_cert</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Exige validación de certificados de cliente recibidos.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>require_ssl_reuse</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Exige reutilización de sesión TLS en canal de datos.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>ssl_sslv2</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Opción histórica SSLv2; mantener NO.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>ssl_sslv3</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Opción histórica SSLv3; mantener NO.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>ssl_tlsv1</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Permite TLS 1.0; mantener NO.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>ssl_tlsv1_1</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Permite TLS 1.1; mantener NO.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>ssl_tlsv1_2</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Permite TLS 1.2.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>ssl_tlsv1_3</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Permite TLS 1.3.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>ssl_ciphers</code></td>
+<td>DES-CBC3-SHA (manual)</td>
+<td>Texto</td>
+<td>Lista OpenSSL de cifrados hasta TLS 1.2; no determina suites TLS 1.3. Verificar compilación y política efectiva.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>ssl_sni_hostname</code></td>
+<td>Sin fijar</td>
+<td>Nombre</td>
+<td>Exige coincidencia del SNI recibido.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>strict_ssl_read_eof</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Exige cierre TLS correcto en subidas; verificar compatibilidad.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>strict_ssl_write_shutdown</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Exige cierre TLS correcto en descargas; verificar compatibilidad.</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>debug_ssl</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Registra diagnóstico de OpenSSL.</td>
+<td>14, 16</td>
+</tr>
+</tbody>
+</table>
+<h3 id="registro-y-diagnóstico">REGISTRO Y DIAGNÓSTICO </h3>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Predeterminado</th>
+<th>Valores</th>
+<th>Finalidad y observaciones</th>
+<th>Cap.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xferlog_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Habilita registro de transferencias.</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>xferlog_std_format</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Selecciona formato clásico de transferencias en lugar del nativo.</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>dual_log_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Genera ambos formatos de registro.</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>log_ftp_protocol</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Registra comandos y respuestas con formato nativo; limitar exposición de datos.</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>vsftpd_log_file</code></td>
+<td>/var/log/vsftpd.log</td>
+<td>Ruta</td>
+<td>Destino del registro nativo si no se usa syslog.</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>xferlog_file</code></td>
+<td>/var/log/xferlog</td>
+<td>Ruta</td>
+<td>Destino del registro estándar.</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>syslog_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Redirige el registro nativo a syslog, facility FTPD.</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>no_log_lock</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Omite bloqueo del archivo de registro; dejar desactivado normalmente.</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>setproctitle_enable</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Expone estado de sesiones en listado de procesos; valorar privacidad.</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opciones-internas-y-de-compatibilidad">OPCIONES INTERNAS Y DE COMPATIBILIDAD </h3>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Predeterminado</th>
+<th>Valores</th>
+<th>Finalidad y observaciones</th>
+<th>Cap.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>one_process_model</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Modelo histórico de un proceso; no utilizar como ajuste habitual.</td>
+<td>1, 14</td>
+</tr>
+<tr>
+<td><code>run_as_launching_user</code></td>
+<td>NO</td>
+<td>B</td>
+<td>Ejecuta con identidad de lanzamiento y pierde garantías de chroot; no usar en este diseño.</td>
+<td>1, 14</td>
+</tr>
+<tr>
+<td><code>use_sendfile</code></td>
+<td>YES</td>
+<td>B</td>
+<td>Permite uso de sendfile cuando procede; ajustar solo tras diagnóstico.</td>
+<td>11, 16</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interacciones-que-conviene-recordar">INTERACCIONES QUE CONVIENE RECORDAR </h3>
+<p>Las siguientes relaciones son más importantes que memorizar directivas aisladas. Los controles de red, PAM, permisos y cuotas siguen siendo independientes.</p>
+<p><img src="./assets/C03-2c.png" alt="img" style="width: 100%; display: block; margin: auto; align:center; "></p>
+<table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Ajustes y condiciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solo lectura anónima</td>
+<td>anonymous_enable=YES; anon_upload_enable=NO; anon_other_write_enable=NO; anon_mkdir_write_enable=NO; raíz protegida.</td>
+</tr>
+<tr>
+<td>Usuarios virtuales</td>
+<td>local_enable=YES; guest_enable=YES; guest_username; pila PAM específica; user_sub_token y local_root; verificar mapeador.</td>
+</tr>
+<tr>
+<td>Perfiles</td>
+<td>user_config_dir; archivos y enlaces propiedad de root; los parámetros previos al login no se pueden personalizar de forma efectiva.</td>
+</tr>
+<tr>
+<td>FTPS</td>
+<td>ssl_enable=YES; certificados; force_local_logins_ssl=YES; force_local_data_ssl=YES; comprobar confianza y reutilización.</td>
+</tr>
+<tr>
+<td>Pasivo detrás de NAT</td>
+<td>pasv_min_port y pasv_max_port; pasv_address si procede; DNAT y filtrado coherentes.</td>
+</tr>
+<tr>
+<td>Cuotas</td>
+<td>No hay directiva nativa de cuota: usar cuotas POSIX o de proyecto.</td>
+</tr>
+<tr>
+<td>Horarios y origen</td>
+<td>PAM, TCP Wrappers o cortafuegos según el contexto; pam_time controla el inicio de sesión, no expulsa sesiones activas.</td>
+</tr>
+<tr>
+<td>Registro</td>
+<td>xferlog_enable y formato apropiado; dual_log_enable para ambos registros; syslog_enable cambia destino nativo.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ejemplos-de-referencia">EJEMPLOS DE REFERENCIA </h3>
+<p>Los siguientes extractos son complementarios, no archivos completos. No aplicar simultáneamente escenarios incompatibles.</p>
+<div class="admonition example">
+<p class="admonition-title">Perfil SMR</p>
+<pre data-role="codeBlock" data-info="ini" class="language-ini ini"><code><span class="token key attr-name">guest_username</span><span class="token punctuation">=</span><span class="token value attr-value">smr-mapper</span>
+<span class="token key attr-name">local_max_rate</span><span class="token punctuation">=</span><span class="token value attr-value">1250000</span>
+</code></pre><p>Con user_config_dir y guest_enable preparados según el capítulo 8, este perfil limita cada sesión a 10 Mbit/s.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Rango pasivo</p>
+<pre data-role="codeBlock" data-info="ini" class="language-ini ini"><code><span class="token key attr-name">pasv_enable</span><span class="token punctuation">=</span><span class="token value attr-value">YES</span>
+<span class="token key attr-name">pasv_min_port</span><span class="token punctuation">=</span><span class="token value attr-value">55000</span>
+<span class="token key attr-name">pasv_max_port</span><span class="token punctuation">=</span><span class="token value attr-value">56999</span>
+</code></pre><p>Abrir el rango correspondiente en el cortafuegos.</p>
+</div>
+<h3 id="referencias">REFERENCIAS </h3>
+<ul>
+<li>Manual de Debian 13: <a href="https://manpages.debian.org/trixie/vsftpd/vsftpd.conf.5.en.html">https://manpages.debian.org/trixie/vsftpd/vsftpd.conf.5.en.html</a></li>
+<li>Paquete y código fuente Debian: <a href="https://tracker.debian.org/pkg/vsftpd">https://tracker.debian.org/pkg/vsftpd</a></li>
+<li>Capítulos 1–16 y anexos I–II del manual RA3.<br>
+La tabla recoge las opciones documentadas en el manual consultado y la excepción allow_writeable_chroot utilizada en los apuntes. Los valores de opciones criptográficas y dependientes de compilación deben confirmarse en la instalación real. No se presupone que todas las opciones sean utilizables en todos los contextos.</li>
+</ul>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
