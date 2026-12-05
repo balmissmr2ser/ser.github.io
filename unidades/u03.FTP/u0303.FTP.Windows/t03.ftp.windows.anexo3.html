@@ -1,0 +1,1002 @@
+<!DOCTYPE html><html><head>
+      <title>SER</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      @import url(https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css);
+code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}@font-face{font-family:"Material Icons";font-style:normal;font-weight:400;src:local("Material Icons"),local("MaterialIcons-Regular"),url("data:application/x-font-woff;charset=utf-8;base64,d09GRgABAAAAAAfIAAsAAAAADDAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABHU1VCAAABCAAAADMAAABCsP6z7U9TLzIAAAE8AAAARAAAAFZW7kosY21hcAAAAYAAAADTAAACjtP6ytBnbHlmAAACVAAAAxgAAAQ4zRtvlGhlYWQAAAVsAAAALwAAADYRwZsnaGhlYQAABZwAAAAcAAAAJAeKAzxobXR4AAAFuAAAABIAAAA8OGQAAGxvY2EAAAXMAAAAIAAAACAG5AfwbWF4cAAABewAAAAfAAAAIAEfAERuYW1lAAAGDAAAAVcAAAKFkAhoC3Bvc3QAAAdkAAAAYgAAAK2vz7wkeJxjYGRgYOBikGPQYWB0cfMJYeBgYGGAAJAMY05meiJQDMoDyrGAaQ4gZoOIAgCKIwNPAHicY2BkPsQ4gYGVgYOpk+kMAwNDP4RmfM1gxMjBwMDEwMrMgBUEpLmmMDgwVLy4xKzzX4chhrmK4QpQmBEkBwAZygyweJzFkr0NwjAQhZ+TEP6CRUfHBEwRUWaQTICyQbpMwRCskA5RUIONxG0RnnNpKAIV4qzPku/8c353ACYAYrIjCWCuMAh2ptf0/hiL3p/gyPUWa3osqlt0L1zu9r71z8dGrJRykFoauXQd932Lj5vhG+MjxGeYI8MKETObMpslf5EyP8tg+vHun5r539PvlvXzaVhRFVQDTPEWKVQR90KhnnC5Ek67vUKN4VuFasM/ldARj43CCkCsEjpJSoVVgRyU0GVSK6wUpFFCx8lFgX0BiXpRPQB4nE2TTWjcRhTH3xttpDhxN7uxPlp3u/FK7moRPixafRijNosxSw/LUsIwNcaEHPZggo/FmEKMCKWU4kNOOftQSlhE8alnH0Ix9BqWnHooPRrTQ0+mnu2bXTu2pPdGM9LM/6c3fwECTM4gBBMYQNqxzLrZAjqYSlqu2TAHZQA0/DQJH6FtzqGDnvbt4Ggwvzw/nL8EfH8kW0fsuRqhgWXZnY7M1picaUL7Du5BHeDzMIl83dAt016wH1qmvtSMo5R6YRJHTR//FXsff/nj/tc/5K9P5d+nP22+fFK5u7v3K39SW3y+OtDKO3L85vD09PD9z5X17a2N1g4tqk01RlqX7gyoEmnsWQtVr4rtZMmukEaFBZxzefkCn11cyKMLZgshRwgTYNoLNXCBz2ja7HvZG7hDpPSNfoo5vs0knK/9hb+rNpu+8kHPgk/Ao4kK3tWtTpSEtvkA9c+wE6UaUdwieNkaHg55tBEtRiEPw1s0+FtrtTcc9two2lhMknV7PZF/cs6+uUFTmpTGbEx7sQCPSLOttHS3GRltqp7SNzVSKzl6aWnZT/CX5k6/v9N3Hh8fHBwffJVjhrC6OgH5dkIt/tPsq+d/PD5Qz7G7efzq1THFjdZVPe/N6ulQ3JnDWSE5junsFsVIiFwL/htf1S5gJ3BfOcUxfHKLnzqpFpyfZ9cX+/5WB6a+Y0pHpzkNrYNVDwMsikK+y7WuLCRg/oFHkA8VT3rDg5ZnU6ktzzINymV0m74Xd5pfIGXyFeVEQSShkzqG7TBBa2OxVRKitLXv7h3uuftXnXq7lz2tZ/WnWa9dx9dCjDhHzmuVQATlmljr9dZErUydSo2Hbi/b1vXtrOeGCk2/8s3ZlO8+ueJT8BVlw5pGw2oYccdSiHHqx0RlabHqdNR9jAETl6PreJcPBnnfpTLnOQ8C3OV8AmQGzouV1iZdeb5SSIoVc8W8/kcDtksUH5FrU6/aqBqNWcMEzxG4DAQ14qRQhi9mWU0rzepKezbjfgCwQKxVYq5ajRgpRqy45CqwkJydcEkbTkvRz8P5/2ZpDTN4nGNgZGBgAOKb6v+/xvPbfGXgZmEAgeuB2kkI+v8bFgbmKiCXg4EJJAoAPyAKhQB4nGNgZGBg1vmvwxDDwgACQJKRARXwAwAzZQHQeJxjYQCCFAYGFgbSMQAcWACdAAAAAAAAAAwALgBgAIQAmADSAQgBIgE8AVABoAHeAfwCHHicY2BkYGDgZ7BgYGMAASYg5gJCBob/YD4DAA/hAWQAeJxlkbtuwkAURMc88gApQomUJoq0TdIQzEOpUDokKCNR0BuzBiO/tF6QSJcPyHflE9Klyyekz2CuG8cr7547M3d9JQO4xjccnJ57vid2cMHqxDWc40G4Tv1JuEF+Fm6ijRfhM+oz4Ra6eBVu4wZvvMFpXLIa40PYQQefwjVc4Uu4Tv1HuEH+FW7i1mkKn6Hj3Am3sHC6wm08Ou8tpSZGe1av1PKggjSxPd8zJtSGTuinyVGa6/Uu8kxZludCmzxMEzV0B6U004k25W35fj2yNlCBSWM1paujKFWZSbfat+7G2mzc7weiu34aczzFNYGBhgfLfcV6iQP3ACkSaj349AxXSN9IT0j16JepOb01doiKbNWt1ovippz6sVYYwsXgX2rGVFIkq7Pl2PNrI6qW6eOshj0xaSq9mpNEZIWs8LZUfOouNkVXxp/d5woqebeYIf4D2J1ywQB4nG3LOw6AIBAE0B384B+PAkgEa+QwNnYmHt+EpXSal5lkSBBnoP8oCFSo0aCFRIceA0ZMmLFAYSW88rmvtMUjG3RiQ9HvpfusM6zWNmtc5H/iPewha50tOt5PS/QBx2IeSwAA") format("woff")}.admonition{box-shadow:0 2px 2px 0 rgba(0,0,0,.14),0 1px 5px 0 rgba(0,0,0,.12),0 3px 1px -2px rgba(0,0,0,.2);position:relative;margin:1.5625em 0;padding:0 1.2rem;border-left:.4rem solid rgba(68,138,255,.8);border-radius:.2rem;background-color:rgba(255,255,255,.05);overflow:auto}.admonition>p{margin-top:.8rem}.admonition>.admonition-title{margin:0 -1.2rem;padding:.8rem 1.2rem .8rem 3.6rem;border-bottom:1px solid rgba(68,138,255,.2);background-color:rgba(68,138,255,.1);font-weight:700}.admonition>.admonition-title:before{position:absolute;left:1.2rem;font-size:1.5rem;color:rgba(68,138,255,.8);content:"\E3C9"}.admonition>.admonition-title:before{font-family:Material Icons;font-style:normal;font-variant:normal;font-weight:400;line-height:2rem;text-transform:none;white-space:nowrap;speak:none;word-wrap:normal;direction:ltr}.admonition.abstract,.admonition.summary,.admonition.tldr{border-left-color:rgba(0,176,255,.8)}.admonition.abstract>.admonition-title,.admonition.summary>.admonition-title,.admonition.tldr>.admonition-title{background-color:rgba(0,176,255,.1);border-bottom-color:rgba(0,176,255,.2)}.admonition.abstract>.admonition-title:before,.admonition.summary>.admonition-title:before,.admonition.tldr>.admonition-title:before{color:#00b0ff;content:"\E8D2"}.admonition.hint,.admonition.tip{border-left-color:rgba(0,191,165,.8)}.admonition.hint>.admonition-title,.admonition.tip>.admonition-title{background-color:rgba(0,191,165,.1);border-bottom-color:rgba(0,191,165,.2)}.admonition.hint>.admonition-title:before,.admonition.tip>.admonition-title:before{color:#00bfa5;content:"\E80E"}.admonition.info,.admonition.todo{border-left-color:rgba(0,184,212,.8)}.admonition.info>.admonition-title,.admonition.todo>.admonition-title{background-color:rgba(0,184,212,.1);border-bottom-color:rgba(0,184,212,.2)}.admonition.info>.admonition-title:before,.admonition.todo>.admonition-title:before{color:#00b8d4;content:"\E88E"}.admonition.check,.admonition.done,.admonition.success{border-left-color:rgba(0,200,83,.8)}.admonition.check>.admonition-title,.admonition.done>.admonition-title,.admonition.success>.admonition-title{background-color:rgba(0,200,83,.1);border-bottom-color:rgba(0,200,83,.2)}.admonition.check>.admonition-title:before,.admonition.done>.admonition-title:before,.admonition.success>.admonition-title:before{color:#00c853;content:"\E876"}.admonition.faq,.admonition.help,.admonition.question{border-left-color:rgba(100,221,23,.8)}.admonition.faq>.admonition-title,.admonition.help>.admonition-title,.admonition.question>.admonition-title{background-color:rgba(100,221,23,.1);border-bottom-color:rgba(100,221,23,.2)}.admonition.faq>.admonition-title:before,.admonition.help>.admonition-title:before,.admonition.question>.admonition-title:before{color:#64dd17;content:"\E887"}.admonition.attention,.admonition.caution,.admonition.warning{border-left-color:rgba(255,145,0,.8)}.admonition.attention>.admonition-title,.admonition.caution>.admonition-title,.admonition.warning>.admonition-title{background-color:rgba(255,145,0,.1);border-bottom-color:rgba(255,145,0,.2)}.admonition.attention>.admonition-title:before{color:#ff9100;content:"\E417"}.admonition.caution>.admonition-title:before,.admonition.warning>.admonition-title:before{color:#ff9100;content:"\E002"}.admonition.fail,.admonition.failure,.admonition.missing{border-left-color:rgba(255,82,82,.8)}.admonition.fail>.admonition-title,.admonition.failure>.admonition-title,.admonition.missing>.admonition-title{background-color:rgba(255,82,82,.1);border-bottom-color:rgba(255,82,82,.2)}.admonition.fail>.admonition-title:before,.admonition.failure>.admonition-title:before,.admonition.missing>.admonition-title:before{color:#ff5252;content:"\E14C"}.admonition.bug,.admonition.danger,.admonition.error{border-left-color:rgba(255,23,68,.8)}.admonition.bug>.admonition-title,.admonition.danger>.admonition-title,.admonition.error>.admonition-title{background-color:rgba(255,23,68,.1);border-bottom-color:rgba(255,23,68,.2)}.admonition.danger>.admonition-title:before{color:#ff1744;content:"\E3E7"}.admonition.error>.admonition-title:before{color:#ff1744;content:"\E14C"}.admonition.bug>.admonition-title:before{color:#ff1744;content:"\E868"}.admonition.example,.admonition.snippet{border-left-color:rgba(0,184,212,.8)}.admonition.example>.admonition-title,.admonition.snippet>.admonition-title{background-color:rgba(0,184,212,.1);border-bottom-color:rgba(0,184,212,.2)}.admonition.example>.admonition-title:before,.admonition.snippet>.admonition-title:before{color:#00b8d4;content:"\E242"}.admonition.cite,.admonition.quote{border-left-color:rgba(158,158,158,.8)}.admonition.cite>.admonition-title,.admonition.quote>.admonition-title{background-color:rgba(158,158,158,.1);border-bottom-color:rgba(158,158,158,.2)}.admonition.cite>.admonition-title:before,.admonition.quote>.admonition-title:before{color:#9e9e9e;content:"\E244"}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/catamaran/v28/o-0bIpQoyXQa2RxT7-5B6Ryxs2E_6n1iPHjd5a7dvg.ttf) format('truetype');
+}
+.markdown-preview.markdown-preview {
+  font-family: Verdana, Arial, "Times New Roman", sans-serif;
+  font-size: 14px;
+}
+.markdown-preview.markdown-preview .box_bg_lightgray {
+  background-color: #f5f5f5;
+  border: 2px solid #969696;
+  padding: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .box_bg_lightgreen {
+  background-color: #f5faf5;
+  border: 2px solid #969b96;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .contenedor {
+  display: flex;
+  justify-content: center;
+  margin: 30px auto 30px auto;
+}
+.markdown-preview.markdown-preview .fondo {
+  background: url(https://ser.smr2.iesdoctorbalmis.info/assets/fondo.png);
+  background-size: cover;
+  width: 75%;
+  height: 160px;
+  border-radius: 10px;
+  position: relative;
+}
+.markdown-preview.markdown-preview .cita {
+  font-family: Arial;
+  font-style: italic;
+  font-weight: 600;
+  text-align: justify;
+  line-height: 1.5rem;
+  opacity: 0.6;
+  color: white;
+  padding: 5rem;
+  position: relative;
+  top: 50%;
+  left: 50%;
+  font-size: 1.3rem;
+  transform: translate(-50%, -50%);
+}
+.markdown-preview.markdown-preview .abre_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-left: 30px;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, -15%);
+}
+.markdown-preview.markdown-preview .cierra_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-right: 30px;
+  right: 0%;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, 55%);
+}
+.markdown-preview.markdown-preview .autor {
+  font-family: Arial;
+  color: white;
+  margin: 0px;
+  padding-left: 30px;
+  position: absolute;
+  top: 83%;
+  font-size: 1rem;
+}
+.markdown-preview.markdown-preview .flotante {
+  display: flex;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: center;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview .flotante_izq {
+  margin-right: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: auto;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: auto;
+  }
+}
+.markdown-preview.markdown-preview .galeria_imagenes {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview table {
+  table-layout: auto !important;
+  width: fit-content !important;
+  max-width: none !important;
+  border-collapse: collapse !important;
+  text-indent: 0cm !important;
+  text-align: left !important;
+}
+.markdown-preview.markdown-preview .style-normal {
+  text-indent: 0.5cm;
+  text-align: justify;
+}
+.markdown-preview.markdown-preview .style-example {
+  text-indent: 0cm;
+  text-align: justify;
+  font-size: small;
+}
+.markdown-preview.markdown-preview .style-note {
+  text-align: justify;
+  font-size: x-small;
+}
+.markdown-preview.markdown-preview .style-title {
+  text-indent: 0cm;
+  text-align: center;
+}
+.markdown-preview.markdown-preview .style-list {
+  text-indent: 0cm;
+  text-align: justify;
+}
+.markdown-preview.markdown-preview .style-table-content table {
+  background-color: #f0f9ff !important;
+  border-style: none !important;
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+.markdown-preview.markdown-preview .style-table-content th,
+.markdown-preview.markdown-preview .style-table-content td {
+  border-style: none !important;
+  vertical-align: top !important;
+}
+.markdown-preview.markdown-preview .style-table-content th:first-child,
+.markdown-preview.markdown-preview .style-table-content td:first-child {
+  width: 200px !important;
+}
+.markdown-preview.markdown-preview .md-toc {
+  background-color: rgba(173, 216, 230, 0.4) !important;
+}
+.markdown-preview.markdown-preview pre,
+.markdown-preview.markdown-preview code {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+  white-space: pre-wrap;
+}
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<p><img src="../../../assets/img-BalmisHeader.png" alt="BALMIS"></p>
+<div class="style-title">
+<h1 id="la-api-rest-de-sftpgo">LA API REST DE SFTPGO </h1>
+</div>
+<p>📙<a href="./t03.ftp.windows.anexo3.pdf">Descargar PDF</a></p>
+<div class="md-toc">
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="0">
+  <a href="#la-api-rest-de-sftpgo" class="md-toc-link">LA API REST DE SFTPGO</a>
+</summary>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#anexo-iii-referencia-de-endpoints-de-la-api-rest-de-sftpgo" class="md-toc-link">ANEXO III. REFERENCIA DE ENDPOINTS DE LA API REST DE SFTPGO</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#organización-de-la-api-rest" class="md-toc-link">ORGANIZACIÓN DE LA API REST</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#autenticación-y-tokens" class="md-toc-link">AUTENTICACIÓN Y TOKENS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#estado-del-servidor" class="md-toc-link">ESTADO DEL SERVIDOR</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-de-usuarios" class="md-toc-link">ADMINISTRACIÓN DE USUARIOS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-de-grupos" class="md-toc-link">ADMINISTRACIÓN DE GRUPOS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-de-carpetas-virtuales" class="md-toc-link">ADMINISTRACIÓN DE CARPETAS VIRTUALES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-de-cuotas" class="md-toc-link">ADMINISTRACIÓN DE CUOTAS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-de-conexiones" class="md-toc-link">ADMINISTRACIÓN DE CONEXIONES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-de-listas-ip" class="md-toc-link">ADMINISTRACIÓN DE LISTAS IP</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-del-mecanismo-defender" class="md-toc-link">ADMINISTRACIÓN DEL MECANISMO DEFENDER</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-de-administradores-y-roles" class="md-toc-link">ADMINISTRACIÓN DE ADMINISTRADORES Y ROLES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-de-api-keys" class="md-toc-link">ADMINISTRACIÓN DE API KEYS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-de-acciones-y-reglas-de-eventos" class="md-toc-link">ADMINISTRACIÓN DE ACCIONES Y REGLAS DE EVENTOS</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#copias-de-seguridad-y-restauración" class="md-toc-link">COPIAS DE SEGURIDAD Y RESTAURACIÓN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#esquemas-de-objetos-json" class="md-toc-link">ESQUEMAS DE OBJETOS JSON</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#ejemplos-de-peticiones-mediante-powershell" class="md-toc-link">EJEMPLOS DE PETICIONES MEDIANTE POWERSHELL</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#tabla-de-referencia-rápida-de-endpoints" class="md-toc-link">TABLA DE REFERENCIA RÁPIDA DE ENDPOINTS</a>
+</div>
+</details>
+</details>
+</div>
+<div style="page-break-after:always;"></div>
+<div class="style-normal">
+<h2 id="anexo-iii-referencia-de-endpoints-de-la-api-rest-de-sftpgo">ANEXO III. REFERENCIA DE ENDPOINTS DE LA API REST DE SFTPGO </h2>
+<p>Referencia práctica de la API administrativa de SFTPGo Community 2.7.6 en Windows Server 2019 Core. Se utiliza PowerShell 5.1 desde el propio servidor, con la API en <code>127.0.0.1:8080</code> y el servicio FTP/FTPS en <code>172.16.1.4</code>. Este anexo complementa el capítulo 3 y el anexo I; no sustituye la especificación OpenAPI de la versión instalada.</p>
+<h3 id="organización-de-la-api-rest">ORGANIZACIÓN DE LA API REST </h3>
+<p>La URL base administrativa es <code>http://127.0.0.1:8080/api/v2</code>. Las rutas de las tablas son relativas a esa base, salvo <code>/healthz</code>, que pertenece a la raíz HTTP. Las expresiones entre llaves son parámetros de ruta, no caracteres literales. La API de usuario (<code>user/...</code>) tiene un ámbito de autorización diferente al administrativo. Un token de administrador no equivale a una sesión FTP.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Ejemplo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recurso</td>
+<td><code>users</code></td>
+<td>Colección de cuentas.</td>
+</tr>
+<tr>
+<td>Identificador</td>
+<td><code>users/smr01</code></td>
+<td>Cuenta concreta.</td>
+</tr>
+<tr>
+<td>Consulta</td>
+<td><code>users?limit=20&amp;offset=0</code></td>
+<td>Paginación de colección.</td>
+</tr>
+<tr>
+<td>Cuerpo</td>
+<td>JSON</td>
+<td>Datos de alta o modificación.</td>
+</tr>
+</tbody>
+</table>
+<p>Codificar por separado los segmentos variables con <code>[uri]::EscapeDataString()</code>. No codificar la URL completa. Las colecciones pueden estar paginadas; no interpretar la primera página como inventario completo. La disponibilidad de cada operación depende también de los permisos administrativos y de la configuración activa.</p>
+<h3 id="autenticación-y-tokens">AUTENTICACIÓN Y TOKENS </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>token</code></td>
+<td>Obtener JWT administrativo mediante Basic.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>logout</code></td>
+<td>Invalidar JWT administrativo.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>user/token</code></td>
+<td>Obtener JWT de usuario mediante Basic.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Obtener un token administrativo</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$Base</span> = <span class="token string">'http://127.0.0.1:8080/api/v2'</span>
+<span class="token variable">$cred</span> = <span class="token function">Get-Credential</span>
+<span class="token variable">$pair</span> = <span class="token variable">$cred</span><span class="token punctuation">.</span>UserName <span class="token operator">+</span> <span class="token string">':'</span> <span class="token operator">+</span> <span class="token variable">$cred</span><span class="token punctuation">.</span>GetNetworkCredential<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Password
+<span class="token variable">$basic</span> = <span class="token namespace">[Convert]</span>::ToBase64String<span class="token punctuation">(</span>
+    <span class="token namespace">[Text.Encoding]</span>::UTF8<span class="token punctuation">.</span>GetBytes<span class="token punctuation">(</span><span class="token variable">$pair</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-try">try</span> <span class="token punctuation">{</span>
+    <span class="token variable">$auth</span> = <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>UseBasicParsing <span class="token operator">-</span>Uri <span class="token string">"<span class="token variable">$Base</span>/token"</span> `
+        <span class="token operator">-</span>Headers @<span class="token punctuation">{</span>Authorization=<span class="token string">"Basic <span class="token variable">$basic</span>"</span><span class="token punctuation">}</span> <span class="token operator">-</span>ErrorAction Stop
+    <span class="token variable">$Headers</span> = @<span class="token punctuation">{</span>Authorization=<span class="token string">"Bearer <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$auth</span><span class="token punctuation">.</span>access_token<span class="token punctuation">)</span></span>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span> <span class="token keyword keyword-finally">finally</span> <span class="token punctuation">{</span>
+    <span class="token function">Remove-Variable</span> pair<span class="token punctuation">,</span>basic<span class="token punctuation">,</span>cred <span class="token operator">-</span>ErrorAction SilentlyContinue
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Si la cuenta exige TOTP, añadir <code>X-SFTPGO-OTP</code> a la solicitud de token. Basic utiliza Base64, no cifrado. HTTP se limita aquí a loopback; para administración remota utilizar HTTPS validado. No mostrar ni guardar tokens en registros. La eliminación de variables reduce exposición accidental, pero no garantiza el borrado de la memoria.</p>
+<h3 id="estado-del-servidor">ESTADO DEL SERVIDOR </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/healthz</code> (raíz HTTP)</td>
+<td>200 y texto de salud.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>status</code></td>
+<td>Estado de componentes del servicio.</td>
+</tr>
+</tbody>
+</table>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token function">Invoke-WebRequest</span> <span class="token operator">-</span>UseBasicParsing <span class="token string">'http://127.0.0.1:8080/healthz'</span>
+<span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'status'</span> <span class="token punctuation">|</span> <span class="token function">ConvertTo-Json</span> <span class="token operator">-</span>Depth 15
+</code></pre><p>La respuesta de salud no demuestra que funcionen las transferencias FTPS, el almacenamiento o las reglas de acceso. Completar con pruebas de cliente y registros.</p>
+<h3 id="administración-de-usuarios">ADMINISTRACIÓN DE USUARIOS </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>users</code></td>
+<td>Listar cuentas; <code>limit</code>, <code>offset</code>, <code>order</code>.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>users</code></td>
+<td>Crear cuenta (objeto User).</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>users/{username}</code></td>
+<td>Consultar una cuenta.</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>users/{username}</code></td>
+<td>Actualizar cuenta.</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>users/{username}</code></td>
+<td>Eliminar cuenta.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Deshabilitar una cuenta de laboratorio</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$u</span> = <span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'users/smr01'</span>
+<span class="token variable">$u</span><span class="token punctuation">.</span>status = 0
+<span class="token function">Invoke-SFTPGo</span> PUT <span class="token string">'users/smr01'</span> <span class="token variable">$u</span>
+<span class="token punctuation">(</span><span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'users/smr01'</span><span class="token punctuation">)</span><span class="token punctuation">.</span>status
+</code></pre></div>
+<p>PUT no es PATCH. Leer primero la configuración vigente y conservar los atributos necesarios. Los secretos pueden aparecer ocultos u omitidos: comprobar las reglas de conservación del servidor antes de reenviar objetos con backends que requieren credenciales. Deshabilitar no garantiza cerrar sesiones existentes; consultar conexiones. Eliminar una cuenta no constituye un procedimiento de borrado seguro de sus archivos.</p>
+<h3 id="administración-de-grupos">ADMINISTRACIÓN DE GRUPOS </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET / POST</td>
+<td><code>groups</code></td>
+<td>Listar / crear grupos.</td>
+</tr>
+<tr>
+<td>GET / PUT / DELETE</td>
+<td><code>groups/{name}</code></td>
+<td>Consultar / modificar / eliminar.</td>
+</tr>
+</tbody>
+</table>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'groups?limit=100'</span> <span class="token punctuation">|</span> <span class="token function">Select-Object</span> name
+<span class="token variable">$g</span> = <span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'groups/SMR'</span>
+<span class="token variable">$g</span><span class="token punctuation">.</span>user_settings <span class="token punctuation">|</span> <span class="token function">ConvertTo-Json</span> <span class="token operator">-</span>Depth 20
+</code></pre><p>Sustituir SMR por el nombre exacto creado en el capítulo 7. Las asociaciones se administran desde el objeto usuario; los ajustes heredados se definen en <code>user_settings</code>. Una modificación de grupo puede afectar a múltiples cuentas. Comprobar la configuración efectiva mediante una nueva sesión de prueba.</p>
+<h3 id="administración-de-carpetas-virtuales">ADMINISTRACIÓN DE CARPETAS VIRTUALES </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET / POST</td>
+<td><code>folders</code></td>
+<td>Listar / registrar carpetas.</td>
+</tr>
+<tr>
+<td>GET / PUT / DELETE</td>
+<td><code>folders/{name}</code></td>
+<td>Consultar / modificar / eliminar registro.</td>
+</tr>
+</tbody>
+</table>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'folders/materiales'</span> <span class="token punctuation">|</span>
+    <span class="token function">Select-Object</span> name<span class="token punctuation">,</span>mapped_path<span class="token punctuation">,</span>used_quota_size<span class="token punctuation">,</span>used_quota_files
+</code></pre><p>Una carpeta registrada no queda automáticamente visible para los usuarios. Asociarla mediante <code>virtual_folders</code> y asignar permisos por ruta virtual. Verificar también las ACL NTFS de la identidad del servicio. Desasociar antes de eliminar y revisar las dependencias de usuarios y grupos.</p>
+<h3 id="administración-de-cuotas">ADMINISTRACIÓN DE CUOTAS </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>quotas/users/scans</code></td>
+<td>Escaneos de usuario activos.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>quotas/users/{username}/scan</code></td>
+<td>Recalcular ocupación.</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>quotas/users/{username}/usage</code></td>
+<td>Ajustar contadores de almacenamiento.</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>quotas/users/{username}/transfer-usage</code></td>
+<td>Ajustar contadores de transferencia.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>quotas/folders/scans</code></td>
+<td>Escaneos de carpeta activos.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>quotas/folders/{name}/scan</code></td>
+<td>Recalcular carpeta.</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>quotas/folders/{name}/usage</code></td>
+<td>Ajustar contadores de carpeta.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Recalcular la ocupación real</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token function">Invoke-SFTPGo</span> POST <span class="token string">'quotas/users/smr01/scan'</span>
+<span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'quotas/users/scans'</span>
+<span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'users/smr01'</span> <span class="token punctuation">|</span>
+    <span class="token function">Select-Object</span> quota_size<span class="token punctuation">,</span>used_quota_size<span class="token punctuation">,</span>used_quota_files
+</code></pre></div>
+<p>El código 202 indica aceptación del escaneo, no finalización. Esperar a que desaparezca de la lista de trabajos y comprobar el contador. <code>mode=reset</code> sustituye contadores; <code>mode=add</code> suma los valores. No confundir los contadores usados con los límites configurados en usuarios o carpetas. Un reinicio de contador no elimina datos físicos.</p>
+<h3 id="administración-de-conexiones">ADMINISTRACIÓN DE CONEXIONES </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>connections</code></td>
+<td>Obtener conexiones activas.</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>connections/{connectionID}</code></td>
+<td>Cerrar conexión identificada.</td>
+</tr>
+</tbody>
+</table>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'connections'</span> <span class="token punctuation">|</span> <span class="token function">Format-List</span> <span class="token operator">*</span>
+<span class="token comment"># Tras identificar una conexión de prueba:</span>
+<span class="token comment"># $id = [uri]::EscapeDataString('ID_REAL')</span>
+<span class="token comment"># Invoke-SFTPGo DELETE "connections/$id"</span>
+</code></pre><p>No cerrar todas las conexiones indiscriminadamente. El cierre puede interrumpir una transferencia y dejar archivos incompletos. Comprobar de nuevo la lista y los registros.</p>
+<h3 id="administración-de-listas-ip">ADMINISTRACIÓN DE LISTAS IP </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET / POST</td>
+<td><code>iplists/{type}</code></td>
+<td>Listar / añadir entradas.</td>
+</tr>
+<tr>
+<td>GET / PUT / DELETE</td>
+<td><code>iplists/{type}/{ipornet}</code></td>
+<td>Consultar / modificar / eliminar entrada.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lista global de admisión.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lista asociada al mecanismo Defender.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Excepciones del limitador de peticiones.</td>
+</tr>
+</tbody>
+</table>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code>1<span class="token punctuation">.</span><span class="token punctuation">.</span>3 <span class="token punctuation">|</span> <span class="token function">ForEach-Object</span> <span class="token punctuation">{</span> <span class="token function">Invoke-SFTPGo</span> GET <span class="token string">"iplists/<span class="token variable">$_</span>"</span> <span class="token punctuation">}</span>
+<span class="token variable">$net</span> = <span class="token namespace">[uri]</span>::EscapeDataString<span class="token punctuation">(</span><span class="token string">'172.16.1.0/24'</span><span class="token punctuation">)</span>
+<span class="token comment"># Consultar solo si la entrada existe:</span>
+<span class="token comment"># Invoke-SFTPGo GET "iplists/1/$net"</span>
+</code></pre><p>La paginación de listas IP utiliza <code>from</code>, <code>limit</code>, <code>order</code> y opcionalmente <code>filter</code>, no el desplazamiento habitual de usuarios. Las listas persistentes no son los bloqueos dinámicos de Defender. Revisar la configuración global antes de activar la lista de admisión, para no perder el acceso administrativo local.</p>
+<h3 id="administración-del-mecanismo-defender">ADMINISTRACIÓN DEL MECANISMO DEFENDER </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>defender/hosts</code></td>
+<td>Consultar hosts registrados.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>defender/hosts/{id}</code></td>
+<td>Consultar host concreto.</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>defender/hosts/{id}</code></td>
+<td>Eliminar registro dinámico.</td>
+</tr>
+</tbody>
+</table>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$hosts</span> = @<span class="token punctuation">(</span><span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'defender/hosts'</span><span class="token punctuation">)</span>
+<span class="token variable">$hosts</span> <span class="token punctuation">|</span> <span class="token function">Format-List</span> <span class="token operator">*</span>
+</code></pre><p>Usar el identificador devuelto por la API, no asumir que equivale al texto de la IP. Desbloquear solo el host autorizado tras identificar la causa. Defender de SFTPGo no es Windows Defender Firewall.</p>
+<h3 id="administración-de-administradores-y-roles">ADMINISTRACIÓN DE ADMINISTRADORES Y ROLES </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET / POST</td>
+<td><code>admins</code></td>
+<td>Listar / crear administradores.</td>
+</tr>
+<tr>
+<td>GET / PUT / DELETE</td>
+<td><code>admins/{username}</code></td>
+<td>Gestionar administrador.</td>
+</tr>
+<tr>
+<td>GET / POST</td>
+<td><code>roles</code></td>
+<td>Listar / crear roles.</td>
+</tr>
+<tr>
+<td>GET / PUT / DELETE</td>
+<td><code>roles/{name}</code></td>
+<td>Gestionar rol.</td>
+</tr>
+</tbody>
+</table>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'admins'</span> <span class="token punctuation">|</span> <span class="token function">Select-Object</span> username<span class="token punctuation">,</span>status<span class="token punctuation">,</span>permissions
+<span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'roles'</span> <span class="token punctuation">|</span> <span class="token function">Select-Object</span> name<span class="token punctuation">,</span>description
+</code></pre><p>Los roles delimitan el ámbito de gestión; los permisos del administrador determinan las operaciones autorizadas. No confundir roles con grupos de usuarios. Mantener una cuenta de recuperación y comprobar los permisos con una cuenta delegada de prueba.</p>
+<h3 id="administración-de-api-keys">ADMINISTRACIÓN DE API KEYS </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET / POST</td>
+<td><code>apikeys</code></td>
+<td>Listar / crear claves.</td>
+</tr>
+<tr>
+<td>GET / PUT / DELETE</td>
+<td><code>apikeys/{id}</code></td>
+<td>Consultar / modificar / revocar.</td>
+</tr>
+</tbody>
+</table>
+<p>La cabecera de autenticación es <code>X-SFTPGO-API-KEY</code>. El secreto completo se entrega al crear la clave; el identificador utilizado para gestionarla no es el secreto de autenticación. La cuenta debe permitir autenticación por API key y el ámbito debe ser adecuado (administrador o usuario).</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'apikeys?limit=100'</span> <span class="token punctuation">|</span>
+    <span class="token function">Select-Object</span> id<span class="token punctuation">,</span>name<span class="token punctuation">,</span>scope<span class="token punctuation">,</span>expires_at
+</code></pre><p>Guardar el secreto en un almacén protegido, limitar privilegios y caducidad, rotar y revocar cuando deje de ser necesario. No imprimir el resultado completo de una creación de clave.</p>
+<h3 id="administración-de-acciones-y-reglas-de-eventos">ADMINISTRACIÓN DE ACCIONES Y REGLAS DE EVENTOS </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET / POST</td>
+<td><code>eventactions</code></td>
+<td>Listar / crear acciones.</td>
+</tr>
+<tr>
+<td>GET / PUT / DELETE</td>
+<td><code>eventactions/{name}</code></td>
+<td>Gestionar acción.</td>
+</tr>
+<tr>
+<td>GET / POST</td>
+<td><code>eventrules</code></td>
+<td>Listar / crear reglas.</td>
+</tr>
+<tr>
+<td>GET / PUT / DELETE</td>
+<td><code>eventrules/{name}</code></td>
+<td>Gestionar regla.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>eventrules/run/{name}</code></td>
+<td>Ejecutar regla bajo demanda.</td>
+</tr>
+</tbody>
+</table>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'eventactions'</span> <span class="token punctuation">|</span> <span class="token function">Select-Object</span> name<span class="token punctuation">,</span><span class="token function">type</span>
+<span class="token function">Invoke-SFTPGo</span> GET <span class="token string">'eventrules'</span> <span class="token punctuation">|</span> <span class="token function">Select-Object</span> name<span class="token punctuation">,</span>status<span class="token punctuation">,</span>trigger
+<span class="token comment"># Solo para una regla bajo demanda verificada:</span>
+<span class="token comment"># Invoke-SFTPGo POST 'eventrules/run/backup-manual-cap12'</span>
+</code></pre><p>Una regla referencia acciones y determina sus condiciones y orden de ejecución. La ejecución bajo demanda es asíncrona (202); comprobar registros y resultados. No ejecutar reglas de eliminación o retención sobre datos reales sin revisar condiciones y disponer de copia. Eliminar primero las referencias de una acción antes de eliminarla.</p>
+<h3 id="copias-de-seguridad-y-restauración">COPIAS DE SEGURIDAD Y RESTAURACIÓN </h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>dumpdata</code></td>
+<td>Exportar proveedor de datos.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>loaddata</code></td>
+<td>Importar desde archivo local del servidor.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>loaddata</code></td>
+<td>Importar datos JSON enviados en el cuerpo.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Exportación lógica a un archivo del servidor</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$file</span> = <span class="token namespace">[uri]</span>::EscapeDataString<span class="token punctuation">(</span><span class="token string">'anexo3-backup.json'</span><span class="token punctuation">)</span>
+<span class="token function">Invoke-SFTPGo</span> GET <span class="token string">"dumpdata?output-file=<span class="token variable">$file</span>&amp;indent=1"</span>
+</code></pre></div>
+<p>El archivo se almacena en el directorio de backups configurado. Protegerlo mediante ACL y verificarlo sin publicar su contenido. <code>dumpdata</code> no incluye automáticamente archivos transferidos, certificados ni toda la configuración global. Para importar mediante GET, <code>input-file</code> identifica un archivo accesible desde el servidor. <code>mode=0</code> actualiza existentes y añade nuevos; <code>mode=1</code> conserva existentes. <code>scan-quota=1</code> solicita recálculo. La restauración modifica datos aunque utilice GET: realizarla en una instancia aislada siguiendo el capítulo 14. No ejecutar enlaces de restauración como comprobaciones de salud.</p>
+<h3 id="esquemas-de-objetos-json">ESQUEMAS DE OBJETOS JSON </h3>
+<p>Los siguientes campos constituyen una selección para interpretar las peticiones, no esquemas completos. Consultar los tipos, enumeraciones, requisitos y campos de solo lectura de OpenAPI antes de construir un objeto de escritura.</p>
+<table>
+<thead>
+<tr>
+<th>Esquema</th>
+<th>Campos representativos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User</td>
+<td><code>username</code>, <code>status</code>, <code>home_dir</code>, <code>permissions</code>, <code>filters</code>, <code>groups</code>, <code>quota_size</code></td>
+</tr>
+<tr>
+<td>Group</td>
+<td><code>name</code>, <code>description</code>, <code>user_settings</code>, <code>virtual_folders</code></td>
+</tr>
+<tr>
+<td>BaseVirtualFolder</td>
+<td><code>name</code>, <code>mapped_path</code>, <code>filesystem</code></td>
+</tr>
+<tr>
+<td>Admin</td>
+<td><code>username</code>, <code>status</code>, <code>permissions</code>, <code>role</code></td>
+</tr>
+<tr>
+<td>IPListEntry</td>
+<td><code>type</code>, <code>ipornet</code>, <code>mode</code>, <code>protocols</code></td>
+</tr>
+<tr>
+<td>EventRule</td>
+<td><code>name</code>, <code>status</code>, <code>trigger</code>, <code>conditions</code>, <code>actions</code></td>
+</tr>
+<tr>
+<td>ApiResponse</td>
+<td><code>message</code>, <code>error</code></td>
+</tr>
+</tbody>
+</table>
+<pre data-role="codeBlock" data-info="json" class="language-json json"><code><span class="token punctuation">{</span>
+  <span class="token property">"username"</span><span class="token operator">:</span> <span class="token string">"prueba-api"</span><span class="token punctuation">,</span>
+  <span class="token property">"status"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+  <span class="token property">"home_dir"</span><span class="token operator">:</span> <span class="token string">"C:\\FTP\\usuarios\\prueba-api"</span><span class="token punctuation">,</span>
+  <span class="token property">"permissions"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"/"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"list"</span><span class="token punctuation">,</span> <span class="token string">"download"</span><span class="token punctuation">]</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token property">"quota_size"</span><span class="token operator">:</span> <span class="token number">536870912</span>
+<span class="token punctuation">}</span>
+</code></pre><p>El fragmento ilustra tipos de datos; no es una petición de alta completa (falta establecer autenticación). En PowerShell, construir objetos mediante tablas hash y convertirlos con <code>ConvertTo-Json -Depth 30</code>. Los arrays de permisos deben seguir siendo arrays incluso con un solo elemento. Las cuotas de almacenamiento se expresan en bytes; no extrapolar esa unidad a los límites de ancho de banda o transferencia acumulada.</p>
+<h3 id="ejemplos-de-peticiones-mediante-powershell">EJEMPLOS DE PETICIONES MEDIANTE POWERSHELL </h3>
+<p>Reutilizar <code>$Base</code>, <code>$Headers</code> y la función del anexo I. Esta versión condensada mantiene errores terminantes y un tiempo límite de respuesta.</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token keyword keyword-function">function</span> <span class="token function">Invoke-SFTPGo</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-param">param</span><span class="token punctuation">(</span><span class="token namespace">[string]</span><span class="token variable">$Method</span><span class="token punctuation">,</span><span class="token namespace">[string]</span><span class="token variable">$Path</span><span class="token punctuation">,</span><span class="token namespace">[object]</span><span class="token variable">$Body</span><span class="token punctuation">)</span>
+    <span class="token variable">$p</span> = @<span class="token punctuation">{</span>
+        Method=<span class="token variable">$Method</span><span class="token punctuation">;</span> Uri=<span class="token string">"<span class="token variable">$Base</span>/<span class="token function">$<span class="token punctuation">(</span><span class="token variable">$Path</span><span class="token punctuation">.</span>TrimStart<span class="token punctuation">(</span><span class="token string">'/'</span><span class="token punctuation">)</span></span>)"</span>
+        Headers=<span class="token variable">$Headers</span><span class="token punctuation">;</span> UseBasicParsing=<span class="token boolean">$true</span>
+        TimeoutSec=30<span class="token punctuation">;</span> ErrorAction=<span class="token string">'Stop'</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token variable">$PSBoundParameters</span><span class="token punctuation">.</span>ContainsKey<span class="token punctuation">(</span><span class="token string">'Body'</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token variable">$p</span><span class="token punctuation">.</span>ContentType=<span class="token string">'application/json; charset=utf-8'</span>
+        <span class="token variable">$p</span><span class="token punctuation">.</span>Body=<span class="token variable">$Body</span> <span class="token punctuation">|</span> <span class="token function">ConvertTo-Json</span> <span class="token operator">-</span>Depth 30
+    <span class="token punctuation">}</span>
+    <span class="token function">Invoke-RestMethod</span> @p
+<span class="token punctuation">}</span>
+</code></pre><div class="admonition example">
+<p class="admonition-title">Inventario paginado de usuarios</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$limit</span> = 50<span class="token punctuation">;</span> <span class="token variable">$offset</span> = 0
+<span class="token keyword keyword-do">do</span> <span class="token punctuation">{</span>
+    <span class="token variable">$page</span> = @<span class="token punctuation">(</span><span class="token function">Invoke-SFTPGo</span> GET <span class="token string">"users?limit=<span class="token variable">$limit</span>&amp;offset=<span class="token variable">$offset</span>&amp;order=ASC"</span><span class="token punctuation">)</span>
+    <span class="token variable">$page</span> <span class="token punctuation">|</span> <span class="token function">Select-Object</span> username<span class="token punctuation">,</span>status<span class="token punctuation">,</span>home_dir
+    <span class="token variable">$offset</span> <span class="token operator">+=</span> <span class="token variable">$page</span><span class="token punctuation">.</span>Count
+<span class="token punctuation">}</span> <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token variable">$page</span><span class="token punctuation">.</span>Count <span class="token operator">-eq</span> <span class="token variable">$limit</span><span class="token punctuation">)</span>
+</code></pre></div>
+<p>No modificar la colección mientras se pagina por desplazamiento. Para escrituras, comprobar el estado inicial, aplicar solo cambios necesarios y verificar con GET. Ante un error de red durante POST, consultar si se creó el objeto antes de repetir la petición. Un 401 requiere revisar autenticación; un 403, permisos o políticas. No reintentar automáticamente operaciones destructivas.</p>
+<h3 id="tabla-de-referencia-rápida-de-endpoints">TABLA DE REFERENCIA RÁPIDA DE ENDPOINTS </h3>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Petición relativa a <code>/api/v2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autenticarse</td>
+<td><code>GET token</code></td>
+</tr>
+<tr>
+<td>Ver estado</td>
+<td><code>GET status</code></td>
+</tr>
+<tr>
+<td>Listar usuarios</td>
+<td><code>GET users?limit=50&amp;offset=0</code></td>
+</tr>
+<tr>
+<td>Crear usuario</td>
+<td><code>POST users</code></td>
+</tr>
+<tr>
+<td>Modificar grupo</td>
+<td><code>PUT groups/{name}</code></td>
+</tr>
+<tr>
+<td>Ver carpeta</td>
+<td><code>GET folders/{name}</code></td>
+</tr>
+<tr>
+<td>Recalcular cuota</td>
+<td><code>POST quotas/users/{username}/scan</code></td>
+</tr>
+<tr>
+<td>Ver sesiones</td>
+<td><code>GET connections</code></td>
+</tr>
+<tr>
+<td>Cerrar sesión</td>
+<td><code>DELETE connections/{connectionID}</code></td>
+</tr>
+<tr>
+<td>Ver lista de admisión</td>
+<td><code>GET iplists/1</code></td>
+</tr>
+<tr>
+<td>Consultar Defender</td>
+<td><code>GET defender/hosts</code></td>
+</tr>
+<tr>
+<td>Ver administradores</td>
+<td><code>GET admins</code></td>
+</tr>
+<tr>
+<td>Revocar clave</td>
+<td><code>DELETE apikeys/{id}</code></td>
+</tr>
+<tr>
+<td>Ejecutar regla</td>
+<td><code>POST eventrules/run/{name}</code></td>
+</tr>
+<tr>
+<td>Exportar datos</td>
+<td><code>GET dumpdata</code></td>
+</tr>
+<tr>
+<td>Cerrar sesión API</td>
+<td><code>GET logout</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Código HTTP</th>
+<th>Interpretación práctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200 / 201</td>
+<td>Operación correcta / recurso creado.</td>
+</tr>
+<tr>
+<td>202</td>
+<td>Trabajo aceptado; verificar finalización.</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Parámetros o cuerpo inválidos.</td>
+</tr>
+<tr>
+<td>401 / 403</td>
+<td>Autenticación / autorización insuficiente.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Recurso o ruta no encontrados.</td>
+</tr>
+<tr>
+<td>409</td>
+<td>Conflicto de estado, por ejemplo escaneo activo.</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Límite de peticiones alcanzado.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Error interno; revisar registros.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Referencia técnica:</strong> <a href="https://github.com/drakkan/sftpgo/blob/v2.7.6/openapi/openapi.yaml">OpenAPI de SFTPGo Community v2.7.6</a>. <a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/invoke-restmethod?view=powershell-5.1">Documentación de Windows PowerShell 5.1: Invoke-RestMethod</a>. Selección orientada a las operaciones de los capítulos 3–14. Los ejemplos no se han ejecutado contra una instalación real de Windows Server.</p>
+</div>
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
