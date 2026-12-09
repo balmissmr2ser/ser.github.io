@@ -1,0 +1,847 @@
+<!DOCTYPE html><html><head>
+      <title>SER</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      @import url(https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css);
+code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}:where(html:has(>body[data-preview-theme=dark])){--pele-bg:#100f0f;--pele-fg:#cecdc3;--pele-muted:#878580;--pele-line:#cecdc3;--pele-surface:#1c1b1a;--pele-surface-alt:#282726;--pele-border:#403e3c;--pele-accent:#4385be;--pele-critical:#d14d41}@font-face{font-family:"Material Icons";font-style:normal;font-weight:400;src:local("Material Icons"),local("MaterialIcons-Regular"),url("data:application/x-font-woff;charset=utf-8;base64,d09GRgABAAAAAAfIAAsAAAAADDAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABHU1VCAAABCAAAADMAAABCsP6z7U9TLzIAAAE8AAAARAAAAFZW7kosY21hcAAAAYAAAADTAAACjtP6ytBnbHlmAAACVAAAAxgAAAQ4zRtvlGhlYWQAAAVsAAAALwAAADYRwZsnaGhlYQAABZwAAAAcAAAAJAeKAzxobXR4AAAFuAAAABIAAAA8OGQAAGxvY2EAAAXMAAAAIAAAACAG5AfwbWF4cAAABewAAAAfAAAAIAEfAERuYW1lAAAGDAAAAVcAAAKFkAhoC3Bvc3QAAAdkAAAAYgAAAK2vz7wkeJxjYGRgYOBikGPQYWB0cfMJYeBgYGGAAJAMY05meiJQDMoDyrGAaQ4gZoOIAgCKIwNPAHicY2BkPsQ4gYGVgYOpk+kMAwNDP4RmfM1gxMjBwMDEwMrMgBUEpLmmMDgwVLy4xKzzX4chhrmK4QpQmBEkBwAZygyweJzFkr0NwjAQhZ+TEP6CRUfHBEwRUWaQTICyQbpMwRCskA5RUIONxG0RnnNpKAIV4qzPku/8c353ACYAYrIjCWCuMAh2ptf0/hiL3p/gyPUWa3osqlt0L1zu9r71z8dGrJRykFoauXQd932Lj5vhG+MjxGeYI8MKETObMpslf5EyP8tg+vHun5r539PvlvXzaVhRFVQDTPEWKVQR90KhnnC5Ek67vUKN4VuFasM/ldARj43CCkCsEjpJSoVVgRyU0GVSK6wUpFFCx8lFgX0BiXpRPQB4nE2TTWjcRhTH3xttpDhxN7uxPlp3u/FK7moRPixafRijNosxSw/LUsIwNcaEHPZggo/FmEKMCKWU4kNOOftQSlhE8alnH0Ix9BqWnHooPRrTQ0+mnu2bXTu2pPdGM9LM/6c3fwECTM4gBBMYQNqxzLrZAjqYSlqu2TAHZQA0/DQJH6FtzqGDnvbt4Ggwvzw/nL8EfH8kW0fsuRqhgWXZnY7M1picaUL7Du5BHeDzMIl83dAt016wH1qmvtSMo5R6YRJHTR//FXsff/nj/tc/5K9P5d+nP22+fFK5u7v3K39SW3y+OtDKO3L85vD09PD9z5X17a2N1g4tqk01RlqX7gyoEmnsWQtVr4rtZMmukEaFBZxzefkCn11cyKMLZgshRwgTYNoLNXCBz2ja7HvZG7hDpPSNfoo5vs0knK/9hb+rNpu+8kHPgk/Ao4kK3tWtTpSEtvkA9c+wE6UaUdwieNkaHg55tBEtRiEPw1s0+FtrtTcc9two2lhMknV7PZF/cs6+uUFTmpTGbEx7sQCPSLOttHS3GRltqp7SNzVSKzl6aWnZT/CX5k6/v9N3Hh8fHBwffJVjhrC6OgH5dkIt/tPsq+d/PD5Qz7G7efzq1THFjdZVPe/N6ulQ3JnDWSE5junsFsVIiFwL/htf1S5gJ3BfOcUxfHKLnzqpFpyfZ9cX+/5WB6a+Y0pHpzkNrYNVDwMsikK+y7WuLCRg/oFHkA8VT3rDg5ZnU6ktzzINymV0m74Xd5pfIGXyFeVEQSShkzqG7TBBa2OxVRKitLXv7h3uuftXnXq7lz2tZ/WnWa9dx9dCjDhHzmuVQATlmljr9dZErUydSo2Hbi/b1vXtrOeGCk2/8s3ZlO8+ueJT8BVlw5pGw2oYccdSiHHqx0RlabHqdNR9jAETl6PreJcPBnnfpTLnOQ8C3OV8AmQGzouV1iZdeb5SSIoVc8W8/kcDtksUH5FrU6/aqBqNWcMEzxG4DAQ14qRQhi9mWU0rzepKezbjfgCwQKxVYq5ajRgpRqy45CqwkJydcEkbTkvRz8P5/2ZpDTN4nGNgZGBgAOKb6v+/xvPbfGXgZmEAgeuB2kkI+v8bFgbmKiCXg4EJJAoAPyAKhQB4nGNgZGBg1vmvwxDDwgACQJKRARXwAwAzZQHQeJxjYQCCFAYGFgbSMQAcWACdAAAAAAAAAAwALgBgAIQAmADSAQgBIgE8AVABoAHeAfwCHHicY2BkYGDgZ7BgYGMAASYg5gJCBob/YD4DAA/hAWQAeJxlkbtuwkAURMc88gApQomUJoq0TdIQzEOpUDokKCNR0BuzBiO/tF6QSJcPyHflE9Klyyekz2CuG8cr7547M3d9JQO4xjccnJ57vid2cMHqxDWc40G4Tv1JuEF+Fm6ijRfhM+oz4Ra6eBVu4wZvvMFpXLIa40PYQQefwjVc4Uu4Tv1HuEH+FW7i1mkKn6Hj3Am3sHC6wm08Ou8tpSZGe1av1PKggjSxPd8zJtSGTuinyVGa6/Uu8kxZludCmzxMEzV0B6U004k25W35fj2yNlCBSWM1paujKFWZSbfat+7G2mzc7weiu34aczzFNYGBhgfLfcV6iQP3ACkSaj349AxXSN9IT0j16JepOb01doiKbNWt1ovippz6sVYYwsXgX2rGVFIkq7Pl2PNrI6qW6eOshj0xaSq9mpNEZIWs8LZUfOouNkVXxp/d5woqebeYIf4D2J1ywQB4nG3LOw6AIBAE0B384B+PAkgEa+QwNnYmHt+EpXSal5lkSBBnoP8oCFSo0aCFRIceA0ZMmLFAYSW88rmvtMUjG3RiQ9HvpfusM6zWNmtc5H/iPewha50tOt5PS/QBx2IeSwAA") format("woff")}.admonition{box-shadow:0 2px 2px 0 rgba(0,0,0,.14),0 1px 5px 0 rgba(0,0,0,.12),0 3px 1px -2px rgba(0,0,0,.2);position:relative;margin:1.5625em 0;padding:0 1.2rem;border-left:.4rem solid rgba(68,138,255,.8);border-radius:.2rem;background-color:rgba(255,255,255,.05);overflow:auto}.admonition>p{margin-top:.8rem}.admonition>.admonition-title{margin:0 -1.2rem;padding:.8rem 1.2rem .8rem 3.6rem;border-bottom:1px solid rgba(68,138,255,.2);background-color:rgba(68,138,255,.1);font-weight:700}.admonition>.admonition-title:before{position:absolute;left:1.2rem;font-size:1.5rem;color:rgba(68,138,255,.8);content:"\E3C9"}.admonition>.admonition-title:before{font-family:Material Icons;font-style:normal;font-variant:normal;font-weight:400;line-height:2rem;text-transform:none;white-space:nowrap;speak:none;word-wrap:normal;direction:ltr}.admonition.abstract,.admonition.summary,.admonition.tldr{border-left-color:rgba(0,176,255,.8)}.admonition.abstract>.admonition-title,.admonition.summary>.admonition-title,.admonition.tldr>.admonition-title{background-color:rgba(0,176,255,.1);border-bottom-color:rgba(0,176,255,.2)}.admonition.abstract>.admonition-title:before,.admonition.summary>.admonition-title:before,.admonition.tldr>.admonition-title:before{color:#00b0ff;content:"\E8D2"}.admonition.hint,.admonition.tip{border-left-color:rgba(0,191,165,.8)}.admonition.hint>.admonition-title,.admonition.tip>.admonition-title{background-color:rgba(0,191,165,.1);border-bottom-color:rgba(0,191,165,.2)}.admonition.hint>.admonition-title:before,.admonition.tip>.admonition-title:before{color:#00bfa5;content:"\E80E"}.admonition.info,.admonition.todo{border-left-color:rgba(0,184,212,.8)}.admonition.info>.admonition-title,.admonition.todo>.admonition-title{background-color:rgba(0,184,212,.1);border-bottom-color:rgba(0,184,212,.2)}.admonition.info>.admonition-title:before,.admonition.todo>.admonition-title:before{color:#00b8d4;content:"\E88E"}.admonition.check,.admonition.done,.admonition.success{border-left-color:rgba(0,200,83,.8)}.admonition.check>.admonition-title,.admonition.done>.admonition-title,.admonition.success>.admonition-title{background-color:rgba(0,200,83,.1);border-bottom-color:rgba(0,200,83,.2)}.admonition.check>.admonition-title:before,.admonition.done>.admonition-title:before,.admonition.success>.admonition-title:before{color:#00c853;content:"\E876"}.admonition.faq,.admonition.help,.admonition.question{border-left-color:rgba(100,221,23,.8)}.admonition.faq>.admonition-title,.admonition.help>.admonition-title,.admonition.question>.admonition-title{background-color:rgba(100,221,23,.1);border-bottom-color:rgba(100,221,23,.2)}.admonition.faq>.admonition-title:before,.admonition.help>.admonition-title:before,.admonition.question>.admonition-title:before{color:#64dd17;content:"\E887"}.admonition.attention,.admonition.caution,.admonition.warning{border-left-color:rgba(255,145,0,.8)}.admonition.attention>.admonition-title,.admonition.caution>.admonition-title,.admonition.warning>.admonition-title{background-color:rgba(255,145,0,.1);border-bottom-color:rgba(255,145,0,.2)}.admonition.attention>.admonition-title:before{color:#ff9100;content:"\E417"}.admonition.caution>.admonition-title:before,.admonition.warning>.admonition-title:before{color:#ff9100;content:"\E002"}.admonition.fail,.admonition.failure,.admonition.missing{border-left-color:rgba(255,82,82,.8)}.admonition.fail>.admonition-title,.admonition.failure>.admonition-title,.admonition.missing>.admonition-title{background-color:rgba(255,82,82,.1);border-bottom-color:rgba(255,82,82,.2)}.admonition.fail>.admonition-title:before,.admonition.failure>.admonition-title:before,.admonition.missing>.admonition-title:before{color:#ff5252;content:"\E14C"}.admonition.bug,.admonition.danger,.admonition.error{border-left-color:rgba(255,23,68,.8)}.admonition.bug>.admonition-title,.admonition.danger>.admonition-title,.admonition.error>.admonition-title{background-color:rgba(255,23,68,.1);border-bottom-color:rgba(255,23,68,.2)}.admonition.danger>.admonition-title:before{color:#ff1744;content:"\E3E7"}.admonition.error>.admonition-title:before{color:#ff1744;content:"\E14C"}.admonition.bug>.admonition-title:before{color:#ff1744;content:"\E868"}.admonition.example,.admonition.snippet{border-left-color:rgba(0,184,212,.8)}.admonition.example>.admonition-title,.admonition.snippet>.admonition-title{background-color:rgba(0,184,212,.1);border-bottom-color:rgba(0,184,212,.2)}.admonition.example>.admonition-title:before,.admonition.snippet>.admonition-title:before{color:#00b8d4;content:"\E242"}.admonition.cite,.admonition.quote{border-left-color:rgba(158,158,158,.8)}.admonition.cite>.admonition-title,.admonition.quote>.admonition-title{background-color:rgba(158,158,158,.1);border-bottom-color:rgba(158,158,158,.2)}.admonition.cite>.admonition-title:before,.admonition.quote>.admonition-title:before{color:#9e9e9e;content:"\E244"}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/catamaran/v28/o-0bIpQoyXQa2RxT7-5B6Ryxs2E_6n1iPHjd5a7dvg.ttf) format('truetype');
+}
+.markdown-preview.markdown-preview {
+  font-family: Verdana, Arial, "Times New Roman", sans-serif;
+  font-size: 14px;
+}
+.markdown-preview.markdown-preview .box_bg_lightgray {
+  background-color: #f5f5f5;
+  border: 2px solid #969696;
+  padding: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .box_bg_lightgreen {
+  background-color: #f5faf5;
+  border: 2px solid #969b96;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .contenedor {
+  display: flex;
+  justify-content: center;
+  margin: 30px auto 30px auto;
+}
+.markdown-preview.markdown-preview .fondo {
+  background: url(https://ser.smr2.iesdoctorbalmis.info/assets/fondo.png);
+  background-size: cover;
+  width: 75%;
+  height: 160px;
+  border-radius: 10px;
+  position: relative;
+}
+.markdown-preview.markdown-preview .cita {
+  font-family: Arial;
+  font-style: italic;
+  font-weight: 600;
+  text-align: justify;
+  line-height: 1.5rem;
+  opacity: 0.6;
+  color: white;
+  padding: 5rem;
+  position: relative;
+  top: 50%;
+  left: 50%;
+  font-size: 1.3rem;
+  transform: translate(-50%, -50%);
+}
+.markdown-preview.markdown-preview .abre_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-left: 30px;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, -15%);
+}
+.markdown-preview.markdown-preview .cierra_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-right: 30px;
+  right: 0%;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, 55%);
+}
+.markdown-preview.markdown-preview .autor {
+  font-family: Arial;
+  color: white;
+  margin: 0px;
+  padding-left: 30px;
+  position: absolute;
+  top: 83%;
+  font-size: 1rem;
+}
+.markdown-preview.markdown-preview .flotante {
+  display: flex;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: center;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview .flotante_izq {
+  margin-right: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: auto;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: auto;
+  }
+}
+.markdown-preview.markdown-preview .galeria_imagenes {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview table {
+  table-layout: auto !important;
+  width: fit-content !important;
+  max-width: none !important;
+  border-collapse: collapse !important;
+  text-indent: 0cm !important;
+  text-align: left !important;
+}
+.markdown-preview.markdown-preview .style-normal {
+  text-indent: 0.5cm;
+  text-align: justify;
+}
+.markdown-preview.markdown-preview .style-example {
+  text-indent: 0cm;
+  text-align: justify;
+  font-size: small;
+}
+.markdown-preview.markdown-preview .style-note {
+  text-align: justify;
+  font-size: x-small;
+}
+.markdown-preview.markdown-preview .style-title {
+  text-indent: 0cm;
+  text-align: center;
+}
+.markdown-preview.markdown-preview .style-list {
+  text-indent: 0cm;
+  text-align: justify;
+}
+.markdown-preview.markdown-preview .style-table-content table {
+  background-color: #f0f9ff !important;
+  border-style: none !important;
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+.markdown-preview.markdown-preview .style-table-content th,
+.markdown-preview.markdown-preview .style-table-content td {
+  border-style: none !important;
+  vertical-align: top !important;
+}
+.markdown-preview.markdown-preview .style-table-content th:first-child,
+.markdown-preview.markdown-preview .style-table-content td:first-child {
+  width: 200px !important;
+}
+.markdown-preview.markdown-preview .md-toc {
+  background-color: rgba(173, 216, 230, 0.4) !important;
+}
+.markdown-preview.markdown-preview pre,
+.markdown-preview.markdown-preview code {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+  white-space: pre-wrap;
+}
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<div class="style-title">
+<p><img src="../../../assets/img-BalmisHeader.png" alt="BALMIS"></p>
+<h1 id="administración-avanzada-con-microsoftwebadministration">ADMINISTRACIÓN AVANZADA CON MICROSOFT.WEB.ADMINISTRATION </h1>
+</div>
+<p>📙<a href="./t01.web.windows.anexo3.pdf">Descargar PDF</a><br>
+</p><div class="md-toc">
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="0">
+  <a href="#administración-avanzada-con-microsoftwebadministration" class="md-toc-link">ADMINISTRACIÓN AVANZADA CON MICROSOFT.WEB.ADMINISTRATION</a>
+</summary>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#anexo-iii-administración-avanzada-mediante-microsoftwebadministration" class="md-toc-link">ANEXO III. ADMINISTRACIÓN AVANZADA MEDIANTE MICROSOFT.WEB.ADMINISTRATION</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#introducción-a-la-biblioteca-net" class="md-toc-link">INTRODUCCIÓN A LA BIBLIOTECA .NET</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#la-clase-servermanager" class="md-toc-link">LA CLASE SERVERMANAGER</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#la-colección-sites" class="md-toc-link">LA COLECCIÓN SITES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#las-clases-site-y-binding" class="md-toc-link">LAS CLASES SITE Y BINDING</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#las-clases-application-y-virtualdirectory" class="md-toc-link">LAS CLASES APPLICATION Y VIRTUALDIRECTORY</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#la-clase-applicationpool" class="md-toc-link">LA CLASE APPLICATIONPOOL</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#acceso-a-la-configuración-global" class="md-toc-link">ACCESO A LA CONFIGURACIÓN GLOBAL</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#acceso-a-la-configuración-de-aplicaciones" class="md-toc-link">ACCESO A LA CONFIGURACIÓN DE APLICACIONES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#secciones-elementos-atributos-y-colecciones" class="md-toc-link">SECCIONES, ELEMENTOS, ATRIBUTOS Y COLECCIONES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#persistencia-de-cambios-mediante-commitchanges" class="md-toc-link">PERSISTENCIA DE CAMBIOS MEDIANTE COMMITCHANGES()</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#administración-del-ciclo-de-vida-de-los-objetos-de-configuración" class="md-toc-link">ADMINISTRACIÓN DEL CICLO DE VIDA DE LOS OBJETOS DE CONFIGURACIÓN</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#funciones-reutilizables-de-powershell" class="md-toc-link">FUNCIONES REUTILIZABLES DE POWERSHELL</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#tratamiento-de-excepciones" class="md-toc-link">TRATAMIENTO DE EXCEPCIONES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#tabla-de-referencia-de-clases-métodos-y-propiedades" class="md-toc-link">TABLA DE REFERENCIA DE CLASES, MÉTODOS Y PROPIEDADES</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#referencias-técnicas" class="md-toc-link">REFERENCIAS TÉCNICAS</a>
+</div>
+</details>
+</details>
+</div>
+<div style="page-break-after:always;"></div>
+<h2 id="anexo-iii-administración-avanzada-mediante-microsoftwebadministration">ANEXO III. ADMINISTRACIÓN AVANZADA MEDIANTE MICROSOFT.WEB.ADMINISTRATION </h2>
+<p>Este anexo complementa la referencia de cmdlets y de secciones de configuración de los anexos I y II. Se trabaja con IIS 10.0 en Windows Server 2019 Core, desde Windows PowerShell 5.1 con privilegios administrativos. Se mantiene IISAdministration como módulo de referencia. Los ejemplos de consulta utilizan los sitios empresa y centro; para las modificaciones se propone un sitio independiente llamado ra5-api, que no debe confundirse con los sitios de producción. No se modifica la configuración IP del equipo (172.16.1.5).</p>
+<h3 id="introducción-a-la-biblioteca-net">INTRODUCCIÓN A LA BIBLIOTECA .NET </h3>
+<p>Microsoft.Web.Administration (MWA) es una API administrada que representa los componentes de IIS mediante objetos .NET. Permite consultar su configuración, modificarla y controlar el estado de sitios y grupos de aplicaciones. No es una API REST ni requiere un servicio HTTP de administración. PowerShell puede utilizar sus propiedades y métodos directamente, sin compilar un programa en C#.</p>
+<table>
+<thead>
+<tr>
+<th>Mecanismo</th>
+<th>Uso recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IISAdministration</td>
+<td>Operaciones habituales mediante cmdlets.</td>
+</tr>
+<tr>
+<td>Get-IISServerManager</td>
+<td>Acceso al modelo de objetos de MWA desde el módulo.</td>
+</tr>
+<tr>
+<td>Instancia propia de ServerManager</td>
+<td>Scripts con control explícito del ciclo de vida.</td>
+</tr>
+<tr>
+<td>appcmd.exe</td>
+<td>Consultas auxiliares y copias de configuración.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Exploración de la API instalada</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token function">Import-Module</span> IISAdministration <span class="token operator">-</span>ErrorAction Stop
+<span class="token variable">$sm</span> = <span class="token function">Get-IISServerManager</span>
+<span class="token variable">$sm</span><span class="token punctuation">.</span>GetType<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>FullName
+<span class="token variable">$sm</span> <span class="token punctuation">|</span> <span class="token function">Get-Member</span>
+<span class="token variable">$sm</span><span class="token punctuation">.</span>GetType<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Assembly<span class="token punctuation">.</span>Location
+</code></pre></div>
+<p>Get-Member permite descubrir los miembros realmente disponibles en la versión instalada. No confundir las propiedades de PowerShell que adaptan un objeto con los nombres de los atributos XML del esquema IIS.</p>
+<h3 id="la-clase-servermanager">LA CLASE SERVERMANAGER </h3>
+<p>ServerManager constituye el punto de entrada. A través de una instancia se accede a los sitios, grupos de aplicaciones, procesos de trabajo y almacenes de configuración. La instancia representa una vista de configuración que puede quedar desactualizada si otro administrador modifica IIS.</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$sm</span> = <span class="token function">Get-IISServerManager</span>
+<span class="token variable">$sm</span><span class="token punctuation">.</span>Sites <span class="token punctuation">|</span> <span class="token function">Select-Object</span> Name<span class="token punctuation">,</span> Id<span class="token punctuation">,</span> State
+<span class="token variable">$sm</span><span class="token punctuation">.</span>ApplicationPools <span class="token punctuation">|</span> <span class="token function">Select-Object</span> Name<span class="token punctuation">,</span> State
+<span class="token variable">$sm</span><span class="token punctuation">.</span>WorkerProcesses <span class="token punctuation">|</span> <span class="token function">Select-Object</span> ProcessId<span class="token punctuation">,</span> AppPoolName
+</code></pre><p>El módulo mantiene su propia referencia a ServerManager. Cuando se requiera actualizarla tras cambios externos, se utiliza Reset-IISServerManager (si está disponible) y se obtienen de nuevo los objetos dependientes. No se debe ejecutar Reset-IISServerManager con modificaciones pendientes que se deseen conservar.</p>
+<p>También se puede crear una instancia propia después de importar el módulo. En ese caso el script será responsable de liberarla.</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$mgr</span> = <span class="token function">New-Object</span> Microsoft<span class="token punctuation">.</span>Web<span class="token punctuation">.</span>Administration<span class="token punctuation">.</span>ServerManager
+<span class="token keyword keyword-try">try</span> <span class="token punctuation">{</span>
+    <span class="token variable">$mgr</span><span class="token punctuation">.</span>Sites <span class="token punctuation">|</span> <span class="token function">Select-Object</span> Name<span class="token punctuation">,</span> State
+<span class="token punctuation">}</span> <span class="token keyword keyword-finally">finally</span> <span class="token punctuation">{</span>
+    <span class="token variable">$mgr</span><span class="token punctuation">.</span>Dispose<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span>
+</code></pre><p>En los ejemplos siguientes se utiliza la variable $sm para la instancia gestionada por el módulo, salvo cuando se indique expresamente una instancia propia.</p>
+<h3 id="la-colección-sites">LA COLECCIÓN SITES </h3>
+<p>Cada elemento de Sites representa un sitio identificado por nombre e ID. El nombre es la clave administrativa y el ID se utiliza, entre otras cosas, para identificar sus registros. La colección permite consultar, agregar y eliminar objetos Site.</p>
+<div class="admonition example">
+<p class="admonition-title">Preparación de un sitio de ensayo</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token function">Import-Module</span> IISAdministration
+<span class="token variable">$path</span> = <span class="token string">'C:\Web\ra5-api'</span>
+<span class="token function">New-Item</span> <span class="token operator">-</span>ItemType Directory <span class="token operator">-</span>Path <span class="token variable">$path</span> <span class="token operator">-</span>Force <span class="token punctuation">|</span> <span class="token function">Out-Null</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">-not</span> <span class="token punctuation">(</span><span class="token function">Test-Path</span> <span class="token string">"<span class="token variable">$path</span>\index.html"</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token string">'&lt;h1&gt;Prueba MWA&lt;/h1&gt;'</span> <span class="token punctuation">|</span> <span class="token function">Set-Content</span> `
+        <span class="token string">"<span class="token variable">$path</span>\index.html"</span> <span class="token operator">-</span>Encoding UTF8
+<span class="token punctuation">}</span>
+<span class="token function">Reset-IISServerManager</span>
+<span class="token variable">$sm</span> = <span class="token function">Get-IISServerManager</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token variable">$sm</span><span class="token punctuation">.</span>Sites<span class="token punctuation">[</span><span class="token string">'ra5-api'</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword keyword-throw">throw</span> <span class="token string">'El sitio ya existe'</span> <span class="token punctuation">}</span>
+<span class="token variable">$binding</span> = <span class="token string">'127.0.0.1:8092:'</span>
+<span class="token variable">$conflicts</span> = @<span class="token punctuation">(</span><span class="token variable">$sm</span><span class="token punctuation">.</span>Sites <span class="token punctuation">|</span> <span class="token function">ForEach-Object</span> <span class="token punctuation">{</span>
+    <span class="token variable">$_</span><span class="token punctuation">.</span>Bindings <span class="token punctuation">|</span> <span class="token function">Where-Object</span> <span class="token punctuation">{</span>
+        <span class="token variable">$_</span><span class="token punctuation">.</span>Protocol <span class="token operator">-eq</span> <span class="token string">'http'</span> <span class="token operator">-and</span>
+        <span class="token variable">$_</span><span class="token punctuation">.</span>BindingInformation <span class="token operator">-match</span> <span class="token string">':8092:'</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token variable">$conflicts</span><span class="token punctuation">.</span>Count<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword keyword-throw">throw</span> <span class="token string">'Puerto 8092 ocupado en IIS'</span> <span class="token punctuation">}</span>
+<span class="token variable">$site</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>Sites<span class="token punctuation">.</span>Add<span class="token punctuation">(</span><span class="token string">'ra5-api'</span><span class="token punctuation">,</span><span class="token string">'http'</span><span class="token punctuation">,</span><span class="token variable">$binding</span><span class="token punctuation">,</span><span class="token variable">$path</span><span class="token punctuation">)</span>
+<span class="token variable">$site</span><span class="token punctuation">.</span>ServerAutoStart = <span class="token boolean">$false</span>
+<span class="token variable">$sm</span><span class="token punctuation">.</span>CommitChanges<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre></div>
+<p>El puerto 8092 y la escucha en loopback se eligen para una práctica local sin exponer un sitio HTTP adicional a la red. Comprobar también posibles escuchas de otros servicios con Get-NetTCPConnection antes de iniciar el sitio. El método Add no crea el directorio físico. Se asignará un pool dedicado en el apartado siguiente sobre grupos de aplicaciones antes de iniciar las pruebas.</p>
+<h3 id="las-clases-site-y-binding">LAS CLASES SITE Y BINDING </h3>
+<p>Site contiene propiedades de configuración, colecciones y métodos de control. Binding describe una asociación entre protocolo, dirección, puerto y nombre de host. El nombre de host de un binding HTTP no equivale por sí mismo a un registro DNS.</p>
+<table>
+<thead>
+<tr>
+<th>Miembro</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="http://Site.Id">Site.Id</a></td>
+<td>Identificador del sitio.</td>
+</tr>
+<tr>
+<td>Site.Applications</td>
+<td>Colección de aplicaciones.</td>
+</tr>
+<tr>
+<td>Site.Bindings</td>
+<td>Colección de enlaces.</td>
+</tr>
+<tr>
+<td>Site.Limits</td>
+<td>Límites de conexiones y ancho de banda.</td>
+</tr>
+<tr>
+<td>Site.State</td>
+<td>Estado de ejecución.</td>
+</tr>
+<tr>
+<td>Site.Start(), Stop()</td>
+<td>Control del estado del sitio.</td>
+</tr>
+<tr>
+<td>Binding.Protocol</td>
+<td>Protocolo del enlace.</td>
+</tr>
+<tr>
+<td>Binding.BindingInformation</td>
+<td>IP:puerto:host.</td>
+</tr>
+<tr>
+<td>Binding.CertificateHash</td>
+<td>Huella del certificado HTTPS en bytes.</td>
+</tr>
+<tr>
+<td>Binding.CertificateStoreName</td>
+<td>Nombre del almacén de certificados.</td>
+</tr>
+<tr>
+<td>Binding.SslFlags</td>
+<td>Opciones TLS del enlace, incluido SNI.</td>
+</tr>
+</tbody>
+</table>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$site</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>Sites<span class="token punctuation">[</span><span class="token string">'empresa'</span><span class="token punctuation">]</span>
+<span class="token variable">$site</span><span class="token punctuation">.</span>Bindings <span class="token punctuation">|</span> <span class="token function">Select-Object</span> Protocol<span class="token punctuation">,</span> BindingInformation<span class="token punctuation">,</span>
+    SslFlags<span class="token punctuation">,</span> CertificateStoreName
+</code></pre><p>Para modificar un binding se debe seleccionar el objeto por protocolo e información de enlace, no por posición. La eliminación de un binding HTTPS requiere especial cuidado con las asociaciones de certificados y con otros sitios que compartan el mismo endpoint TLS. Se recomienda el procedimiento del capítulo 8 y una comprobación posterior mediante netsh http show sslcert.</p>
+<div class="admonition example">
+<p class="admonition-title">Añadir un binding HTTP local de prueba</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$site</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>Sites<span class="token punctuation">[</span><span class="token string">'ra5-api'</span><span class="token punctuation">]</span>
+<span class="token variable">$info</span> = <span class="token string">'127.0.0.1:8092:api.ra5.test'</span>
+<span class="token variable">$b</span> = <span class="token variable">$site</span><span class="token punctuation">.</span>Bindings <span class="token punctuation">|</span> <span class="token function">Where-Object</span> <span class="token punctuation">{</span>
+    <span class="token variable">$_</span><span class="token punctuation">.</span>Protocol <span class="token operator">-eq</span> <span class="token string">'http'</span> <span class="token operator">-and</span>
+    <span class="token variable">$_</span><span class="token punctuation">.</span>BindingInformation <span class="token operator">-eq</span> <span class="token variable">$info</span>
+<span class="token punctuation">}</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">-not</span> <span class="token variable">$b</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token variable">$null</span> = <span class="token variable">$site</span><span class="token punctuation">.</span>Bindings<span class="token punctuation">.</span>Add<span class="token punctuation">(</span><span class="token variable">$info</span><span class="token punctuation">,</span> <span class="token string">'http'</span><span class="token punctuation">)</span>
+    <span class="token variable">$sm</span><span class="token punctuation">.</span>CommitChanges<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>El binding sin nombre de host del sitio de ensayo sigue presente. Ambos pertenecen al mismo sitio; este ejemplo no pretende discriminar entre sitios diferentes. El valor de SNI de los bindings HTTPS existentes no se modifica.</p>
+<h3 id="las-clases-application-y-virtualdirectory">LAS CLASES APPLICATION Y VIRTUALDIRECTORY </h3>
+<p>Un sitio contiene una aplicación raíz (/), que a su vez contiene un directorio virtual raíz (/). Una aplicación adicional puede utilizar otro grupo de aplicaciones. Un directorio virtual introduce una correspondencia entre una ruta URL y una ruta física sin constituir necesariamente una aplicación independiente.</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$site</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>Sites<span class="token punctuation">[</span><span class="token string">'empresa'</span><span class="token punctuation">]</span>
+<span class="token keyword keyword-foreach">foreach</span> <span class="token punctuation">(</span><span class="token variable">$app</span> in <span class="token variable">$site</span><span class="token punctuation">.</span>Applications<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-foreach">foreach</span> <span class="token punctuation">(</span><span class="token variable">$vd</span> in <span class="token variable">$app</span><span class="token punctuation">.</span>VirtualDirectories<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token namespace">[pscustomobject]</span>@<span class="token punctuation">{</span>
+            Sitio = <span class="token variable">$site</span><span class="token punctuation">.</span>Name
+            Aplicacion = <span class="token variable">$app</span><span class="token punctuation">.</span>Path
+            Pool = <span class="token variable">$app</span><span class="token punctuation">.</span>ApplicationPoolName
+            RutaVirtual = <span class="token variable">$vd</span><span class="token punctuation">.</span>Path
+            RutaFisica = <span class="token variable">$vd</span><span class="token punctuation">.</span>PhysicalPath
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><div class="admonition example">
+<p class="admonition-title">Creación de un directorio virtual</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$root</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>Sites<span class="token punctuation">[</span><span class="token string">'ra5-api'</span><span class="token punctuation">]</span><span class="token punctuation">.</span>Applications<span class="token punctuation">[</span><span class="token string">'/'</span><span class="token punctuation">]</span>
+<span class="token variable">$dir</span> = <span class="token string">'C:\Web\ra5-api-materiales'</span>
+<span class="token function">New-Item</span> <span class="token operator">-</span>ItemType Directory <span class="token operator">-</span>Path <span class="token variable">$dir</span> <span class="token operator">-</span>Force <span class="token punctuation">|</span> <span class="token function">Out-Null</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">-not</span> <span class="token variable">$root</span><span class="token punctuation">.</span>VirtualDirectories<span class="token punctuation">[</span><span class="token string">'/materiales'</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token variable">$null</span> = <span class="token variable">$root</span><span class="token punctuation">.</span>VirtualDirectories<span class="token punctuation">.</span>Add<span class="token punctuation">(</span><span class="token string">'/materiales'</span><span class="token punctuation">,</span> <span class="token variable">$dir</span><span class="token punctuation">)</span>
+    <span class="token variable">$sm</span><span class="token punctuation">.</span>CommitChanges<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>La ruta /materiales se interpreta respecto de la aplicación raíz. Para crear una aplicación independiente se utilizaría $site.Applications.Add('/app', rutaFisica) y se asignaría su ApplicationPoolName. No se debe crear simultáneamente una aplicación y un directorio virtual con la misma ruta dentro del mismo ámbito. Los permisos NTFS del directorio de destino se configuran aparte.</p>
+<h3 id="la-clase-applicationpool">LA CLASE APPLICATIONPOOL </h3>
+<p>Los grupos de aplicaciones determinan el entorno de ejecución de los procesos de trabajo. ApplicationPool expone propiedades de configuración, como ManagedRuntimeVersion, ManagedPipelineMode, ProcessModel, Recycling y QueueLength. El estado operativo se controla mediante Start(), Stop() y Recycle().</p>
+<div class="admonition example">
+<p class="admonition-title">Configuración de un grupo independiente</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$pool</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>ApplicationPools<span class="token punctuation">[</span><span class="token string">'ra5ApiPool'</span><span class="token punctuation">]</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">-not</span> <span class="token variable">$pool</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token variable">$pool</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>ApplicationPools<span class="token punctuation">.</span>Add<span class="token punctuation">(</span><span class="token string">'ra5ApiPool'</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span>
+<span class="token variable">$pool</span><span class="token punctuation">.</span>ManagedRuntimeVersion = <span class="token string">''</span>
+<span class="token variable">$pool</span><span class="token punctuation">.</span>ManagedPipelineMode = <span class="token string">'Integrated'</span>
+<span class="token variable">$pool</span><span class="token punctuation">.</span>ProcessModel<span class="token punctuation">.</span>IdentityType = <span class="token string">'ApplicationPoolIdentity'</span>
+<span class="token variable">$pool</span><span class="token punctuation">.</span>ProcessModel<span class="token punctuation">.</span>IdleTimeout = <span class="token namespace">[TimeSpan]</span>::FromMinutes<span class="token punctuation">(</span>20<span class="token punctuation">)</span>
+<span class="token variable">$pool</span><span class="token punctuation">.</span>QueueLength = 500
+<span class="token variable">$sm</span><span class="token punctuation">.</span>Sites<span class="token punctuation">[</span><span class="token string">'ra5-api'</span><span class="token punctuation">]</span><span class="token punctuation">.</span>Applications<span class="token punctuation">[</span><span class="token string">'/'</span><span class="token punctuation">]</span><span class="token punctuation">.</span>ApplicationPoolName = `
+    <span class="token string">'ra5ApiPool'</span>
+<span class="token variable">$sm</span><span class="token punctuation">.</span>CommitChanges<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre></div>
+<p>La cadena vacía indica que no se selecciona una versión del CLR de .NET Framework para el pool. Los valores de cola y tiempo de inactividad son didácticos. Después de confirmar los cambios, la cuenta virtual del pool se puede utilizar en ACL. En este sitio público local se configura además la autenticación anónima para utilizar la identidad del pool.</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$cfg</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>GetApplicationHostConfiguration<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token variable">$anon</span> = <span class="token variable">$cfg</span><span class="token punctuation">.</span>GetSection<span class="token punctuation">(</span>
+    <span class="token string">'system.webServer/security/authentication/anonymousAuthentication'</span><span class="token punctuation">,</span>
+    <span class="token string">'ra5-api'</span><span class="token punctuation">)</span>
+<span class="token variable">$anon</span><span class="token punctuation">[</span><span class="token string">'enabled'</span><span class="token punctuation">]</span> = <span class="token boolean">$true</span>
+<span class="token variable">$anon</span><span class="token punctuation">[</span><span class="token string">'userName'</span><span class="token punctuation">]</span> = <span class="token string">''</span>
+<span class="token variable">$anon</span><span class="token punctuation">[</span><span class="token string">'password'</span><span class="token punctuation">]</span> = <span class="token string">''</span>
+<span class="token variable">$sm</span><span class="token punctuation">.</span>CommitChanges<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-foreach">foreach</span> <span class="token punctuation">(</span><span class="token variable">$dir</span> in <span class="token string">'C:\Web\ra5-api'</span><span class="token punctuation">,</span><span class="token string">'C:\Web\ra5-api-materiales'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    icacls<span class="token punctuation">.</span>exe <span class="token variable">$dir</span> <span class="token operator">/</span>grant <span class="token string">'IIS AppPool\ra5ApiPool:(OI)(CI)(RX)'</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token variable">$LASTEXITCODE</span> <span class="token operator">-ne</span> 0<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword keyword-throw">throw</span> <span class="token string">'Error de permisos NTFS'</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token variable">$sm</span><span class="token punctuation">.</span>ApplicationPools<span class="token punctuation">[</span><span class="token string">'ra5ApiPool'</span><span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">Start</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token variable">$sm</span><span class="token punctuation">.</span>Sites<span class="token punctuation">[</span><span class="token string">'ra5-api'</span><span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">Start</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token function">Invoke-WebRequest</span> <span class="token string">'http://127.0.0.1:8092/'</span> <span class="token operator">-</span>UseBasicParsing
+</code></pre><p>La concesión de lectura y ejecución no elimina otras ACL heredadas. Para demostrar aislamiento de seguridad, revisar los permisos efectivos y aplicar las medidas del capítulo 5. Se espera HTTP 200 si el componente Default Document está instalado, index.html está habilitado y no existen restricciones heredadas incompatibles.</p>
+<h3 id="acceso-a-la-configuración-global">ACCESO A LA CONFIGURACIÓN GLOBAL </h3>
+<p>GetApplicationHostConfiguration() devuelve el almacén administrativo global. GetSection() permite seleccionar una sección mediante su ruta de esquema. No todas las secciones existen en todos los servidores: dependen de los componentes instalados. Las modificaciones globales pueden afectar a todos los sitios que hereden la sección.</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$cfg</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>GetApplicationHostConfiguration<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token variable">$sec</span> = <span class="token variable">$cfg</span><span class="token punctuation">.</span>GetSection<span class="token punctuation">(</span><span class="token string">'system.webServer/defaultDocument'</span><span class="token punctuation">)</span>
+<span class="token variable">$sec</span><span class="token punctuation">[</span><span class="token string">'enabled'</span><span class="token punctuation">]</span>
+<span class="token variable">$sec</span><span class="token punctuation">.</span>GetCollection<span class="token punctuation">(</span><span class="token string">'files'</span><span class="token punctuation">)</span> <span class="token punctuation">|</span> <span class="token function">ForEach-Object</span> <span class="token punctuation">{</span> <span class="token variable">$_</span><span class="token punctuation">[</span><span class="token string">'value'</span><span class="token punctuation">]</span> <span class="token punctuation">}</span>
+</code></pre><p>Una sobrecarga de GetSection permite especificar una ubicación. Así se puede configurar una sección en applicationHost.config para un sitio o aplicación concretos, utilizando un elemento location cuando corresponda.</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$sec</span> = <span class="token variable">$cfg</span><span class="token punctuation">.</span>GetSection<span class="token punctuation">(</span><span class="token string">'system.webServer/defaultDocument'</span><span class="token punctuation">,</span><span class="token string">'ra5-api'</span><span class="token punctuation">)</span>
+<span class="token variable">$sec</span><span class="token punctuation">[</span><span class="token string">'enabled'</span><span class="token punctuation">]</span> = <span class="token boolean">$true</span>
+<span class="token variable">$sm</span><span class="token punctuation">.</span>CommitChanges<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre><p>Antes de aplicar una configuración global, determinar si realmente interesa modificar todos los sitios. No desbloquear secciones globalmente para resolver de manera indiscriminada errores de delegación.</p>
+<h3 id="acceso-a-la-configuración-de-aplicaciones">ACCESO A LA CONFIGURACIÓN DE APLICACIONES </h3>
+<p>GetWebConfiguration(sitio, ruta) permite obtener la configuración web correspondiente a un ámbito de aplicación o ruta virtual. La configuración efectiva puede incluir valores heredados. Los cambios se guardan en el ámbito de configuración que corresponda; una sección bloqueada o un archivo no escribible puede impedirlos. Cuando se quiere conservar centralizada la configuración administrativa, se prefiere GetApplicationHostConfiguration().GetSection(ruta, ubicación).</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$web</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>GetWebConfiguration<span class="token punctuation">(</span><span class="token string">'empresa'</span><span class="token punctuation">,</span><span class="token string">'/php'</span><span class="token punctuation">)</span>
+<span class="token variable">$sec</span> = <span class="token variable">$web</span><span class="token punctuation">.</span>GetSection<span class="token punctuation">(</span><span class="token string">'system.webServer/handlers'</span><span class="token punctuation">)</span>
+<span class="token variable">$sec</span><span class="token punctuation">.</span>GetCollection<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">|</span> <span class="token function">ForEach-Object</span> <span class="token punctuation">{</span>
+    <span class="token namespace">[pscustomobject]</span>@<span class="token punctuation">{</span>
+        Nombre = <span class="token variable">$_</span><span class="token punctuation">[</span><span class="token string">'name'</span><span class="token punctuation">]</span>
+        Patron = <span class="token variable">$_</span><span class="token punctuation">[</span><span class="token string">'path'</span><span class="token punctuation">]</span>
+        Modulos = <span class="token variable">$_</span><span class="token punctuation">[</span><span class="token string">'modules'</span><span class="token punctuation">]</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Este ejemplo presupone creada la aplicación /php del capítulo 7. La colección muestra los handlers efectivos, incluidos los heredados. Para distinguir la configuración local de la heredada se pueden inspeccionar las propiedades de los elementos y los XML correspondientes. No modificar una asignación de controlador solo porque aparezca en la colección efectiva.</p>
+<h3 id="secciones-elementos-atributos-y-colecciones">SECCIONES, ELEMENTOS, ATRIBUTOS Y COLECCIONES </h3>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuration</td>
+<td>Representa un almacén y ámbito de configuración.</td>
+</tr>
+<tr>
+<td>ConfigurationSection</td>
+<td>Unidad de configuración definida en el esquema.</td>
+</tr>
+<tr>
+<td>ConfigurationElement</td>
+<td>Elemento estructurado con atributos e hijos.</td>
+</tr>
+<tr>
+<td>ConfigurationAttribute</td>
+<td>Valor y metadatos de un atributo.</td>
+</tr>
+<tr>
+<td>ConfigurationElementCollection</td>
+<td>Colección de elementos con claves de esquema.</td>
+</tr>
+</tbody>
+</table>
+<p>Los atributos pueden consultarse con el indexador ['nombre'] o mediante GetAttributeValue(). GetChildElement() accede a un hijo; GetCollection() accede a una colección. Para agregar una entrada se utiliza CreateElement(), se establecen los atributos requeridos y después se llama a Add(). La creación del elemento por sí sola no lo incorpora a la colección.</p>
+<div class="admonition example">
+<p class="admonition-title">Configuración de una cabecera de respuesta</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$cfg</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>GetApplicationHostConfiguration<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token variable">$sec</span> = <span class="token variable">$cfg</span><span class="token punctuation">.</span>GetSection<span class="token punctuation">(</span><span class="token string">'system.webServer/httpProtocol'</span><span class="token punctuation">,</span><span class="token string">'ra5-api'</span><span class="token punctuation">)</span>
+<span class="token variable">$headers</span> = <span class="token variable">$sec</span><span class="token punctuation">.</span>GetCollection<span class="token punctuation">(</span><span class="token string">'customHeaders'</span><span class="token punctuation">)</span>
+<span class="token variable">$entry</span> = <span class="token variable">$headers</span> <span class="token punctuation">|</span> <span class="token function">Where-Object</span> <span class="token punctuation">{</span> <span class="token variable">$_</span><span class="token punctuation">[</span><span class="token string">'name'</span><span class="token punctuation">]</span> <span class="token operator">-eq</span> <span class="token string">'X-RA5'</span> <span class="token punctuation">}</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">-not</span> <span class="token variable">$entry</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token variable">$entry</span> = <span class="token variable">$headers</span><span class="token punctuation">.</span>CreateElement<span class="token punctuation">(</span><span class="token string">'add'</span><span class="token punctuation">)</span>
+    <span class="token variable">$entry</span><span class="token punctuation">[</span><span class="token string">'name'</span><span class="token punctuation">]</span> = <span class="token string">'X-RA5'</span>
+    <span class="token variable">$entry</span><span class="token punctuation">[</span><span class="token string">'value'</span><span class="token punctuation">]</span> = <span class="token string">'MWA'</span>
+    <span class="token variable">$headers</span><span class="token punctuation">.</span>Add<span class="token punctuation">(</span><span class="token variable">$entry</span><span class="token punctuation">)</span>
+    <span class="token variable">$sm</span><span class="token punctuation">.</span>CommitChanges<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span>
+curl<span class="token punctuation">.</span>exe <span class="token operator">-</span>I http:<span class="token operator">/</span><span class="token operator">/</span>127<span class="token punctuation">.</span>0<span class="token punctuation">.</span>0<span class="token punctuation">.</span>1:8092/
+</code></pre></div>
+<p>Se espera encontrar X-RA5: MWA. Si existiera una cabecera con ese nombre y distinto valor, el ejemplo no la modifica deliberadamente. Evitar claves duplicadas y comprobar si una entrada procede de un ámbito superior. No utilizar Clear() en colecciones de módulos, handlers o reglas de seguridad sin analizar qué entradas heredadas se perderían.</p>
+<h3 id="persistencia-de-cambios-mediante-commitchanges">PERSISTENCIA DE CAMBIOS MEDIANTE COMMITCHANGES() </h3>
+<p>Las modificaciones del modelo de configuración no se escriben de forma definitiva hasta invocar CommitChanges() en la instancia que las contiene. Es posible preparar varios cambios relacionados y confirmarlos juntos. No equivale a una transacción de base de datos con garantías generales de reversión: otras operaciones, como crear carpetas, cambiar ACL, instalar certificados o iniciar servicios, tienen su propio ciclo de vida.</p>
+<div class="admonition example">
+<p class="admonition-title">Copia previa y confirmación de cambios</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$appcmd</span> = <span class="token string">"<span class="token variable">$env</span>:windir\System32\inetsrv\appcmd.exe"</span>
+<span class="token variable">$backup</span> = <span class="token string">'RA5-MWA-'</span> <span class="token operator">+</span> <span class="token punctuation">(</span><span class="token function">Get-Date</span> <span class="token operator">-</span>Format <span class="token string">'yyyyMMdd-HHmmss'</span><span class="token punctuation">)</span>
+&amp; <span class="token variable">$appcmd</span> add backup <span class="token variable">$backup</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token variable">$LASTEXITCODE</span> <span class="token operator">-ne</span> 0<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword keyword-throw">throw</span> <span class="token string">'Copia no realizada'</span> <span class="token punctuation">}</span>
+<span class="token function">Reset-IISServerManager</span>
+<span class="token variable">$sm</span> = <span class="token function">Get-IISServerManager</span>
+<span class="token variable">$site</span> = <span class="token variable">$sm</span><span class="token punctuation">.</span>Sites<span class="token punctuation">[</span><span class="token string">'ra5-api'</span><span class="token punctuation">]</span>
+<span class="token variable">$site</span><span class="token punctuation">.</span>Limits<span class="token punctuation">.</span>MaxConnections = 50
+<span class="token variable">$site</span><span class="token punctuation">.</span>Limits<span class="token punctuation">.</span>ConnectionTimeout = <span class="token namespace">[TimeSpan]</span>::FromSeconds<span class="token punctuation">(</span>60<span class="token punctuation">)</span>
+<span class="token variable">$sm</span><span class="token punctuation">.</span>CommitChanges<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token function">Reset-IISServerManager</span>
+<span class="token punctuation">(</span><span class="token function">Get-IISServerManager</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Sites<span class="token punctuation">[</span><span class="token string">'ra5-api'</span><span class="token punctuation">]</span><span class="token punctuation">.</span>Limits <span class="token punctuation">|</span>
+    <span class="token function">Select-Object</span> MaxConnections<span class="token punctuation">,</span> ConnectionTimeout
+</code></pre></div>
+<p>Una copia de appcmd protege la configuración de IIS, pero no sustituye una copia de contenidos, ACL, certificados ni dependencias. La restauración afecta globalmente a la configuración; seguir el procedimiento del capítulo 11 y realizarla solo cuando sea apropiado. Los métodos Start(), Stop() y Recycle() controlan el estado operativo y no requieren una confirmación de configuración posterior por ese motivo.</p>
+<h3 id="administración-del-ciclo-de-vida-de-los-objetos-de-configuración">ADMINISTRACIÓN DEL CICLO DE VIDA DE LOS OBJETOS DE CONFIGURACIÓN </h3>
+<p>No conviene conservar referencias a sitios o secciones durante toda una sesión si otros administradores o herramientas realizan cambios. Después de Reset-IISServerManager hay que volver a obtener la instancia y sus objetos hijos. Para scripts independientes se recomienda crear un ServerManager propio, usar try/finally y llamar a Dispose() al terminar.</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Actuación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consulta breve desde consola</td>
+<td>Obtener la instancia mediante el módulo.</td>
+</tr>
+<tr>
+<td>Cambio externo al módulo</td>
+<td>Actualizar la vista y recuperar objetos nuevos.</td>
+</tr>
+<tr>
+<td>Cambios pendientes</td>
+<td>Confirmar conscientemente o abandonar la vista; no mezclar con otra instancia.</td>
+</tr>
+<tr>
+<td>Instancia propia</td>
+<td>Liberarla con Dispose() en finally.</td>
+</tr>
+<tr>
+<td>Datos para informes</td>
+<td>Copiar valores a PSCustomObject antes de liberar la instancia.</td>
+</tr>
+</tbody>
+</table>
+<p>No llamar a Dispose() sobre una instancia gestionada por el módulo mientras otros cmdlets dependan de ella. Evitar combinar Start-IISCommitDelay y CommitChanges() de instancias propias en la misma operación lógica. La agrupación de cambios mediante los cmdlets se explicó en el capítulo 2.</p>
+<h3 id="funciones-reutilizables-de-powershell">FUNCIONES REUTILIZABLES DE POWERSHELL </h3>
+<p>Una función de administración debe recibir parámetros, validar el ámbito, evitar cambios innecesarios y proporcionar resultados verificables. El ejemplo siguiente permite activar o desactivar el documento predeterminado de un sitio, sin modificar la configuración de otros sitios. Se utiliza una instancia propia para delimitar la duración de la operación.</p>
+<div class="admonition example">
+<p class="admonition-title">Función idempotente para un atributo conocido</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token keyword keyword-function">function</span> <span class="token function">Set</span><span class="token operator">-</span>RA5DefaultDocument <span class="token punctuation">{</span>
+    <span class="token namespace">[CmdletBinding(SupportsShouldProcess=$true)]</span>
+    <span class="token keyword keyword-param">param</span><span class="token punctuation">(</span>
+        <span class="token namespace">[Parameter(Mandatory=$true)]</span><span class="token namespace">[string]</span><span class="token variable">$SiteName</span><span class="token punctuation">,</span>
+        <span class="token namespace">[Parameter(Mandatory=$true)]</span><span class="token namespace">[bool]</span><span class="token variable">$Enabled</span>
+    <span class="token punctuation">)</span>
+    <span class="token function">Import-Module</span> IISAdministration <span class="token operator">-</span>ErrorAction Stop
+    <span class="token variable">$mgr</span> = <span class="token function">New-Object</span> Microsoft<span class="token punctuation">.</span>Web<span class="token punctuation">.</span>Administration<span class="token punctuation">.</span>ServerManager
+    <span class="token keyword keyword-try">try</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">-not</span> <span class="token variable">$mgr</span><span class="token punctuation">.</span>Sites<span class="token punctuation">[</span><span class="token variable">$SiteName</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword keyword-throw">throw</span> <span class="token string">"Sitio inexistente: <span class="token variable">$SiteName</span>"</span>
+        <span class="token punctuation">}</span>
+        <span class="token variable">$cfg</span> = <span class="token variable">$mgr</span><span class="token punctuation">.</span>GetApplicationHostConfiguration<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token variable">$sec</span> = <span class="token variable">$cfg</span><span class="token punctuation">.</span>GetSection<span class="token punctuation">(</span>
+            <span class="token string">'system.webServer/defaultDocument'</span><span class="token punctuation">,</span> <span class="token variable">$SiteName</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token namespace">[bool]</span><span class="token variable">$sec</span><span class="token punctuation">[</span><span class="token string">'enabled'</span><span class="token punctuation">]</span> <span class="token operator">-eq</span> <span class="token variable">$Enabled</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword keyword-return">return</span> <span class="token string">'Sin cambios: estado efectivo correcto'</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token variable">$PSCmdlet</span><span class="token punctuation">.</span>ShouldProcess<span class="token punctuation">(</span><span class="token variable">$SiteName</span><span class="token punctuation">,</span>
+                <span class="token string">"DefaultDocument enabled=<span class="token variable">$Enabled</span>"</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token variable">$sec</span><span class="token punctuation">[</span><span class="token string">'enabled'</span><span class="token punctuation">]</span> = <span class="token variable">$Enabled</span>
+            <span class="token variable">$mgr</span><span class="token punctuation">.</span>CommitChanges<span class="token punctuation">(</span><span class="token punctuation">)</span>
+            <span class="token keyword keyword-return">return</span> <span class="token string">'Configuración guardada'</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span> <span class="token keyword keyword-finally">finally</span> <span class="token punctuation">{</span>
+        <span class="token variable">$mgr</span><span class="token punctuation">.</span>Dispose<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token function">Set</span><span class="token operator">-</span>RA5DefaultDocument <span class="token operator">-</span>SiteName ra5-api <span class="token operator">-</span>Enabled <span class="token boolean">$true</span> <span class="token operator">-</span>WhatIf
+<span class="token function">Set</span><span class="token operator">-</span>RA5DefaultDocument <span class="token operator">-</span>SiteName ra5-api <span class="token operator">-</span>Enabled <span class="token boolean">$true</span>
+</code></pre></div>
+<p>El primer comando simula la operación si hay un cambio pendiente. El segundo la ejecuta. La idempotencia se refiere al valor efectivo, no a la creación obligatoria de un atributo explícito en el XML. Para verificar el resultado con IISAdministration, actualizar primero la vista del módulo. En scripts más complejos conviene devolver objetos con el sitio, atributo, valor anterior, valor solicitado y resultado, sin incluir secretos.</p>
+<h3 id="tratamiento-de-excepciones">TRATAMIENTO DE EXCEPCIONES </h3>
+<p>Las operaciones de MWA pueden fallar por ausencia de componentes, atributos inválidos, conflictos de claves, bloqueos de configuración o permisos insuficientes. El error puede producirse al preparar el objeto o al confirmar los cambios. Los errores de ejecutables nativos, por otra parte, se verifican mediante $LASTEXITCODE en PowerShell 5.1.</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code><span class="token variable">$ErrorActionPreference</span> = <span class="token string">'Stop'</span>
+<span class="token variable">$mgr</span> = <span class="token function">New-Object</span> Microsoft<span class="token punctuation">.</span>Web<span class="token punctuation">.</span>Administration<span class="token punctuation">.</span>ServerManager
+<span class="token keyword keyword-try">try</span> <span class="token punctuation">{</span>
+    <span class="token variable">$site</span> = <span class="token variable">$mgr</span><span class="token punctuation">.</span>Sites<span class="token punctuation">[</span><span class="token string">'ra5-api'</span><span class="token punctuation">]</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">-not</span> <span class="token variable">$site</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword keyword-throw">throw</span> <span class="token string">'Sitio de ensayo inexistente'</span> <span class="token punctuation">}</span>
+    <span class="token variable">$site</span><span class="token punctuation">.</span>Limits<span class="token punctuation">.</span>MaxConnections = 50
+    <span class="token variable">$mgr</span><span class="token punctuation">.</span>CommitChanges<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span> <span class="token keyword keyword-catch">catch</span> <span class="token punctuation">{</span>
+    <span class="token function">Write-Warning</span> <span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>InnerException<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">Write-Warning</span> <span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>InnerException<span class="token punctuation">.</span>Message
+    <span class="token punctuation">}</span>
+    <span class="token keyword keyword-throw">throw</span>
+<span class="token punctuation">}</span> <span class="token keyword keyword-finally">finally</span> <span class="token punctuation">{</span>
+    <span class="token variable">$mgr</span><span class="token punctuation">.</span>Dispose<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span>
+</code></pre><table>
+<thead>
+<tr>
+<th>Incidencia</th>
+<th>Comprobación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sección desconocida</td>
+<td>Consultar el esquema y los servicios de rol instalados.</td>
+</tr>
+<tr>
+<td>Acceso denegado</td>
+<td>Revisar elevación y ACL de archivos de configuración.</td>
+</tr>
+<tr>
+<td>Atributo incorrecto</td>
+<td>Consultar el esquema, tipo y rango permitido.</td>
+</tr>
+<tr>
+<td>Clave duplicada</td>
+<td>Revisar la colección efectiva y su herencia.</td>
+</tr>
+<tr>
+<td>Error 500.19</td>
+<td>Revisar XML, secciones bloqueadas y subcódigo HRESULT.</td>
+</tr>
+<tr>
+<td>Error 503</td>
+<td>Revisar estado del pool, WAS y registro de eventos.</td>
+</tr>
+<tr>
+<td>Error 403</td>
+<td>Revisar autenticación, autorización, SSL y permisos NTFS.</td>
+</tr>
+</tbody>
+</table>
+<p>Un CommitChanges() fallido no justifica restaurar automáticamente toda la configuración. Diagnosticar primero, verificar el estado efectivo con una vista nueva y decidir si procede recuperar una copia. Tras una práctica satisfactoria, puede retirarse el sitio de ensayo con Remove-IISSite, después de comprobar el nombre y detenerlo; retirar su pool únicamente si ninguna otra aplicación lo utiliza. Los directorios físicos se conservan hasta que se decida expresamente eliminarlos.</p>
+<h3 id="tabla-de-referencia-de-clases-métodos-y-propiedades">TABLA DE REFERENCIA DE CLASES, MÉTODOS Y PROPIEDADES </h3>
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Miembros principales</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ServerManager</td>
+<td>Sites, ApplicationPools, WorkerProcesses</td>
+<td>Inventario de IIS.</td>
+</tr>
+<tr>
+<td>ServerManager</td>
+<td>GetApplicationHostConfiguration(), GetWebConfiguration()</td>
+<td>Acceso a configuración.</td>
+</tr>
+<tr>
+<td>ServerManager</td>
+<td>CommitChanges(), Dispose()</td>
+<td>Persistencia y liberación.</td>
+</tr>
+<tr>
+<td>SiteCollection</td>
+<td>Add(), Remove(), indexador por nombre</td>
+<td>Gestión de sitios.</td>
+</tr>
+<tr>
+<td>Site</td>
+<td>Name, Id, State, Limits, Bindings, Applications</td>
+<td>Configuración de sitio.</td>
+</tr>
+<tr>
+<td>Site</td>
+<td>Start(), Stop()</td>
+<td>Control operativo.</td>
+</tr>
+<tr>
+<td>BindingCollection</td>
+<td>Add(), Remove()</td>
+<td>Gestión de enlaces.</td>
+</tr>
+<tr>
+<td>Binding</td>
+<td>Protocol, BindingInformation, SslFlags</td>
+<td>Identificación del enlace.</td>
+</tr>
+<tr>
+<td>ApplicationCollection</td>
+<td>Add(), Remove()</td>
+<td>Gestión de aplicaciones.</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Path, ApplicationPoolName, VirtualDirectories</td>
+<td>Ámbito de aplicación.</td>
+</tr>
+<tr>
+<td>VirtualDirectory</td>
+<td>Path, PhysicalPath</td>
+<td>Correspondencia física.</td>
+</tr>
+<tr>
+<td>ApplicationPool</td>
+<td>ManagedRuntimeVersion, ProcessModel, Recycling</td>
+<td>Configuración de ejecución.</td>
+</tr>
+<tr>
+<td>ApplicationPool</td>
+<td>Start(), Stop(), Recycle()</td>
+<td>Control operativo.</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>GetSection()</td>
+<td>Selección de una sección.</td>
+</tr>
+<tr>
+<td>ConfigurationElement</td>
+<td>GetAttributeValue(), SetAttributeValue()</td>
+<td>Acceso a atributos.</td>
+</tr>
+<tr>
+<td>ConfigurationElement</td>
+<td>GetChildElement(), GetCollection()</td>
+<td>Navegación estructural.</td>
+</tr>
+<tr>
+<td>ConfigurationElementCollection</td>
+<td>CreateElement(), Add(), Remove()</td>
+<td>Gestión de entradas.</td>
+</tr>
+</tbody>
+</table>
+<p>Como práctica de consolidación, elaborar un inventario de sitios, aplicaciones, bindings y pools en CSV, modificar un atributo del sitio ra5-api, confirmar los cambios y verificarlo con una nueva instancia. Repetir la modificación mediante una función idempotente y comprobar que la segunda ejecución no necesita persistir cambios. Documentar el resultado HTTP y la configuración efectiva.</p>
+<h3 id="referencias-técnicas">REFERENCIAS TÉCNICAS </h3>
+<ul>
+<li><a href="https://learn.microsoft.com/es-es/iis/manage/scripting/how-to-use-microsoftwebadministration">Microsoft Learn: uso de Microsoft.Web.Administration</a>.</li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/microsoft.web.administration.servermanager?view=iis-dotnet">Microsoft Learn: clase ServerManager</a>.</li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/microsoft.web.administration.servermanager.commitchanges?view=iis-dotnet">Microsoft Learn: CommitChanges</a>.</li>
+<li><a href="https://learn.microsoft.com/en-us/iis/get-started/whats-new-in-iis-10/iisadministration-powershell-cmdlets">Microsoft Learn: cmdlets de IISAdministration</a>.</li>
+<li><a href="https://learn.microsoft.com/powershell/module/iisadministration/reset-iisservermanager">Microsoft Learn: Reset-IISServerManager</a>.</li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/microsoft.web.administration.applicationcollection.add?view=iis-dotnet">Microsoft Learn: ApplicationCollection.Add</a>.</li>
+</ul>
+<p>Los ejemplos están destinados a PowerShell 5.1 y deben verificarse en el servidor antes de aplicarlos fuera del entorno de ensayo. No se han ejecutado en una instalación real de Windows Server.</p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
